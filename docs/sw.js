@@ -1,10 +1,10 @@
-const CACHE_NAME = "watchlist-tracker-v2";
+const CACHE_NAME = "watchlist-tracker-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./style.css",
   "./app.js",
-  "./manifest.json"
+  "./manifest.json?v=2"
 ];
 
 self.addEventListener("install", (event) => {
