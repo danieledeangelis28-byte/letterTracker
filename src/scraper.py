@@ -1,5 +1,6 @@
 import csv
 import json
+import os
 import re
 import time
 from urllib.parse import urljoin
@@ -9,9 +10,106 @@ from bs4 import BeautifulSoup
 
 import config
 
+RESERVED_LB_SLUGS = {
+    "about", "activity", "apps", "contact", "create-account", "film", "films",
+    "help", "journal", "legal", "lists", "members", "patron", "pro", "review",
+    "reviews", "search", "settings", "showdown", "sign-in", "tag", "tags",
+    "welcome", "year-in-review",
+}
+
 
 def make_error(code, stage, message):
     return {"code": code, "stage": stage, "message": message}
+
+
+def normalize_username(raw):
+    if not raw:
+        return ""
+    cleaned = str(raw).strip().lstrip("@").strip("/").lower()
+    if not cleaned or cleaned in RESERVED_LB_SLUGS:
+        return ""
+    if not re.match(r"^[a-z0-9_-]+$", cleaned):
+        return ""
+    return cleaned
+
+
+def load_tracked_users_state():
+    default_state = {"extra_users": [], "cached_social": []}
+    if not config.TRACKED_USERS_FILE.exists():
+        return default_state
+    raw = config.TRACKED_USERS_FILE.read_text(encoding="utf-8").strip()
+    if not raw:
+        return default_state
+    try:
+        data = json.loads(raw)
+        if not isinstance(data, dict):
+            return default_state
+        extra = []
+        seen = set()
+        for u in data.get("extra_users") or []:
+            norm = normalize_username(u)
+            if norm and norm not in seen:
+                seen.add(norm)
+                extra.append(norm)
+        social = data.get("cached_social") if isinstance(data.get("cached_social"), list) else []
+        return {"extra_users": extra, "cached_social": social}
+    except json.JSONDecodeError:
+        return default_state
+
+
+def save_tracked_users_state(extra_users, cached_social=None):
+    current = load_tracked_users_state()
+    cleaned_extra = []
+    seen = set()
+    owner_norm = normalize_username(config.LETTERBOXD_USERNAME)
+    for u in extra_users or []:
+        norm = normalize_username(u)
+        if norm and norm != owner_norm and norm not in seen:
+            seen.add(norm)
+            cleaned_extra.append(norm)
+
+    payload = {
+        "extra_users": cleaned_extra,
+        "cached_social": cached_social if cached_social is not None else current.get("cached_social", []),
+    }
+    config.TRACKED_USERS_FILE.parent.mkdir(parents=True, exist_ok=True)
+    config.TRACKED_USERS_FILE.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    return payload
+
+
+def apply_env_users_override_if_requested():
+    if os.getenv("UPDATE_USERS_LIST", "").strip().lower() != "true":
+        return
+    raw_input = os.getenv("EXTRA_USERS_INPUT", "")
+    parts = [p for p in re.split(r"[,\s]+", raw_input) if p.strip()]
+    state = save_tracked_users_state(parts)
+    print(f"Lista utenti extra aggiornata da remoto: {state['extra_users']}")
+
+
+def load_previous_movies_for_user(username):
+    if not config.OUTPUT_JSON_FILE.exists():
+        return []
+    try:
+        data = json.loads(config.OUTPUT_JSON_FILE.read_text(encoding="utf-8"))
+        prev_movies = data.get("movies") or []
+        recovered = []
+        for m in prev_movies:
+            users = [normalize_username(u) for u in (m.get("users") or [])]
+            if username in users and m.get("slug"):
+                recovered.append(
+                    {
+                        "slug": m["slug"],
+                        "title": m.get("title") or m["slug"],
+                        "year": m.get("year"),
+                        "letterboxd_url": m.get("letterboxd_url") or f"https://letterboxd.com/film/{m['slug']}/",
+                    }
+                )
+        return recovered
+    except Exception:
+        return []
 
 
 def load_cache(errors):
@@ -69,7 +167,6 @@ def extract_slug_from_url(url):
 
 
 def extract_letterboxd_rating(soup):
-    # 1. Dati strutturati JSON-LD della scheda film
     for script in soup.find_all("script", type="application/ld+json"):
         raw_ld = script.string or script.get_text() or ""
         cleaned_ld = re.sub(
@@ -102,7 +199,6 @@ def extract_letterboxd_rating(soup):
                         rating_count = 0
                     return rating_val, rating_count
 
-    # 2. Paracadute dal meta tag twitter:data2 (es. "4.21 out of 5")
     meta_rating = soup.find("meta", attrs={"name": "twitter:data2"})
     if meta_rating and meta_rating.get("content"):
         m_val = re.search(r"(\d+(?:\.\d+)?)\s*out of\s*5", meta_rating["content"], re.IGNORECASE)
@@ -115,6 +211,123 @@ def extract_letterboxd_rating(soup):
                 pass
 
     return None, 0
+
+
+def parse_social_html(html, owner_norm):
+    soup = BeautifulSoup(html, "html.parser")
+    people = []
+    seen = set()
+
+    rows = soup.select("td.table-person, div.person-summary, li.person-item")
+    for row in rows:
+        link = row.select_one("a.name[href], h3 a[href], a.avatar[href]")
+        if not link:
+            continue
+        href = link.get("href", "")
+        m = re.match(r"^/([a-zA-Z0-9_-]+)/$", href)
+        if not m:
+            continue
+        uname = normalize_username(m.group(1))
+        if not uname or uname == owner_norm or uname in seen:
+            continue
+
+        name_el = row.select_one("a.name, h3 a")
+        display_name = name_el.get_text(" ", strip=True) if name_el else ""
+        if not display_name:
+            img = row.find("img")
+            display_name = (img.get("alt") or "").strip() if img else ""
+
+        seen.add(uname)
+        people.append(
+            {
+                "username": uname,
+                "display_name": display_name or uname,
+            }
+        )
+
+    next_link = soup.select_one("a.next")
+    next_url = (
+        urljoin("https://letterboxd.com", next_link["href"])
+        if next_link and next_link.get("href")
+        else None
+    )
+    return people, next_url
+
+
+def fetch_social_list(session, owner_norm, kind):
+    current_url = f"https://letterboxd.com/{owner_norm}/{kind}/"
+    collected = []
+    seen = set()
+    page = 1
+
+    while current_url and page <= config.MAX_SOCIAL_PAGES:
+        try:
+            resp = session.get(current_url, timeout=config.REQUEST_TIMEOUT)
+        except requests.RequestException:
+            return None
+
+        if resp.status_code != 200:
+            return None
+
+        page_people, next_url = parse_social_html(resp.text, owner_norm)
+        for person in page_people:
+            if person["username"] not in seen:
+                seen.add(person["username"])
+                collected.append(person)
+
+        if next_url and next_url != current_url:
+            current_url = next_url
+            page += 1
+            time.sleep(config.REQUEST_DELAY_SECONDS)
+        else:
+            break
+
+    return collected
+
+
+def sync_owner_social_connections(session, owner_norm, fallback_social):
+    print(f"Sincronizzazione following e follower di @{owner_norm}...")
+    following = fetch_social_list(session, owner_norm, "following")
+    followers = fetch_social_list(session, owner_norm, "followers")
+
+    if following is None and followers is None:
+        print("  Nota: impossibile aggiornare lista follower/following, mantengo elenco in cache.")
+        return fallback_social or []
+
+    merged = {}
+    for item in following or []:
+        u = item["username"]
+        merged[u] = {
+            "username": u,
+            "display_name": item.get("display_name") or u,
+            "is_following": True,
+            "is_follower": False,
+        }
+
+    for item in followers or []:
+        u = item["username"]
+        if u in merged:
+            merged[u]["is_follower"] = True
+            if merged[u]["display_name"] == u and item.get("display_name"):
+                merged[u]["display_name"] = item["display_name"]
+        else:
+            merged[u] = {
+                "username": u,
+                "display_name": item.get("display_name") or u,
+                "is_following": False,
+                "is_follower": True,
+            }
+
+    result = sorted(
+        merged.values(),
+        key=lambda x: (
+            not (x["is_following"] and x["is_follower"]),
+            not x["is_following"],
+            x["display_name"].lower(),
+        ),
+    )
+    print(f"  Trovati {len(result)} profili tra follower e following.")
+    return result
 
 
 def parse_watchlist_html(html):
@@ -173,7 +386,11 @@ def parse_watchlist_html(html):
             )
 
     next_link = soup.select_one("a.next")
-    next_url = urljoin("https://letterboxd.com", next_link["href"]) if next_link and next_link.get("href") else None
+    next_url = (
+        urljoin("https://letterboxd.com", next_link["href"])
+        if next_link and next_link.get("href")
+        else None
+    )
     return movies, next_url
 
 
@@ -185,7 +402,7 @@ def fetch_watchlist_from_letterboxd(session, username, errors):
     page = 1
 
     while current_url and page <= config.MAX_WATCHLIST_PAGES:
-        print(f"Lettura pagina watchlist {page}: {current_url}")
+        print(f"Lettura watchlist @{username} (pag. {page}): {current_url}")
         try:
             resp = session.get(
                 current_url,
@@ -197,7 +414,7 @@ def fetch_watchlist_from_letterboxd(session, username, errors):
                 make_error(
                     "NETWORK_ERROR",
                     "scraper_watchlist",
-                    f"Errore di rete su {current_url}: {exc}",
+                    f"Errore di rete leggendo @{username} ({current_url}): {exc}",
                 )
             )
             return None
@@ -207,7 +424,7 @@ def fetch_watchlist_from_letterboxd(session, username, errors):
                 make_error(
                     "HTTP_403",
                     "scraper_watchlist",
-                    f"Errore 403 Forbidden: Letterboxd ha bloccato la lettura automatica su {current_url}.",
+                    f"Errore 403 Forbidden: Letterboxd ha bloccato la lettura su @{username}.",
                 )
             )
             return None
@@ -217,17 +434,17 @@ def fetch_watchlist_from_letterboxd(session, username, errors):
                 make_error(
                     "HTTP_404",
                     "scraper_watchlist",
-                    f"Errore 404 Not Found: username '{username}' non trovato oppure watchlist inesistente ({current_url}).",
+                    f"Utente '@{username}' non trovato su Letterboxd (HTTP 404).",
                 )
             )
-            return None
+            return []
 
         if resp.status_code == 429:
             errors.append(
                 make_error(
                     "HTTP_429",
                     "scraper_watchlist",
-                    f"Errore 429 Too Many Requests: troppe richieste verso Letterboxd su {current_url}. Riprova più tardi.",
+                    f"Troppe richieste verso Letterboxd (HTTP 429) leggendo @{username}.",
                 )
             )
             return None
@@ -237,7 +454,7 @@ def fetch_watchlist_from_letterboxd(session, username, errors):
                 make_error(
                     f"HTTP_{resp.status_code}",
                     "scraper_watchlist",
-                    f"Risposta HTTP imprevista ({resp.status_code}) su {current_url}.",
+                    f"Risposta HTTP {resp.status_code} leggendo la watchlist di @{username}.",
                 )
             )
             return None
@@ -251,15 +468,7 @@ def fetch_watchlist_from_letterboxd(session, username, errors):
                     make_error(
                         "WATCHLIST_PRIVATE",
                         "scraper_watchlist",
-                        f"La watchlist dell'utente '{username}' risulta privata su Letterboxd.",
-                    )
-                )
-            else:
-                errors.append(
-                    make_error(
-                        "PARSE_EMPTY",
-                        "scraper_watchlist",
-                        "La pagina della watchlist ha risposto 200 OK ma non sono stati trovati film (watchlist vuota o HTML di Letterboxd cambiato).",
+                        f"La watchlist di '@{username}' risulta privata su Letterboxd.",
                     )
                 )
             return []
@@ -335,7 +544,9 @@ def fetch_film_details(session, url):
     soup = BeautifulSoup(resp.text, "html.parser")
 
     og_title = soup.find("meta", property="og:title")
-    title, year = parse_title_and_year(og_title["content"] if og_title and og_title.get("content") else "")
+    title, year = parse_title_and_year(
+        og_title["content"] if og_title and og_title.get("content") else ""
+    )
 
     if not title:
         h1 = soup.select_one("h1.headline-1, h1.filmtitle")
@@ -385,9 +596,9 @@ def fetch_film_details(session, url):
 
 def get_watchlist_with_details():
     errors = []
-    username = config.LETTERBOXD_USERNAME
+    owner_norm = normalize_username(config.LETTERBOXD_USERNAME)
 
-    if not username or username == "il_tuo_username":
+    if not owner_norm or owner_norm == "il_tuo_username":
         errors.append(
             make_error(
                 "CONFIG_MISSING",
@@ -395,27 +606,82 @@ def get_watchlist_with_details():
                 "Imposta il tuo vero username Letterboxd nel file .env (variabile LETTERBOXD_USERNAME).",
             )
         )
-        return {"source": "nessuna", "movies": [], "errors": errors}
+        return {"source": "nessuna", "movies": [], "users": [], "social": [], "errors": errors}
+
+    apply_env_users_override_if_requested()
+    users_state = load_tracked_users_state()
+    extra_users = [u for u in users_state["extra_users"] if u != owner_norm]
+    active_usernames = [owner_norm] + extra_users
 
     session = requests.Session()
     session.headers.update(config.HTTP_HEADERS)
 
+    social_list = sync_owner_social_connections(session, owner_norm, users_state.get("cached_social"))
+    save_tracked_users_state(extra_users, cached_social=social_list)
+    social_display_map = {item["username"]: item.get("display_name") or item["username"] for item in social_list}
+
     cache = load_cache(errors)
-
     source = "letterboxd"
-    raw_movies = fetch_watchlist_from_letterboxd(session, username, errors)
 
-    if raw_movies is None:
-        csv_movies = load_watchlist_from_csv(errors)
-        if csv_movies:
-            source = "csv_fallback"
-            raw_movies = csv_movies
-            print(f"Usato fallback CSV con {len(raw_movies)} film.")
-        else:
-            return {"source": "nessuna", "movies": [], "errors": errors}
+    merged_by_slug = {}
+    ordered_slugs = []
+    user_counts = {u: 0 for u in active_usernames}
+
+    for idx_u, uname in enumerate(active_usernames):
+        if idx_u > 0:
+            time.sleep(config.REQUEST_DELAY_SECONDS)
+
+        user_movies = fetch_watchlist_from_letterboxd(session, uname, errors)
+
+        if user_movies is None:
+            if uname == owner_norm:
+                csv_movies = load_watchlist_from_csv(errors)
+                if csv_movies:
+                    source = "csv_fallback"
+                    user_movies = csv_movies
+                    print(f"Usato fallback CSV per @{owner_norm} con {len(user_movies)} film.")
+                else:
+                    user_movies = load_previous_movies_for_user(uname)
+            else:
+                user_movies = load_previous_movies_for_user(uname)
+                if user_movies:
+                    print(f"Recuperati {len(user_movies)} titoli precedenti in cache per @{uname}.")
+
+        user_counts[uname] = len(user_movies)
+
+        for m in user_movies:
+            slug = m["slug"]
+            if slug not in merged_by_slug:
+                merged_by_slug[slug] = {
+                    **m,
+                    "users": [uname],
+                }
+                ordered_slugs.append(slug)
+            elif uname not in merged_by_slug[slug]["users"]:
+                merged_by_slug[slug]["users"].append(uname)
+
+    raw_movies = [merged_by_slug[s] for s in ordered_slugs]
+
+    users_summary = [
+        {
+            "username": u,
+            "display_name": config.LETTERBOXD_USERNAME if u == owner_norm else social_display_map.get(u, u),
+            "is_owner": u == owner_norm,
+            "count": user_counts.get(u, 0),
+        }
+        for u in active_usernames
+    ]
+
+    if not raw_movies and errors:
+        return {
+            "source": "nessuna",
+            "movies": [],
+            "users": users_summary,
+            "social": social_list,
+            "errors": errors,
+        }
 
     cache_updated = False
-
     if raw_movies:
         active_slugs = {m["slug"] for m in raw_movies}
         stale_slugs = [slug for slug in list(cache.keys()) if slug not in active_slugs]
@@ -423,9 +689,12 @@ def get_watchlist_with_details():
             for slug in stale_slugs:
                 del cache[slug]
             cache_updated = True
-            print(f"Rimossi dalla cache {len(stale_slugs)} titoli eliminati dalla watchlist.")
+            print(f"Rimossi dalla cache {len(stale_slugs)} titoli non più presenti in alcuna watchlist.")
 
-    print(f"Trovati {len(raw_movies)} film in watchlist. Controllo dettagli, durata e voto Letterboxd...")
+    print(
+        f"Trovati {len(raw_movies)} titoli unici su {len(active_usernames)} watchlist. "
+        "Controllo dettagli, durata e voto Letterboxd..."
+    )
 
     enriched_movies = []
     consecutive_blocks = 0
@@ -480,6 +749,7 @@ def get_watchlist_with_details():
                 "letterboxd_url": details.get("letterboxd_url") or movie["letterboxd_url"],
                 "rating": details.get("letterboxd_rating"),
                 "vote_count": details.get("letterboxd_vote_count") or 0,
+                "users": movie["users"],
                 "genres": [],
                 "platforms": [],
             }
@@ -488,4 +758,10 @@ def get_watchlist_with_details():
     if cache_updated:
         save_cache(cache)
 
-    return {"source": source, "movies": enriched_movies, "errors": errors}
+    return {
+        "source": source,
+        "movies": enriched_movies,
+        "users": users_summary,
+        "social": social_list,
+        "errors": errors,
+    }

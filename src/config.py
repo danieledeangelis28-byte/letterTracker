@@ -32,6 +32,7 @@ PLATFORM_LABELS = {
 
 CACHE_FILE = DATA_DIR / "cache.json"
 STREAMING_CACHE_FILE = DATA_DIR / "streaming_cache.json"
+TRACKED_USERS_FILE = DATA_DIR / "tracked_users.json"
 FALLBACK_CSV_FILE = DATA_DIR / "watchlist_fallback.csv"
 OUTPUT_JSON_FILE = DOCS_DIR / "data.json"
 
@@ -46,6 +47,7 @@ MOTN_MISS_CACHE_DAYS = 7
 MOTN_MAX_DAILY_CALLS = 28
 
 MAX_WATCHLIST_PAGES = 50
+MAX_SOCIAL_PAGES = 10
 
 HTTP_HEADERS = {
     "User-Agent": (

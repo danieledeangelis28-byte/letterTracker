@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 import config
 
 
-def save_webapp_data(source, movies, errors):
+def save_webapp_data(source, movies, errors, users=None, social=None):
     has_errors = len(errors) > 0
     if has_errors and not movies:
         status = "error"
@@ -16,6 +16,8 @@ def save_webapp_data(source, movies, errors):
     payload = {
         "updated_at": datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"),
         "username": config.LETTERBOXD_USERNAME or "non impostato",
+        "users": users or [],
+        "social": social or [],
         "source": source,
         "status": status,
         "errors": errors,

@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="color-scheme" content="dark" />
-<meta name="theme-color" content="#14181c" />
-<meta name="mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black" />
-<meta name="apple-mobile-web-app-title" content="Watchlist" />
-<title>Watchlist Tracker</title>
-<link rel="manifest" href="./manifest.json?v=3" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#14181c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="Watchlist" />
+  <title>Watchlist Tracker</title>
+  <link rel="manifest" href="./manifest.json?v=3" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="apple-touch-icon" href="./icons/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -39,6 +39,16 @@
       </div>
 
       <div class="topbar-actions">
+        <button type="button" id="manage-users-btn" class="update-btn" title="Gestisci follower e following da includere">
+          <svg class="update-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>Utenti</span>
+        </button>
+
         <button type="button" id="update-btn" class="update-btn" title="Aggiorna watchlist e disponibilità">
           <svg class="update-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
@@ -102,6 +112,26 @@
         </div>
       </div>
 
+      <!-- Barra filtro Utenti / Watchlist -->
+      <div class="users-filter-row" id="users-filter-row">
+        <div class="users-chips-wrap">
+          <span class="subfilter-label">Watchlist</span>
+          <div class="users-filter-bar" id="users-filter-bar"></div>
+          <button type="button" id="add-user-inline-btn" class="user-add-chip" title="Aggiungi o rimuovi follower/following">
+            + Gestisci
+          </button>
+        </div>
+
+        <div id="user-match-toggle" class="match-mode-toggle hidden" role="group" aria-label="Combinazione watchlist selezionate">
+          <button type="button" class="match-btn active" data-mode="union" title="Mostra tutti i titoli delle watchlist selezionate">
+            Somma
+          </button>
+          <button type="button" class="match-btn" data-mode="intersection" title="Mostra solo i titoli presenti in tutte le watchlist selezionate">
+            In comune
+          </button>
+        </div>
+      </div>
+
       <div class="filter-bar" id="filter-bar">
         <button type="button" class="filter-btn active" data-filter="all">Tutti</button>
         <button type="button" class="filter-btn" data-filter="available">Disponibili</button>
@@ -156,6 +186,74 @@
         </div>
       </section>
     </main>
+  </div>
+
+  <!-- Pop-up modale Gestione Utenti (Follower / Following) -->
+  <div id="users-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="users-modal-title">
+    <div class="modal-card modal-card-wide">
+      <div class="users-modal-header">
+        <div>
+          <h2 id="users-modal-title" class="modal-title">Watchlist monitorate</h2>
+          <p class="users-modal-subtitle">Scegli quali follower o profili seguiti includere nella scansione.</p>
+        </div>
+        <button type="button" id="users-modal-close-x" class="modal-close-x" aria-label="Chiudi menù utenti">×</button>
+      </div>
+
+      <div class="users-section-block">
+        <span class="subfilter-label">Profili attivi nell'elenco</span>
+        <div id="tracked-users-list" class="tracked-users-list"></div>
+      </div>
+
+      <form id="manual-user-form" class="manual-user-form">
+        <input
+          type="text"
+          id="manual-user-input"
+          class="token-input"
+          placeholder="Aggiungi username Letterboxd (es. marco_rossi)..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button type="submit" class="modal-btn modal-btn-ghost manual-add-btn">+ Aggiungi</button>
+      </form>
+
+      <div class="users-section-block social-picker-block">
+        <div class="social-picker-top">
+          <div class="social-tabs" id="social-tabs">
+            <button type="button" class="social-tab active" data-rel="all">Tutti</button>
+            <button type="button" class="social-tab" data-rel="following">Seguiti</button>
+            <button type="button" class="social-tab" data-rel="followers">Follower</button>
+          </div>
+          <input
+            type="search"
+            id="social-search-input"
+            class="social-search-input"
+            placeholder="Filtra elenco..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div id="social-users-list" class="social-users-list"></div>
+      </div>
+
+      <div id="users-token-box" class="token-box hidden">
+        <label for="users-token-input" class="token-label">Token GitHub (necessario per salvare e sincronizzare online)</label>
+        <input
+          type="password"
+          id="users-token-input"
+          class="token-input"
+          placeholder="Incolla github_pat_..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </div>
+
+      <p id="users-modal-error" class="modal-inline-error hidden"></p>
+
+      <div class="modal-actions">
+        <button type="button" id="users-cancel-btn" class="modal-btn modal-btn-ghost">Chiudi</button>
+        <button type="button" id="users-save-btn" class="modal-btn modal-btn-primary">Salva e aggiorna watchlist</button>
+      </div>
+    </div>
   </div>
 
   <!-- Pop-up modale aggiornamento -->

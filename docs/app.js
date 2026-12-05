@@ -7,11 +7,33 @@ const GITHUB_CONFIG = {
 
 const STORAGE_VIEW_KEY = "watchlist_view";
 const STORAGE_TOKEN_KEY = "watchlist_gh_token";
+const STORAGE_SELECTED_USERS_KEY = "watchlist_selected_users";
+const STORAGE_MATCH_MODE_KEY = "watchlist_match_mode";
 
 const appShell = document.getElementById("app-shell");
 const metaInfo = document.getElementById("meta-info");
 const statusBadge = document.getElementById("status-badge");
+const manageUsersBtn = document.getElementById("manage-users-btn");
+const addUserInlineBtn = document.getElementById("add-user-inline-btn");
 const updateBtn = document.getElementById("update-btn");
+
+const usersFilterBar = document.getElementById("users-filter-bar");
+const userMatchToggle = document.getElementById("user-match-toggle");
+
+const usersModal = document.getElementById("users-modal");
+const usersModalCloseX = document.getElementById("users-modal-close-x");
+const trackedUsersList = document.getElementById("tracked-users-list");
+const manualUserForm = document.getElementById("manual-user-form");
+const manualUserInput = document.getElementById("manual-user-input");
+const socialTabs = document.getElementById("social-tabs");
+const socialSearchInput = document.getElementById("social-search-input");
+const socialUsersList = document.getElementById("social-users-list");
+const usersTokenBox = document.getElementById("users-token-box");
+const usersTokenInput = document.getElementById("users-token-input");
+const usersModalError = document.getElementById("users-modal-error");
+const usersCancelBtn = document.getElementById("users-cancel-btn");
+const usersSaveBtn = document.getElementById("users-save-btn");
+
 const updateModal = document.getElementById("update-modal");
 const updateModalCard = document.getElementById("update-modal-card");
 const updateConfirmView = document.getElementById("update-confirm-view");
@@ -30,6 +52,7 @@ const updateFeedbackIcon = document.getElementById("update-feedback-icon");
 const updateFeedbackTitle = document.getElementById("update-feedback-title");
 const updateFeedbackText = document.getElementById("update-feedback-text");
 const updateFeedbackClose = document.getElementById("update-feedback-close");
+
 const errorPanel = document.getElementById("error-panel");
 const errorList = document.getElementById("error-list");
 const filterBar = document.getElementById("filter-bar");
@@ -45,6 +68,15 @@ const seriesCount = document.getElementById("series-count");
 const seriesContainer = document.getElementById("series-container");
 
 let allItems = [];
+let ownerUsername = "";
+let activeUsersData = [];
+let socialConnections = [];
+let selectedUsers = new Set();
+let userMatchMode = loadSavedMatchMode(); // "union" (somma) | "intersection" (in comune)
+
+let draftExtraUsers = [];
+let activeSocialTab = "all";
+
 let activeFilter = "all";
 let activeSort = "default";
 let activeGenre = "all";
@@ -52,6 +84,14 @@ let activeView = loadSavedView();
 let currentUpdatedAt = null;
 let pollTimer = null;
 let isUpdating = false;
+
+function normalizeUsername(raw) {
+  return String(raw || "")
+    .trim()
+    .replace(/^@+/, "")
+    .replace(/^\/+|\/+$/g, "")
+    .toLowerCase();
+}
 
 function isLocalMode() {
   const host = window.location.hostname;
@@ -64,8 +104,7 @@ function sleep(ms) {
 
 function loadSavedView() {
   try {
-    const saved = localStorage.getItem(STORAGE_VIEW_KEY);
-    return saved === "grid" ? "grid" : "list";
+    return localStorage.getItem(STORAGE_VIEW_KEY) === "grid" ? "grid" : "list";
   } catch {
     return "list";
   }
@@ -75,7 +114,44 @@ function saveView(view) {
   try {
     localStorage.setItem(STORAGE_VIEW_KEY, view);
   } catch {
-    // Ignora se localStorage non è disponibile
+    // Ignora
+  }
+}
+
+function loadSavedMatchMode() {
+  try {
+    return localStorage.getItem(STORAGE_MATCH_MODE_KEY) === "intersection"
+      ? "intersection"
+      : "union";
+  } catch {
+    return "union";
+  }
+}
+
+function saveMatchMode(mode) {
+  try {
+    localStorage.setItem(STORAGE_MATCH_MODE_KEY, mode);
+  } catch {
+    // Ignora
+  }
+}
+
+function loadSavedSelectedUsers() {
+  try {
+    const raw = localStorage.getItem(STORAGE_SELECTED_USERS_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.map(normalizeUsername).filter(Boolean) : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveSelectedUsers() {
+  try {
+    localStorage.setItem(STORAGE_SELECTED_USERS_KEY, JSON.stringify(Array.from(selectedUsers)));
+  } catch {
+    // Ignora
   }
 }
 
@@ -95,7 +171,7 @@ function saveGithubToken(token) {
       localStorage.removeItem(STORAGE_TOKEN_KEY);
     }
   } catch {
-    // Ignora se localStorage non è disponibile
+    // Ignora
   }
 }
 
@@ -104,6 +180,16 @@ function syncViewButtons() {
     btn.classList.toggle("active", btn.dataset.view === activeView);
   });
 }
+
+function syncMatchModeButtons() {
+  const showToggle = selectedUsers.size > 1;
+  userMatchToggle.classList.toggle("hidden", !showToggle);
+  userMatchToggle.querySelectorAll(".match-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.mode === userMatchMode);
+  });
+}
+
+/* --- GESTIONE POP-UP MODALE AGGIORNAMENTO --- */
 
 function showInlineError(message) {
   if (!message) {
@@ -115,12 +201,22 @@ function showInlineError(message) {
   modalInlineError.classList.remove("hidden");
 }
 
+function showUsersModalError(message) {
+  if (!message) {
+    usersModalError.textContent = "";
+    usersModalError.classList.add("hidden");
+    return;
+  }
+  usersModalError.textContent = message;
+  usersModalError.classList.remove("hidden");
+}
+
 function prepareConfirmView() {
   showInlineError("");
 
   if (isLocalMode()) {
     modalConfirmDesc.textContent =
-      "Verranno sincronizzati i titoli da Letterboxd e ricontrollate le disponibilità in streaming in Italia (circa 30–50 secondi).";
+      "Verranno sincronizzate le watchlist selezionate da Letterboxd e ricontrollate le disponibilità streaming in Italia.";
     githubTokenBox.classList.add("hidden");
     githubTokenSaved.classList.add("hidden");
     return;
@@ -193,6 +289,7 @@ function closeModal() {
 function setUpdatingUi(running, lineText = "") {
   isUpdating = running;
   updateBtn.disabled = running;
+  manageUsersBtn.disabled = running;
   updateBtn.classList.toggle("is-loading", running);
   const label = updateBtn.querySelector("span");
   if (label) {
@@ -201,6 +298,243 @@ function setUpdatingUi(running, lineText = "") {
   if (running) {
     openModal("progress", { text: lineText || "Aggiornamento in corso..." });
   }
+}
+
+/* --- MENÙ GESTIONE UTENTI (FOLLOWER / FOLLOWING) --- */
+
+function getCurrentSavedExtraUsers() {
+  return activeUsersData
+    .filter((u) => !u.is_owner)
+    .map((u) => normalizeUsername(u.username))
+    .filter(Boolean);
+}
+
+function hasDraftUsersChanged() {
+  const current = getCurrentSavedExtraUsers();
+  if (current.length !== draftExtraUsers.length) return true;
+  const setA = new Set(current);
+  return draftExtraUsers.some((u) => !setA.has(u));
+}
+
+function openUsersModal() {
+  if (isUpdating) return;
+  draftExtraUsers = [...getCurrentSavedExtraUsers()];
+  activeSocialTab = "all";
+  socialSearchInput.value = "";
+  manualUserInput.value = "";
+  showUsersModalError("");
+
+  socialTabs.querySelectorAll(".social-tab").forEach((t) => {
+    t.classList.toggle("active", t.dataset.rel === "all");
+  });
+
+  if (!isLocalMode() && !loadGithubToken()) {
+    usersTokenInput.value = "";
+    usersTokenBox.classList.remove("hidden");
+  } else {
+    usersTokenBox.classList.add("hidden");
+  }
+
+  renderTrackedUsersDraft();
+  renderSocialPickerList();
+
+  document.body.classList.add("modal-open");
+  if (appShell) appShell.inert = true;
+  usersModal.classList.remove("hidden");
+  manualUserInput.focus();
+}
+
+function closeUsersModal() {
+  usersModal.classList.add("hidden");
+  showUsersModalError("");
+  document.body.classList.remove("modal-open");
+  if (appShell) appShell.inert = false;
+}
+
+function addDraftUser(rawUsername) {
+  const norm = normalizeUsername(rawUsername);
+  if (!norm) return;
+  if (!/^[a-z0-9_-]+$/.test(norm)) {
+    showUsersModalError("Username non valido: usa solo lettere, numeri, trattini o underscore.");
+    return;
+  }
+  if (norm === ownerUsername) {
+    showUsersModalError("La tua watchlist principale è già sempre inclusa.");
+    return;
+  }
+  showUsersModalError("");
+  if (!draftExtraUsers.includes(norm)) {
+    draftExtraUsers.push(norm);
+  }
+  renderTrackedUsersDraft();
+  renderSocialPickerList();
+}
+
+function removeDraftUser(rawUsername) {
+  const norm = normalizeUsername(rawUsername);
+  draftExtraUsers = draftExtraUsers.filter((u) => u !== norm);
+  renderTrackedUsersDraft();
+  renderSocialPickerList();
+}
+
+function renderTrackedUsersDraft() {
+  trackedUsersList.innerHTML = "";
+
+  const ownerPill = document.createElement("span");
+  ownerPill.className = "tracked-pill tracked-pill-owner";
+  ownerPill.textContent = `@${ownerUsername || "tu"} (principale)`;
+  trackedUsersList.appendChild(ownerPill);
+
+  draftExtraUsers.forEach((uname) => {
+    const pill = document.createElement("span");
+    pill.className = "tracked-pill";
+    const label = document.createElement("span");
+    label.textContent = `@${uname}`;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "tracked-remove-btn";
+    btn.title = `Rimuovi @${uname}`;
+    btn.textContent = "×";
+    btn.addEventListener("click", () => removeDraftUser(uname));
+    pill.append(label, btn);
+    trackedUsersList.appendChild(pill);
+  });
+
+  usersSaveBtn.textContent = hasDraftUsersChanged()
+    ? "Salva e aggiorna watchlist"
+    : "Chiudi senza modifiche";
+}
+
+function renderSocialPickerList() {
+  socialUsersList.innerHTML = "";
+
+  if (!socialConnections.length) {
+    const note = document.createElement("div");
+    note.className = "social-empty-note";
+    note.textContent =
+      "Elenco follower/following non ancora sincronizzato. Puoi già aggiungere qualsiasi @username manualmente qui sopra oppure avviare un aggiornamento per importare i tuoi contatti da Letterboxd.";
+    socialUsersList.appendChild(note);
+    return;
+  }
+
+  const q = socialSearchInput.value.trim().toLowerCase();
+
+  const filtered = socialConnections.filter((person) => {
+    if (activeSocialTab === "following" && !person.is_following) return false;
+    if (activeSocialTab === "followers" && !person.is_follower) return false;
+    if (!q) return true;
+    const uname = (person.username || "").toLowerCase();
+    const dname = (person.display_name || "").toLowerCase();
+    return uname.includes(q) || dname.includes(q);
+  });
+
+  if (!filtered.length) {
+    const empty = document.createElement("div");
+    empty.className = "social-empty-note";
+    empty.textContent = "Nessun profilo trovato per questo filtro.";
+    socialUsersList.appendChild(empty);
+    return;
+  }
+
+  const fragment = document.createDocumentFragment();
+  filtered.forEach((person) => {
+    const uname = normalizeUsername(person.username);
+    const isAdded = draftExtraUsers.includes(uname);
+
+    const row = document.createElement("div");
+    row.className = "social-user-row";
+
+    const meta = document.createElement("div");
+    meta.className = "social-user-meta";
+
+    const name = document.createElement("div");
+    name.className = "social-user-name";
+    name.textContent = person.display_name || uname;
+
+    const sub = document.createElement("div");
+    sub.className = "social-user-sub";
+    const handle = document.createElement("span");
+    handle.textContent = `@${uname}`;
+
+    const badge = document.createElement("span");
+    badge.className = "social-rel-badge";
+    if (person.is_following && person.is_follower) {
+      badge.textContent = "Reciproco";
+    } else if (person.is_following) {
+      badge.textContent = "Segui";
+    } else {
+      badge.textContent = "Ti segue";
+    }
+
+    sub.append(handle, badge);
+    meta.append(name, sub);
+
+    const actionBtn = document.createElement("button");
+    actionBtn.type = "button";
+    actionBtn.className = `social-toggle-btn${isAdded ? " is-added" : ""}`;
+    actionBtn.textContent = isAdded ? "Rimuovi" : "+ Aggiungi";
+    actionBtn.addEventListener("click", () => {
+      if (isAdded) {
+        removeDraftUser(uname);
+      } else {
+        addDraftUser(uname);
+      }
+    });
+
+    row.append(meta, actionBtn);
+    fragment.appendChild(row);
+  });
+
+  socialUsersList.appendChild(fragment);
+}
+
+async function saveUsersAndTriggerSync() {
+  if (!hasDraftUsersChanged()) {
+    closeUsersModal();
+    return;
+  }
+
+  // Se vengono aggiunti nuovi utenti, selezioniamoli subito così al termine siano visibili
+  draftExtraUsers.forEach((u) => selectedUsers.add(u));
+  saveSelectedUsers();
+
+  if (isLocalMode()) {
+    try {
+      const resp = await fetch("/api/users", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ extra_users: draftExtraUsers })
+      });
+      if (!resp.ok) {
+        throw new Error(`HTTP ${resp.status}`);
+      }
+      closeUsersModal();
+      await triggerLocalUpdate();
+    } catch (err) {
+      showUsersModalError(`Impossibile salvare la lista utenti in locale (${err.message}).`);
+    }
+    return;
+  }
+
+  let token = loadGithubToken();
+  if (!token) {
+    const typed = usersTokenInput.value.trim();
+    if (!typed) {
+      usersTokenBox.classList.remove("hidden");
+      showUsersModalError("Inserisci il tuo token GitHub per salvare e sincronizzare la lista utenti.");
+      usersTokenInput.focus();
+      return;
+    }
+    token = typed;
+    saveGithubToken(token);
+  }
+
+  const extraCopy = [...draftExtraUsers];
+  closeUsersModal();
+  await triggerGithubUpdate({
+    update_users_list: "true",
+    extra_users: extraCopy.join(",")
+  });
 }
 
 /* --- AGGIORNAMENTO LOCALE (src/server.py) --- */
@@ -275,7 +609,7 @@ async function triggerLocalUpdate() {
       setUpdatingUi(false);
       openModal("feedback", {
         title: "Aggiornamento diretto non attivo",
-        text: "Chiudi la vecchia finestra e riavvia la webapp con il nuovo avvia_webapp.bat (che usa src/server.py).",
+        text: "Chiudi la vecchia finestra e riavvia la webapp con avvia_webapp.bat (che usa src/server.py).",
         isError: true
       });
       return;
@@ -346,16 +680,16 @@ async function waitForPagesPublish(previousUpdatedAt) {
         return true;
       }
     } catch {
-      // Riprova al ciclo successivo
+      // Riprova
     }
   }
   return false;
 }
 
-async function triggerGithubUpdate() {
+async function triggerGithubUpdate(workflowInputs = null) {
   let token = loadGithubToken();
 
-  if (!githubTokenBox.classList.contains("hidden")) {
+  if (!workflowInputs && !githubTokenBox.classList.contains("hidden")) {
     const typed = githubTokenInput.value.trim();
     if (!typed) {
       showInlineError("Inserisci il tuo token GitHub per avviare l'aggiornamento.");
@@ -367,6 +701,7 @@ async function triggerGithubUpdate() {
   }
 
   if (!token) {
+    openModal("confirm");
     githubTokenBox.classList.remove("hidden");
     githubTokenSaved.classList.add("hidden");
     showInlineError("Inserisci il tuo token GitHub per avviare l'aggiornamento.");
@@ -381,11 +716,14 @@ async function triggerGithubUpdate() {
   const { owner, repo, workflow, branch } = GITHUB_CONFIG;
 
   try {
-    // 1. Legge l'ID dell'ultima esecuzione precedente per riconoscere con certezza quella nuova
     const existingRuns = await fetchLatestDispatchRun(token);
     const previousRunId = existingRuns && existingRuns.length > 0 ? existingRuns[0].id : 0;
 
-    // 2. Avvia il workflow
+    const dispatchBody = { ref: branch };
+    if (workflowInputs) {
+      dispatchBody.inputs = workflowInputs;
+    }
+
     const dispatchUrl = `https://api.github.com/repos/${owner}/${repo}/actions/workflows/${encodeURIComponent(workflow)}/dispatches`;
     const dispatchResp = await fetch(dispatchUrl, {
       method: "POST",
@@ -393,7 +731,7 @@ async function triggerGithubUpdate() {
         ...githubHeaders(token),
         "Content-Type": "application/json"
       },
-      body: JSON.stringify({ ref: branch })
+      body: JSON.stringify(dispatchBody)
     });
 
     if (dispatchResp.status === 401) {
@@ -417,11 +755,20 @@ async function triggerGithubUpdate() {
       return;
     }
 
+    if (dispatchResp.status === 422) {
+      setUpdatingUi(false);
+      openModal("feedback", {
+        title: "Workflow YAML da aggiornare",
+        text: "Assicurati di aver caricato su GitHub il nuovo file .github/workflows/update_watchlist.yaml con gli input extra_users.",
+        isError: true
+      });
+      return;
+    }
+
     if (!dispatchResp.ok) {
       throw new Error(`GitHub ha risposto HTTP ${dispatchResp.status}`);
     }
 
-    // 3. Attende che GitHub crei la nuova run
     updateProgressText.textContent = "Richiesta accettata: in attesa dell'avvio su GitHub Actions...";
     let targetRun = null;
 
@@ -447,11 +794,10 @@ async function triggerGithubUpdate() {
       return;
     }
 
-    // 4. Segue l'avanzamento della run fino al completamento
     const runUrl = `https://api.github.com/repos/${owner}/${repo}/actions/runs/${targetRun.id}`;
     let finalRun = targetRun;
 
-    for (let i = 0; i < 90; i++) {
+    for (let i = 0; i < 120; i++) {
       const resp = await fetch(runUrl, { headers: githubHeaders(token), cache: "no-store" });
       if (resp.ok) {
         finalRun = await resp.json();
@@ -490,7 +836,6 @@ async function triggerGithubUpdate() {
       return;
     }
 
-    // 5. Attende la pubblicazione aggiornata su GitHub Pages e ricarica la pagina
     const published = await waitForPagesPublish(previousUpdatedAt);
     setUpdatingUi(false);
     await loadData();
@@ -504,7 +849,7 @@ async function triggerGithubUpdate() {
     } else {
       openModal("feedback", {
         title: "Aggiornamento completato su GitHub",
-        text: "Lo script è terminato con successo; GitHub Pages potrebbe impiegare ancora qualche secondo a propagare i dati. Ricarica tra un attimo se l'orario non è ancora cambiato.",
+        text: "Lo script è terminato con successo; GitHub Pages potrebbe impiegare ancora qualche secondo a propagare i dati.",
         isError: false
       });
     }
@@ -518,7 +863,134 @@ async function triggerGithubUpdate() {
   }
 }
 
-/* --- CARICAMENTO E RENDER DATI --- */
+/* --- CARICAMENTO, FILTRO UTENTI E RENDER DATI --- */
+
+function initUsersFromData(data) {
+  ownerUsername = normalizeUsername(data.username);
+  socialConnections = Array.isArray(data.social) ? data.social : [];
+
+  if (Array.isArray(data.users) && data.users.length > 0) {
+    activeUsersData = data.users.map((u) => ({
+      username: normalizeUsername(u.username),
+      display_name: u.display_name || u.username,
+      is_owner: Boolean(u.is_owner),
+      count: typeof u.count === "number" ? u.count : 0
+    }));
+  } else {
+    activeUsersData = [
+      {
+        username: ownerUsername || "utente",
+        display_name: data.username || "Utente",
+        is_owner: true,
+        count: Array.isArray(data.movies) ? data.movies.length : 0
+      }
+    ];
+  }
+
+  const validSet = new Set(activeUsersData.map((u) => u.username));
+  const savedSelection = loadSavedSelectedUsers();
+
+  selectedUsers.clear();
+  if (savedSelection && savedSelection.length > 0) {
+    savedSelection.forEach((u) => {
+      if (validSet.has(u)) selectedUsers.add(u);
+    });
+  }
+
+  if (selectedUsers.size === 0) {
+    activeUsersData.forEach((u) => selectedUsers.add(u.username));
+  }
+  saveSelectedUsers();
+}
+
+function renderUsersFilterBar() {
+  usersFilterBar.innerHTML = "";
+
+  if (activeUsersData.length > 1) {
+    const allSelected = selectedUsers.size === activeUsersData.length;
+    const allBtn = document.createElement("button");
+    allBtn.type = "button";
+    allBtn.className = `user-chip${allSelected ? " active" : ""}`;
+    allBtn.textContent = "Tutti";
+    allBtn.title = "Seleziona tutte le watchlist attive";
+    allBtn.addEventListener("click", () => {
+      activeUsersData.forEach((u) => selectedUsers.add(u.username));
+      saveSelectedUsers();
+      renderUsersFilterBar();
+      syncMatchModeButtons();
+      refreshDynamicFiltersAndList();
+    });
+    usersFilterBar.appendChild(allBtn);
+  }
+
+  activeUsersData.forEach((user) => {
+    const isSelected = selectedUsers.has(user.username);
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = `user-chip${isSelected ? " active" : ""}`;
+    chip.title = user.is_owner
+      ? `La tua watchlist (@${user.username})`
+      : `Watchlist di @${user.username} (clicca per attivare/disattivare)`;
+
+    const nameSpan = document.createElement("span");
+    nameSpan.textContent = user.is_owner ? `Tu (@${user.username})` : `@${user.username}`;
+
+    const countSpan = document.createElement("span");
+    countSpan.className = "user-chip-count";
+    countSpan.textContent = `(${user.count})`;
+
+    chip.append(nameSpan, countSpan);
+
+    chip.addEventListener("click", () => {
+      if (selectedUsers.has(user.username)) {
+        if (selectedUsers.size > 1) {
+          selectedUsers.delete(user.username);
+        } else if (activeUsersData.length > 1) {
+          // Se è l'unico selezionato e ci clicchi sopra, riattiva l'utente principale
+          selectedUsers.clear();
+          selectedUsers.add(activeUsersData[0].username);
+        }
+      } else {
+        selectedUsers.add(user.username);
+      }
+      saveSelectedUsers();
+      renderUsersFilterBar();
+      syncMatchModeButtons();
+      refreshDynamicFiltersAndList();
+    });
+
+    usersFilterBar.appendChild(chip);
+  });
+
+  syncMatchModeButtons();
+}
+
+function getItemUsers(item) {
+  if (Array.isArray(item.users) && item.users.length > 0) {
+    return item.users.map(normalizeUsername).filter(Boolean);
+  }
+  return ownerUsername ? [ownerUsername] : [];
+}
+
+function getItemsForSelectedUsers() {
+  if (selectedUsers.size === 0) return allItems;
+  const selectedArr = Array.from(selectedUsers);
+
+  return allItems.filter((item) => {
+    const itemUsers = getItemUsers(item);
+    if (selectedArr.length > 1 && userMatchMode === "intersection") {
+      return selectedArr.every((u) => itemUsers.includes(u));
+    }
+    return selectedArr.some((u) => itemUsers.includes(u));
+  });
+}
+
+function refreshDynamicFiltersAndList() {
+  const userItems = getItemsForSelectedUsers();
+  updateFilterCounts(userItems);
+  populateGenreFilter(userItems);
+  applyFilters(userItems);
+}
 
 async function loadData() {
   syncViewButtons();
@@ -529,12 +1001,12 @@ async function loadData() {
     }
     const data = await response.json();
     currentUpdatedAt = data.updated_at || null;
+    allItems = Array.isArray(data.movies) ? data.movies : [];
+    initUsersFromData(data);
     renderHeader(data);
     renderErrors(data.errors || []);
-    allItems = Array.isArray(data.movies) ? data.movies : [];
-    updateFilterCounts();
-    populateGenreFilter();
-    applyFilters();
+    renderUsersFilterBar();
+    refreshDynamicFiltersAndList();
   } catch (err) {
     setBadge("error", "Errore di caricamento");
     metaInfo.textContent = "Impossibile caricare i dati.";
@@ -561,8 +1033,10 @@ function renderHeader(data) {
       })
     : "mai aggiornato";
 
+  const extraCount = Math.max(0, activeUsersData.length - 1);
+  const extraLabel = extraCount > 0 ? ` (+${extraCount} profili)` : "";
   const sourceLabel = data.source === "csv_fallback" ? " · Sorgente: CSV fallback" : "";
-  metaInfo.textContent = `@${user} · Aggiornato ${dateText}${sourceLabel}`;
+  metaInfo.textContent = `@${user}${extraLabel} · Aggiornato ${dateText}${sourceLabel}`;
 
   const hasErrors = Array.isArray(data.errors) && data.errors.length > 0;
   if (data.status === "error") {
@@ -609,14 +1083,14 @@ function hasGenre(item, genre) {
   return Array.isArray(item.genres) && item.genres.includes(genre);
 }
 
-function updateFilterCounts() {
+function updateFilterCounts(baseItems) {
   const counts = {
-    all: allItems.length,
-    available: allItems.filter((m) => Array.isArray(m.platforms) && m.platforms.length > 0).length,
-    netflix: allItems.filter((m) => hasPlatform(m, "netflix")).length,
-    prime: allItems.filter((m) => hasPlatform(m, "prime")).length,
-    disney: allItems.filter((m) => hasPlatform(m, "disney")).length,
-    unavailable: allItems.filter((m) => !m.platforms || m.platforms.length === 0).length
+    all: baseItems.length,
+    available: baseItems.filter((m) => Array.isArray(m.platforms) && m.platforms.length > 0).length,
+    netflix: baseItems.filter((m) => hasPlatform(m, "netflix")).length,
+    prime: baseItems.filter((m) => hasPlatform(m, "prime")).length,
+    disney: baseItems.filter((m) => hasPlatform(m, "disney")).length,
+    unavailable: baseItems.filter((m) => !m.platforms || m.platforms.length === 0).length
   };
 
   const labels = {
@@ -634,9 +1108,9 @@ function updateFilterCounts() {
   });
 }
 
-function populateGenreFilter() {
+function populateGenreFilter(baseItems) {
   const genreCounts = new Map();
-  allItems.forEach((item) => {
+  baseItems.forEach((item) => {
     if (!Array.isArray(item.genres)) return;
     item.genres.forEach((g) => {
       genreCounts.set(g, (genreCounts.get(g) || 0) + 1);
@@ -710,11 +1184,11 @@ function sortItems(items) {
   return sorted;
 }
 
-function applyFilters() {
+function applyFilters(baseItems = getItemsForSelectedUsers()) {
   const query = searchInput.value.trim().toLowerCase();
   searchClear.classList.toggle("hidden", query.length === 0);
 
-  const filtered = allItems.filter((item) => {
+  const filtered = baseItems.filter((item) => {
     const platforms = Array.isArray(item.platforms) ? item.platforms : [];
     if (activeFilter === "available" && platforms.length === 0) return false;
     if (activeFilter === "unavailable" && platforms.length > 0) return false;
@@ -733,25 +1207,30 @@ function applyFilters() {
     return title.includes(query) || year.includes(query) || genresText.includes(query);
   });
 
-  const totalMovies = allItems.filter((item) => !isTvSeries(item)).length;
-  const totalSeries = allItems.filter((item) => isTvSeries(item)).length;
+  const totalMovies = baseItems.filter((item) => !isTvSeries(item)).length;
+  const totalSeries = baseItems.filter((item) => isTvSeries(item)).length;
 
   const filteredMovies = sortItems(filtered.filter((item) => !isTvSeries(item)));
   const filteredSeries = sortItems(filtered.filter((item) => isTvSeries(item)));
 
-  counter.textContent = `${filtered.length} di ${allItems.length} titoli`;
+  counter.textContent = `${filtered.length} di ${baseItems.length} titoli`;
   moviesCount.textContent = `${filteredMovies.length} di ${totalMovies}`;
   seriesCount.textContent = `${filteredSeries.length} di ${totalSeries}`;
+
+  const emptyCommonHint =
+    selectedUsers.size > 1 && userMatchMode === "intersection"
+      ? "Nessun titolo in comune trovato per i profili e i filtri selezionati."
+      : null;
 
   renderCollection(
     moviesContainer,
     filteredMovies,
-    totalMovies === 0 ? "Nessun film in watchlist." : "Nessun film corrisponde ai filtri selezionati."
+    emptyCommonHint || (totalMovies === 0 ? "Nessun film in watchlist." : "Nessun film corrisponde ai filtri selezionati.")
   );
   renderCollection(
     seriesContainer,
     filteredSeries,
-    totalSeries === 0 ? "Nessuna serie TV in watchlist." : "Nessuna serie TV corrisponde ai filtri selezionati."
+    emptyCommonHint || (totalSeries === 0 ? "Nessuna serie TV in watchlist." : "Nessuna serie TV corrisponde ai filtri selezionati.")
   );
 }
 
@@ -766,6 +1245,25 @@ function formatRuntime(minutes, compactOnly = false) {
   const m = minutes % 60;
   const compact = m > 0 ? `${h}h ${m}m` : `${h}h`;
   return compactOnly ? compact : `${compact} (${minutes} min)`;
+}
+
+function buildUsersBadgesRow(item) {
+  if (activeUsersData.length <= 1) return null;
+  const itemUsers = getItemUsers(item);
+  if (!itemUsers.length) return null;
+
+  const row = document.createElement("div");
+  row.className = "card-users-row";
+  const isShared = itemUsers.length > 1;
+
+  itemUsers.forEach((uname) => {
+    const tag = document.createElement("span");
+    tag.className = `card-user-tag${isShared ? " is-shared" : ""}`;
+    tag.textContent = uname === ownerUsername ? "Tu" : `@${uname}`;
+    row.appendChild(tag);
+  });
+
+  return row;
 }
 
 function buildPosterElement(item, includeRatingOverlay = false) {
@@ -947,6 +1445,11 @@ function buildListCard(item) {
     main.appendChild(genresWrap);
   }
 
+  const usersRow = buildUsersBadgesRow(item);
+  if (usersRow) {
+    main.appendChild(usersRow);
+  }
+
   const platformsWrap = document.createElement("div");
   platformsWrap.className = "card-platforms";
   appendPlatforms(platformsWrap, item, false);
@@ -992,6 +1495,11 @@ function buildGridCard(item) {
     body.appendChild(genres);
   }
 
+  const usersRow = buildUsersBadgesRow(item);
+  if (usersRow) {
+    body.appendChild(usersRow);
+  }
+
   const platformsWrap = document.createElement("div");
   platformsWrap.className = "poster-card-platforms";
   appendPlatforms(platformsWrap, item, true);
@@ -1021,6 +1529,42 @@ function renderCollection(container, items, emptyMessage) {
 }
 
 /* --- EVENTI --- */
+
+manageUsersBtn.addEventListener("click", openUsersModal);
+addUserInlineBtn.addEventListener("click", openUsersModal);
+usersModalCloseX.addEventListener("click", closeUsersModal);
+usersCancelBtn.addEventListener("click", closeUsersModal);
+usersSaveBtn.addEventListener("click", saveUsersAndTriggerSync);
+
+manualUserForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const val = manualUserInput.value.trim();
+  if (!val) return;
+  addDraftUser(val);
+  manualUserInput.value = "";
+  manualUserInput.focus();
+});
+
+socialTabs.addEventListener("click", (event) => {
+  const tab = event.target.closest(".social-tab");
+  if (!tab) return;
+  activeSocialTab = tab.dataset.rel;
+  socialTabs.querySelectorAll(".social-tab").forEach((t) => {
+    t.classList.toggle("active", t === tab);
+  });
+  renderSocialPickerList();
+});
+
+socialSearchInput.addEventListener("input", renderSocialPickerList);
+
+userMatchToggle.addEventListener("click", (event) => {
+  const btn = event.target.closest(".match-btn");
+  if (!btn) return;
+  userMatchMode = btn.dataset.mode === "intersection" ? "intersection" : "union";
+  saveMatchMode(userMatchMode);
+  syncMatchModeButtons();
+  refreshDynamicFiltersAndList();
+});
 
 updateBtn.addEventListener("click", () => {
   if (isUpdating) return;
@@ -1087,7 +1631,7 @@ genreFilter.addEventListener("change", (event) => {
   applyFilters();
 });
 
-searchInput.addEventListener("input", applyFilters);
+searchInput.addEventListener("input", () => applyFilters());
 
 searchClear.addEventListener("click", () => {
   searchInput.value = "";

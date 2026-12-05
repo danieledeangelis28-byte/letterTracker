@@ -18,6 +18,8 @@ def main():
             source=result["source"],
             movies=movies,
             errors=errors,
+            users=result.get("users", []),
+            social=result.get("social", []),
         )
     except Exception as exc:
         payload = exporter.save_webapp_data(
@@ -37,7 +39,8 @@ def main():
     available_count = sum(1 for m in payload["movies"] if m.get("platforms"))
     print(
         f"\nCompletato! Stato: {payload['status']} | "
-        f"Film salvati: {len(payload['movies'])} | "
+        f"Utenti: {len(payload.get('users', []))} | "
+        f"Titoli unici salvati: {len(payload['movies'])} | "
         f"Disponibili su Netflix/Prime/Disney+: {available_count} | "
         f"Errori/Avvisi: {len(payload['errors'])}"
     )
