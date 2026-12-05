@@ -1,0 +1,3012 @@
+{
+  "updated_at": "2026-12-05T15:22:26+01:00",
+  "username": "Daniele_28",
+  "source": "letterboxd",
+  "status": "ok",
+  "errors": [],
+  "movies": [
+    {
+      "slug": "the-vanishing",
+      "title": "The Vanishing",
+      "year": 1988,
+      "runtime_minutes": 106,
+      "tmdb_id": 8740,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-vanishing/",
+      "rating": 4.01,
+      "vote_count": 205913,
+      "genres": [
+        "Thriller",
+        "Mistero"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/iUsMvN4vgrjdTfYYxBHvkCvKJH4.jpg"
+    },
+    {
+      "slug": "the-survivor-2021",
+      "title": "The Survivor",
+      "year": 2021,
+      "runtime_minutes": 129,
+      "tmdb_id": 606870,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-survivor-2021/",
+      "rating": 3.34,
+      "vote_count": 5625,
+      "genres": [
+        "Storia",
+        "Azione",
+        "Dramma"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.ab11653b-2cf7-46dd-bb37-fbf199a3a5ab",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/lSmABMwMrNlyhzJJmxZjpWmr4Bp.jpg"
+    },
+    {
+      "slug": "generation-kill",
+      "title": "Generation Kill",
+      "year": 2008,
+      "runtime_minutes": 472,
+      "tmdb_id": 17035,
+      "tmdb_type": "tv",
+      "letterboxd_url": "https://letterboxd.com/film/generation-kill/",
+      "rating": 4.31,
+      "vote_count": 20439,
+      "genres": [
+        "War & Politics",
+        "Dramma",
+        "Action & Adventure"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/wiihoYOODwh82xVzPoiaztlg6c9.jpg"
+    },
+    {
+      "slug": "den-of-thieves",
+      "title": "Den of Thieves",
+      "year": 2018,
+      "runtime_minutes": 140,
+      "tmdb_id": 449443,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/den-of-thieves/",
+      "rating": 3.28,
+      "vote_count": 151628,
+      "genres": [
+        "Crime",
+        "Thriller",
+        "Azione"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/hlmFDV6m98WkEzPwEWIbsPOXHxH.jpg"
+    },
+    {
+      "slug": "how-to-rob-a-bank-2026",
+      "title": "How to Rob a Bank",
+      "year": 2026,
+      "runtime_minutes": 122,
+      "tmdb_id": 1437511,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/how-to-rob-a-bank-2026/",
+      "rating": 3.06,
+      "vote_count": 71199,
+      "genres": [
+        "Azione",
+        "Crime",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/c0wJ0zBp0pgacpdn3foT9MlFZpW.jpg"
+    },
+    {
+      "slug": "disclosure-day",
+      "title": "Disclosure Day",
+      "year": 2026,
+      "runtime_minutes": 146,
+      "tmdb_id": 1275779,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/disclosure-day/",
+      "rating": 3.0,
+      "vote_count": 1159989,
+      "genres": [
+        "Fantascienza",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/2HfLCkrCc7mnT15lp8tfZag1a9L.jpg"
+    },
+    {
+      "slug": "road-house-2024",
+      "title": "Road House",
+      "year": 2024,
+      "runtime_minutes": 121,
+      "tmdb_id": 359410,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/road-house-2024/",
+      "rating": 2.7,
+      "vote_count": 478323,
+      "genres": [
+        "Azione",
+        "Thriller",
+        "Dramma"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.030bd4c8-654d-4727-a49b-e910b6a8095f",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/fDEdtS4P0gJsxHDIt8dG8TR5dx1.jpg"
+    },
+    {
+      "slug": "logan-lucky",
+      "title": "Logan Lucky",
+      "year": 2017,
+      "runtime_minutes": 119,
+      "tmdb_id": 399170,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/logan-lucky/",
+      "rating": 3.56,
+      "vote_count": 312118,
+      "genres": [
+        "Commedia",
+        "Crime"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/xMafnjrVWxdHtIS4ku1lrcNn1ZO.jpg"
+    },
+    {
+      "slug": "primer",
+      "title": "Primer",
+      "year": 2004,
+      "runtime_minutes": 77,
+      "tmdb_id": 14337,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/primer/",
+      "rating": 3.55,
+      "vote_count": 193076,
+      "genres": [
+        "Fantascienza",
+        "Dramma",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/xEoq2WmDzpzxhkHEsmOYOg6BPg6.jpg"
+    },
+    {
+      "slug": "richard-jewell",
+      "title": "Richard Jewell",
+      "year": 2019,
+      "runtime_minutes": 131,
+      "tmdb_id": 292011,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/richard-jewell/",
+      "rating": 3.64,
+      "vote_count": 142892,
+      "genres": [
+        "Dramma",
+        "Storia"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/7yfq9mwti2edPzhsCD0NZ5zWH1j.jpg"
+    },
+    {
+      "slug": "the-game",
+      "title": "The Game",
+      "year": 1997,
+      "runtime_minutes": 129,
+      "tmdb_id": 2649,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-game/",
+      "rating": 3.83,
+      "vote_count": 719314,
+      "genres": [
+        "Dramma",
+        "Thriller",
+        "Mistero"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/xYPYjPDP1gT4rQTe6QAn6irVK2j.jpg"
+    },
+    {
+      "slug": "cherry-2021",
+      "title": "Cherry",
+      "year": 2021,
+      "runtime_minutes": 142,
+      "tmdb_id": 544401,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/cherry-2021/",
+      "rating": 2.99,
+      "vote_count": 106153,
+      "genres": [
+        "Dramma",
+        "Crime"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/1Fr1vqxMWxbgMVdAgy5Ys94ukav.jpg"
+    },
+    {
+      "slug": "pressure-2026",
+      "title": "Pressure",
+      "year": 2026,
+      "runtime_minutes": 101,
+      "tmdb_id": 1318413,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/pressure-2026/",
+      "rating": 3.54,
+      "vote_count": 149591,
+      "genres": [
+        "Thriller",
+        "Storia",
+        "Guerra"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/gFjEggtrejCN79r6SXRjM269OtG.jpg"
+    },
+    {
+      "slug": "glory",
+      "title": "Glory",
+      "year": 1989,
+      "runtime_minutes": 122,
+      "tmdb_id": 9665,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/glory/",
+      "rating": 3.79,
+      "vote_count": 103932,
+      "genres": [
+        "Dramma",
+        "Storia",
+        "Guerra"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/yDdy6we5DVLC9MblQ3z9X5VJhJy.jpg"
+    },
+    {
+      "slug": "the-usual-suspects",
+      "title": "The Usual Suspects",
+      "year": 1995,
+      "runtime_minutes": 106,
+      "tmdb_id": 629,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-usual-suspects/",
+      "rating": 4.08,
+      "vote_count": 1183056,
+      "genres": [
+        "Dramma",
+        "Crime",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/niMggxAW9Ig34cGL0ZITSNcjoeO.jpg"
+    },
+    {
+      "slug": "pusher",
+      "title": "Pusher",
+      "year": 1996,
+      "runtime_minutes": 110,
+      "tmdb_id": 2061,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/pusher/",
+      "rating": 3.74,
+      "vote_count": 148735,
+      "genres": [
+        "Azione",
+        "Crime",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/s9FoSNd2142fHFOlwNMOJD5Wibr.jpg"
+    },
+    {
+      "slug": "zero-dark-thirty",
+      "title": "Zero Dark Thirty",
+      "year": 2012,
+      "runtime_minutes": 157,
+      "tmdb_id": 97630,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/zero-dark-thirty/",
+      "rating": 3.71,
+      "vote_count": 306221,
+      "genres": [
+        "Thriller",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/dznwY5GlduCOxYvH9V0AYnVOPYr.jpg"
+    },
+    {
+      "slug": "letters-from-iwo-jima",
+      "title": "Letters from Iwo Jima",
+      "year": 2006,
+      "runtime_minutes": 141,
+      "tmdb_id": 1251,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/letters-from-iwo-jima/",
+      "rating": 3.95,
+      "vote_count": 80597,
+      "genres": [
+        "Azione",
+        "Dramma",
+        "Guerra"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/j5UAUYqXBrRiotDcjftmaTVmKXt.jpg"
+    },
+    {
+      "slug": "what-happened-to-monday",
+      "title": "What Happened to Monday",
+      "year": 2017,
+      "runtime_minutes": 123,
+      "tmdb_id": 406990,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/what-happened-to-monday/",
+      "rating": 3.16,
+      "vote_count": 265299,
+      "genres": [
+        "Fantascienza",
+        "Thriller",
+        "Mistero",
+        "Azione"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/aOuklSmOvDJmznqV6aRF1tcDzyw.jpg"
+    },
+    {
+      "slug": "nebraska",
+      "title": "Nebraska",
+      "year": 2013,
+      "runtime_minutes": 115,
+      "tmdb_id": 129670,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/nebraska/",
+      "rating": 3.99,
+      "vote_count": 114812,
+      "genres": [
+        "Dramma",
+        "Avventura"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.ad406905-63fc-4592-81ad-e9f97da4aa2b",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/o1t2Mw18EEBnl8v4Nby3PFjxnM1.jpg"
+    },
+    {
+      "slug": "hamburger-hill",
+      "title": "Hamburger Hill",
+      "year": 1987,
+      "runtime_minutes": 110,
+      "tmdb_id": 10652,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/hamburger-hill/",
+      "rating": 3.35,
+      "vote_count": 17046,
+      "genres": [
+        "Guerra",
+        "Azione",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/cBEinKPFzCJBJIHMOFPcy2r5B7d.jpg"
+    },
+    {
+      "slug": "the-big-red-one",
+      "title": "The Big Red One",
+      "year": 1980,
+      "runtime_minutes": 162,
+      "tmdb_id": 16121,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-big-red-one/",
+      "rating": 3.65,
+      "vote_count": 14562,
+      "genres": [
+        "Dramma",
+        "Guerra"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/cYjlXM9Ep8E5qqmBeEZSMOdhOgp.jpg"
+    },
+    {
+      "slug": "manchester-by-the-sea",
+      "title": "Manchester by the Sea",
+      "year": 2016,
+      "runtime_minutes": 138,
+      "tmdb_id": 334541,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/manchester-by-the-sea/",
+      "rating": 4.14,
+      "vote_count": 1237525,
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/jEmX3NNU54Nkqcn5GDXF43RBXJ1.jpg"
+    },
+    {
+      "slug": "the-hunt-2012",
+      "title": "The Hunt",
+      "year": 2012,
+      "runtime_minutes": 116,
+      "tmdb_id": 103663,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-hunt-2012/",
+      "rating": 4.29,
+      "vote_count": 750510,
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/foPpZ01yEQFl4qpFfQmy5xaMv84.jpg"
+    },
+    {
+      "slug": "escape-to-victory",
+      "title": "Escape to Victory",
+      "year": 1981,
+      "runtime_minutes": 116,
+      "tmdb_id": 17360,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/escape-to-victory/",
+      "rating": 3.33,
+      "vote_count": 26999,
+      "genres": [
+        "Dramma",
+        "Guerra"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/nFIOQ467y2it30PoQZAD1odryVI.jpg"
+    },
+    {
+      "slug": "hokum",
+      "title": "Hokum",
+      "year": 2026,
+      "runtime_minutes": 108,
+      "tmdb_id": 1430077,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/hokum/",
+      "rating": 3.25,
+      "vote_count": 679767,
+      "genres": [
+        "Horror",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/nhF54SQmeaMUODgRKEuMMJoTysT.jpg"
+    },
+    {
+      "slug": "rush-2013",
+      "title": "Rush",
+      "year": 2013,
+      "runtime_minutes": 123,
+      "tmdb_id": 96721,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/rush-2013/",
+      "rating": 3.89,
+      "vote_count": 476896,
+      "genres": [
+        "Dramma",
+        "Azione"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.4eb84eac-0052-de32-885d-28b1841b9970",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/nJSq8k42bbM3fFjJxOSAXyllVNu.jpg"
+    },
+    {
+      "slug": "dog-day-afternoon",
+      "title": "Dog Day Afternoon",
+      "year": 1975,
+      "runtime_minutes": 124,
+      "tmdb_id": 968,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/dog-day-afternoon/",
+      "rating": 4.31,
+      "vote_count": 614133,
+      "genres": [
+        "Crime",
+        "Dramma",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/kxVjqcrWGoysfBsrXPQHVLRf1o2.jpg"
+    },
+    {
+      "slug": "demolition",
+      "title": "Demolition",
+      "year": 2015,
+      "runtime_minutes": 101,
+      "tmdb_id": 303991,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/demolition/",
+      "rating": 3.7,
+      "vote_count": 465320,
+      "genres": [
+        "Commedia",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/bpKejxx7LXsU4fDgIX5g7WPAOSU.jpg"
+    },
+    {
+      "slug": "thirteen-lives",
+      "title": "Thirteen Lives",
+      "year": 2022,
+      "runtime_minutes": 147,
+      "tmdb_id": 698948,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/thirteen-lives/",
+      "rating": 3.8,
+      "vote_count": 91255,
+      "genres": [
+        "Dramma",
+        "Thriller"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.8694a84a-d04f-414a-b865-dc148ff3d751",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/fvTvql7c01aTvFDZrOwQJ7aFDwZ.jpg"
+    },
+    {
+      "slug": "the-finest-hours-2016",
+      "title": "The Finest Hours",
+      "year": 2016,
+      "runtime_minutes": 117,
+      "tmdb_id": 300673,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-finest-hours-2016/",
+      "rating": 3.15,
+      "vote_count": 32807,
+      "genres": [
+        "Azione",
+        "Dramma",
+        "Storia",
+        "Thriller"
+      ],
+      "platforms": [
+        {
+          "id": "disney",
+          "name": "Disney+",
+          "url": "https://www.disneyplus.com/browse/entity-9dbf4c36-2edb-4f10-9515-91174e86e840",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/iTESsq8zphTv0Xni3Me1zvzlBmI.jpg"
+    },
+    {
+      "slug": "unforgiven",
+      "title": "Unforgiven",
+      "year": 1992,
+      "runtime_minutes": 130,
+      "tmdb_id": 33,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/unforgiven/",
+      "rating": 4.21,
+      "vote_count": 353765,
+      "genres": [
+        "Western"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/sorJusK8R693wst3JrqjW6VPIwl.jpg"
+    },
+    {
+      "slug": "12-angry-men",
+      "title": "12 Angry Men",
+      "year": 1957,
+      "runtime_minutes": 97,
+      "tmdb_id": 389,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/12-angry-men/",
+      "rating": 4.63,
+      "vote_count": 1845763,
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.c8b6b788-95ee-1a10-9b93-672cd7835109",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/6lvkCuYuqpbmK1OPcv5oKleWbgV.jpg"
+    },
+    {
+      "slug": "blue-ruin",
+      "title": "Blue Ruin",
+      "year": 2013,
+      "runtime_minutes": 90,
+      "tmdb_id": 188166,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/blue-ruin/",
+      "rating": 3.7,
+      "vote_count": 128070,
+      "genres": [
+        "Crime",
+        "Thriller"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.28e813fe-44ca-4cd3-b548-5f18b85cb1fa",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/qwEPingGcgDabBVak0g2avr1UDa.jpg"
+    },
+    {
+      "slug": "killer-joe",
+      "title": "Killer Joe",
+      "year": 2011,
+      "runtime_minutes": 102,
+      "tmdb_id": 73567,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/killer-joe/",
+      "rating": 3.5,
+      "vote_count": 81236,
+      "genres": [
+        "Crime",
+        "Thriller",
+        "Dramma"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.c0bbf790-cef4-93ab-c534-ce368ba03611",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/c2e0l4X8Owpcfuy8MTEmVji763s.jpg"
+    },
+    {
+      "slug": "the-rover",
+      "title": "The Rover",
+      "year": 2014,
+      "runtime_minutes": 103,
+      "tmdb_id": 157845,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-rover/",
+      "rating": 3.44,
+      "vote_count": 51719,
+      "genres": [
+        "Crime",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/ok2btRCJRlBhLleH9ZqfhwIsYXh.jpg"
+    },
+    {
+      "slug": "sweet-virginia",
+      "title": "Sweet Virginia",
+      "year": 2017,
+      "runtime_minutes": 94,
+      "tmdb_id": 413992,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/sweet-virginia/",
+      "rating": 3.1,
+      "vote_count": 14518,
+      "genres": [
+        "Dramma",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/oArWgsA0qwQyVRdUfgRSvwuQYAG.jpg"
+    },
+    {
+      "slug": "the-three-burials-of-melquiades-estrada",
+      "title": "The Three Burials of Melquiades Estrada",
+      "year": 2005,
+      "runtime_minutes": 121,
+      "tmdb_id": 8053,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-three-burials-of-melquiades-estrada/",
+      "rating": 3.74,
+      "vote_count": 16126,
+      "genres": [
+        "Avventura",
+        "Crime",
+        "Dramma",
+        "Mistero",
+        "Western"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/iV29mgewfk5xAgVcprxSpNYbWDY.jpg"
+    },
+    {
+      "slug": "65",
+      "title": "65",
+      "year": 2023,
+      "runtime_minutes": 92,
+      "tmdb_id": 700391,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/65/",
+      "rating": 2.15,
+      "vote_count": 224365,
+      "genres": [
+        "Azione",
+        "Avventura",
+        "Fantascienza"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/5xVipKDChjbXcvqDTMWHkL0fZDt.jpg"
+    },
+    {
+      "slug": "twelve-monkeys",
+      "title": "Twelve Monkeys",
+      "year": 1995,
+      "runtime_minutes": 129,
+      "tmdb_id": 63,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/twelve-monkeys/",
+      "rating": 3.89,
+      "vote_count": 519476,
+      "genres": [
+        "Fantascienza",
+        "Thriller",
+        "Mistero"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/9WfkdEGHO8K0AF8ahbc34zMzM4e.jpg"
+    },
+    {
+      "slug": "event-horizon",
+      "title": "Event Horizon",
+      "year": 1997,
+      "runtime_minutes": 96,
+      "tmdb_id": 8413,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/event-horizon/",
+      "rating": 3.35,
+      "vote_count": 274825,
+      "genres": [
+        "Horror",
+        "Fantascienza",
+        "Mistero"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/hfuo1sN4pIv0zBPGjPiiddD9G7f.jpg"
+    },
+    {
+      "slug": "frailty",
+      "title": "Frailty",
+      "year": 2001,
+      "runtime_minutes": 100,
+      "tmdb_id": 12149,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/frailty/",
+      "rating": 3.51,
+      "vote_count": 85106,
+      "genres": [
+        "Dramma",
+        "Thriller",
+        "Crime"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/5MymK7xUnZzEwhwJJkpciLArWeb.jpg"
+    },
+    {
+      "slug": "grave-encounters",
+      "title": "Grave Encounters",
+      "year": 2011,
+      "runtime_minutes": 93,
+      "tmdb_id": 50698,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/grave-encounters/",
+      "rating": 2.95,
+      "vote_count": 146191,
+      "genres": [
+        "Thriller",
+        "Horror"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.deb6460c-696b-3be6-94a1-0959ac7dc85c",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/dmqKiAsdF93QLYOgpA6f1I6KGtl.jpg"
+    },
+    {
+      "slug": "silence",
+      "title": "Silence",
+      "year": 2016,
+      "runtime_minutes": 161,
+      "tmdb_id": 68730,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/silence/",
+      "rating": 4.02,
+      "vote_count": 300962,
+      "genres": [
+        "Dramma",
+        "Storia"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/26nfQY68vryF7PcM6QoZyylsAuA.jpg"
+    },
+    {
+      "slug": "end-of-watch",
+      "title": "End of Watch",
+      "year": 2012,
+      "runtime_minutes": 109,
+      "tmdb_id": 77016,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/end-of-watch/",
+      "rating": 3.82,
+      "vote_count": 359198,
+      "genres": [
+        "Crime",
+        "Dramma",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/1utTYWCNgP3eIzmkzfZQvOrTuT1.jpg"
+    },
+    {
+      "slug": "primal-fear",
+      "title": "Primal Fear",
+      "year": 1996,
+      "runtime_minutes": 130,
+      "tmdb_id": 1592,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/primal-fear/",
+      "rating": 4.03,
+      "vote_count": 684944,
+      "genres": [
+        "Crime",
+        "Dramma",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/rUMCzqmCD37YlDvVK6T44DP0zXw.jpg"
+    },
+    {
+      "slug": "the-war-below",
+      "title": "The War Below",
+      "year": 2021,
+      "runtime_minutes": 97,
+      "tmdb_id": 810413,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-war-below/",
+      "rating": 3.16,
+      "vote_count": 3074,
+      "genres": [
+        "Guerra",
+        "Dramma",
+        "Storia"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/cdr6n7CuOyexmLUTynRgT3QRQSc.jpg"
+    },
+    {
+      "slug": "the-northman",
+      "title": "The Northman",
+      "year": 2022,
+      "runtime_minutes": 137,
+      "tmdb_id": 639933,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-northman/",
+      "rating": 3.77,
+      "vote_count": 991852,
+      "genres": [
+        "Azione",
+        "Avventura",
+        "Fantasy"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/et7Rkt23u2K98Jlf7o5jmIxdjqN.jpg"
+    },
+    {
+      "slug": "the-invisible-guest",
+      "title": "The Invisible Guest",
+      "year": 2016,
+      "runtime_minutes": 107,
+      "tmdb_id": 411088,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-invisible-guest/",
+      "rating": 3.97,
+      "vote_count": 216279,
+      "genres": [
+        "Dramma",
+        "Mistero",
+        "Thriller"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.66cccfcb-d0ca-479a-b480-6ea9c7ac0f16",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/jeDX0eAYbDsAP0hTuGrhZQWjoGW.jpg"
+    },
+    {
+      "slug": "the-assessment-2024",
+      "title": "The Assessment",
+      "year": 2024,
+      "runtime_minutes": 114,
+      "tmdb_id": 1317088,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-assessment-2024/",
+      "rating": 3.45,
+      "vote_count": 130720,
+      "genres": [
+        "Fantascienza",
+        "Thriller"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.0bfcc0a7-95a7-480e-8e15-44fca849c8ba",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/4ISBPG2wVQ0Z0234V7SlVv7w9BG.jpg"
+    },
+    {
+      "slug": "midsommar",
+      "title": "Midsommar",
+      "year": 2019,
+      "runtime_minutes": 147,
+      "tmdb_id": 530385,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/midsommar/",
+      "rating": 3.73,
+      "vote_count": 4194012,
+      "genres": [
+        "Horror",
+        "Dramma",
+        "Mistero"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/rzgPP3PCFou1VP4EE4fZ9jEd1J1.jpg"
+    },
+    {
+      "slug": "send-help",
+      "title": "Send Help",
+      "year": 2026,
+      "runtime_minutes": 113,
+      "tmdb_id": 1198994,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/send-help/",
+      "rating": 3.3,
+      "vote_count": 1205547,
+      "genres": [
+        "Horror",
+        "Thriller",
+        "Commedia"
+      ],
+      "platforms": [
+        {
+          "id": "disney",
+          "name": "Disney+",
+          "url": "https://www.disneyplus.com/browse/entity-d2bb248e-f448-442c-9063-3bf24723f278",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/2edNFsucd6n8EMOi7dvVhDw0g4A.jpg"
+    },
+    {
+      "slug": "contact",
+      "title": "Contact",
+      "year": 1997,
+      "runtime_minutes": 150,
+      "tmdb_id": 686,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/contact/",
+      "rating": 3.83,
+      "vote_count": 245865,
+      "genres": [
+        "Dramma",
+        "Fantascienza",
+        "Mistero"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/xu1Ah8JV1VQwsMV7MyzknTb4TQk.jpg"
+    },
+    {
+      "slug": "nope",
+      "title": "Nope",
+      "year": 2022,
+      "runtime_minutes": 130,
+      "tmdb_id": 762504,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/nope/",
+      "rating": 3.66,
+      "vote_count": 2239609,
+      "genres": [
+        "Horror",
+        "Fantascienza",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/7RvC5hzFu13weFUv5Oecbjdap5.jpg"
+    },
+    {
+      "slug": "mississippi-burning",
+      "title": "Mississippi Burning",
+      "year": 1988,
+      "runtime_minutes": 128,
+      "tmdb_id": 1632,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/mississippi-burning/",
+      "rating": 3.93,
+      "vote_count": 172239,
+      "genres": [
+        "Dramma",
+        "Crime",
+        "Mistero",
+        "Thriller"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.c3911f1e-c3da-4d60-ab90-52f6a1f75d3a",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/mU8w2lwu1Vchj59IzaWVx0vnUfh.jpg"
+    },
+    {
+      "slug": "misery",
+      "title": "Misery",
+      "year": 1990,
+      "runtime_minutes": 107,
+      "tmdb_id": 1700,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/misery/",
+      "rating": 4.0,
+      "vote_count": 719454,
+      "genres": [
+        "Dramma",
+        "Thriller"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.f83c3e80-4b2d-4774-96bd-dfe2ba2928ce",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/25D6fEcO6ttqotgc6k0eRqY9coc.jpg"
+    },
+    {
+      "slug": "it-comes-at-night",
+      "title": "It Comes at Night",
+      "year": 2017,
+      "runtime_minutes": 91,
+      "tmdb_id": 418078,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/it-comes-at-night/",
+      "rating": 3.1,
+      "vote_count": 254809,
+      "genres": [
+        "Dramma",
+        "Horror",
+        "Mistero"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.45aeeef1-6b80-44b9-ae1d-db5b463036c9",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/ltHMYXyzU9LhrwaE4U7uQSsCUKF.jpg"
+    },
+    {
+      "slug": "the-butterfly-effect",
+      "title": "The Butterfly Effect",
+      "year": 2004,
+      "runtime_minutes": 113,
+      "tmdb_id": 1954,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-butterfly-effect/",
+      "rating": 3.63,
+      "vote_count": 780590,
+      "genres": [
+        "Fantascienza",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/n0uWWDmFTm8mwNAiviwFkOXurTZ.jpg"
+    },
+    {
+      "slug": "the-night-eats-the-world",
+      "title": "The Night Eats the World",
+      "year": 2018,
+      "runtime_minutes": 94,
+      "tmdb_id": 457955,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-night-eats-the-world/",
+      "rating": 3.15,
+      "vote_count": 52336,
+      "genres": [
+        "Horror",
+        "Thriller",
+        "Fantascienza"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.60b83cfe-a8f0-9679-2347-f36207d18fd2",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/qAbGewLuMSiDycB4KE240QXv1Gr.jpg"
+    },
+    {
+      "slug": "the-place-beyond-the-pines",
+      "title": "The Place Beyond the Pines",
+      "year": 2012,
+      "runtime_minutes": 140,
+      "tmdb_id": 97367,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-place-beyond-the-pines/",
+      "rating": 3.79,
+      "vote_count": 495213,
+      "genres": [
+        "Dramma",
+        "Crime"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.de2d9316-f56e-43a6-866f-48ecd3c05f33",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/jFuo8WwK2eI2J8O5udNURiHilQ4.jpg"
+    },
+    {
+      "slug": "the-abyss",
+      "title": "The Abyss",
+      "year": 1989,
+      "runtime_minutes": 140,
+      "tmdb_id": 2756,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-abyss/",
+      "rating": 3.72,
+      "vote_count": 178443,
+      "genres": [
+        "Avventura",
+        "Thriller",
+        "Fantascienza"
+      ],
+      "platforms": [
+        {
+          "id": "disney",
+          "name": "Disney+",
+          "url": "https://www.disneyplus.com/browse/entity-733df76b-d280-4f96-b13e-3b0c0c345dee",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/jOo7CF5uML58rgruomqHgOC4tvD.jpg"
+    },
+    {
+      "slug": "longlegs",
+      "title": "Longlegs",
+      "year": 2024,
+      "runtime_minutes": 101,
+      "tmdb_id": 1226578,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/longlegs/",
+      "rating": 3.29,
+      "vote_count": 1961117,
+      "genres": [
+        "Crime",
+        "Horror",
+        "Mistero"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.7826b4c4-2798-4eb6-857d-0ca4e65f7808",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/qrvtL5AQ0NklaOZvH275sm3RctS.jpg"
+    },
+    {
+      "slug": "hereditary",
+      "title": "Hereditary",
+      "year": 2018,
+      "runtime_minutes": 128,
+      "tmdb_id": 493922,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/hereditary/",
+      "rating": 3.91,
+      "vote_count": 3012780,
+      "genres": [
+        "Horror",
+        "Mistero",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/rNL0qZZCgeeYAPamh69r7BSYQnh.jpg"
+    },
+    {
+      "slug": "talk-to-me-2022",
+      "title": "Talk to Me",
+      "year": 2022,
+      "runtime_minutes": 95,
+      "tmdb_id": 1008042,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/talk-to-me-2022/",
+      "rating": 3.46,
+      "vote_count": 1587282,
+      "genres": [
+        "Horror"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/xisotUBBDV4haNlpJsuPF0GggSd.jpg"
+    },
+    {
+      "slug": "cube",
+      "title": "Cube",
+      "year": 1997,
+      "runtime_minutes": 90,
+      "tmdb_id": 431,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/cube/",
+      "rating": 3.28,
+      "vote_count": 285829,
+      "genres": [
+        "Thriller",
+        "Fantascienza",
+        "Mistero"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/9QtiJYwjWvz4UMvZ9scJGTrHC4Q.jpg"
+    },
+    {
+      "slug": "the-gentlemen",
+      "title": "The Gentlemen",
+      "year": 2019,
+      "runtime_minutes": 113,
+      "tmdb_id": 522627,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-gentlemen/",
+      "rating": 3.79,
+      "vote_count": 719665,
+      "genres": [
+        "Commedia",
+        "Crime"
+      ],
+      "platforms": [
+        {
+          "id": "netflix",
+          "name": "Netflix",
+          "url": "https://www.netflix.com/title/81178299",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        },
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.cababce2-0acd-c466-6094-43365700b478",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/dF4EwB8oyrgKQnjOwUWGbF3yNTH.jpg"
+    },
+    {
+      "slug": "annihilation",
+      "title": "Annihilation",
+      "year": 2018,
+      "runtime_minutes": 115,
+      "tmdb_id": 300668,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/annihilation/",
+      "rating": 3.58,
+      "vote_count": 1012007,
+      "genres": [
+        "Fantascienza",
+        "Horror"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/uBw48lpspzCRSCVjwZ8Y41fseK0.jpg"
+    },
+    {
+      "slug": "babel-2006",
+      "title": "Babel",
+      "year": 2006,
+      "runtime_minutes": 143,
+      "tmdb_id": 1164,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/babel-2006/",
+      "rating": 3.69,
+      "vote_count": 236224,
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/oKMTFRO9bCOC7FpYy3zstmBel8J.jpg"
+    },
+    {
+      "slug": "the-hunt-for-red-october",
+      "title": "The Hunt for Red October",
+      "year": 1990,
+      "runtime_minutes": 135,
+      "tmdb_id": 1669,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-hunt-for-red-october/",
+      "rating": 3.78,
+      "vote_count": 172830,
+      "genres": [
+        "Azione",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/b7VsqM10bTfUdWQBmKPTrtBKiSA.jpg"
+    },
+    {
+      "slug": "scouts-guide-to-the-zombie-apocalypse",
+      "title": "Scouts Guide to the Zombie Apocalypse",
+      "year": 2015,
+      "runtime_minutes": 93,
+      "tmdb_id": 273477,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/scouts-guide-to-the-zombie-apocalypse/",
+      "rating": 2.99,
+      "vote_count": 84785,
+      "genres": [
+        "Commedia",
+        "Horror"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/vSaQ2JcsrtJpO0Zx9V1JNQQ1Jel.jpg"
+    },
+    {
+      "slug": "land-of-bad",
+      "title": "Land of Bad",
+      "year": 2024,
+      "runtime_minutes": 113,
+      "tmdb_id": 969492,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/land-of-bad/",
+      "rating": 3.08,
+      "vote_count": 70949,
+      "genres": [
+        "Azione",
+        "Guerra",
+        "Thriller"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.25d89cab-6718-49a4-a374-6f4fdb80a013",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/7h1iR6gkBWO2zteRuP1zeCS0Fe0.jpg"
+    },
+    {
+      "slug": "o-brother-where-art-thou",
+      "title": "O Brother, Where Art Thou?",
+      "year": 2000,
+      "runtime_minutes": 107,
+      "tmdb_id": 134,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/o-brother-where-art-thou/",
+      "rating": 3.96,
+      "vote_count": 581421,
+      "genres": [
+        "Avventura",
+        "Commedia",
+        "Crime"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/fw8zUnfVWFVd8V4BRalsDn3EW4Z.jpg"
+    },
+    {
+      "slug": "jarhead",
+      "title": "Jarhead",
+      "year": 2005,
+      "runtime_minutes": 123,
+      "tmdb_id": 25,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/jarhead/",
+      "rating": 3.67,
+      "vote_count": 345194,
+      "genres": [
+        "Dramma",
+        "Guerra"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/8ibPGRllaWxvcgykft9COBvp0B4.jpg"
+    },
+    {
+      "slug": "american-gangster",
+      "title": "American Gangster",
+      "year": 2007,
+      "runtime_minutes": 157,
+      "tmdb_id": 4982,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/american-gangster/",
+      "rating": 3.97,
+      "vote_count": 432697,
+      "genres": [
+        "Dramma",
+        "Crime"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.52a9f749-0b9d-7f04-251c-cd1a22161352",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/vm8M9gPnp4Fz6VHh7drHvz9kO69.jpg"
+    },
+    {
+      "slug": "the-strangers",
+      "title": "The Strangers",
+      "year": 2008,
+      "runtime_minutes": 86,
+      "tmdb_id": 10665,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-strangers/",
+      "rating": 2.93,
+      "vote_count": 365431,
+      "genres": [
+        "Horror"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/gwsg4qFmLOvlhwXj4OZuxfFUdP0.jpg"
+    },
+    {
+      "slug": "mash",
+      "title": "M*A*S*H",
+      "year": 1970,
+      "runtime_minutes": 116,
+      "tmdb_id": 651,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/mash/",
+      "rating": 3.49,
+      "vote_count": 78585,
+      "genres": [
+        "Commedia",
+        "Dramma",
+        "Guerra"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/mHhN0Q2K4tmF30O0FoxPIXudESH.jpg"
+    },
+    {
+      "slug": "jungle-2017",
+      "title": "Jungle",
+      "year": 2017,
+      "runtime_minutes": 115,
+      "tmdb_id": 390062,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/jungle-2017/",
+      "rating": 3.21,
+      "vote_count": 74232,
+      "genres": [
+        "Avventura",
+        "Thriller"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.84b72343-e49d-a8c5-7614-f782d51da940",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/iKyDPZhaZOze6EQhYs8pbBkPsmQ.jpg"
+    },
+    {
+      "slug": "guns-akimbo",
+      "title": "Guns Akimbo",
+      "year": 2019,
+      "runtime_minutes": 98,
+      "tmdb_id": 457335,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/guns-akimbo/",
+      "rating": 2.8,
+      "vote_count": 162946,
+      "genres": [
+        "Azione",
+        "Commedia",
+        "Thriller"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.4ab860dd-cbb2-7bf0-4044-faaaa83f532e",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/jiAuEktZtoqDpxO0HB0tcj01Htk.jpg"
+    },
+    {
+      "slug": "free-state-of-jones",
+      "title": "Free State of Jones",
+      "year": 2016,
+      "runtime_minutes": 140,
+      "tmdb_id": 316152,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/free-state-of-jones/",
+      "rating": 3.3,
+      "vote_count": 39358,
+      "genres": [
+        "Azione",
+        "Dramma",
+        "Storia",
+        "Guerra"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/pKPMSVjeB6XcwxuVSBbh8BjRUH0.jpg"
+    },
+    {
+      "slug": "tropic-thunder",
+      "title": "Tropic Thunder",
+      "year": 2008,
+      "runtime_minutes": 107,
+      "tmdb_id": 7446,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/tropic-thunder/",
+      "rating": 3.65,
+      "vote_count": 859963,
+      "genres": [
+        "Commedia",
+        "Guerra",
+        "Azione",
+        "Avventura"
+      ],
+      "platforms": [
+        {
+          "id": "disney",
+          "name": "Disney+",
+          "url": "https://www.disneyplus.com/browse/entity-ac6ead04-e7cc-44b1-bfe8-91f4c489c1e2",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/hU6qNER62s94DoNvqeiBNGHWOkt.jpg"
+    },
+    {
+      "slug": "the-french-dispatch-of-the-liberty-kansas",
+      "title": "The French Dispatch of the Liberty, Kansas Evening Sun",
+      "year": 2021,
+      "runtime_minutes": 108,
+      "tmdb_id": 542178,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-french-dispatch-of-the-liberty-kansas/",
+      "rating": 3.66,
+      "vote_count": 1056040,
+      "genres": [
+        "Dramma",
+        "Commedia"
+      ],
+      "platforms": [
+        {
+          "id": "disney",
+          "name": "Disney+",
+          "url": "https://www.disneyplus.com/browse/entity-b81b083c-e96e-4fbc-9357-82452b29ca97",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/hb6P5EJmGzsGwc5aGsreyTfgpYH.jpg"
+    },
+    {
+      "slug": "red-dawn",
+      "title": "Red Dawn",
+      "year": 1984,
+      "runtime_minutes": 114,
+      "tmdb_id": 1880,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/red-dawn/",
+      "rating": 2.99,
+      "vote_count": 61948,
+      "genres": [
+        "Thriller",
+        "Guerra",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/8W4OxkmQnzmeTHEUzz8ETcrZUU7.jpg"
+    },
+    {
+      "slug": "casino",
+      "title": "Casino",
+      "year": 1995,
+      "runtime_minutes": 179,
+      "tmdb_id": 524,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/casino/",
+      "rating": 4.22,
+      "vote_count": 864910,
+      "genres": [
+        "Crime",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/qJUM9WShFZJnlCeLGQz5zURrOMb.jpg"
+    },
+    {
+      "slug": "the-pale-blue-eye",
+      "title": "The Pale Blue Eye",
+      "year": 2022,
+      "runtime_minutes": 128,
+      "tmdb_id": 800815,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-pale-blue-eye/",
+      "rating": 3.17,
+      "vote_count": 246125,
+      "genres": [
+        "Thriller",
+        "Crime",
+        "Horror",
+        "Mistero"
+      ],
+      "platforms": [
+        {
+          "id": "netflix",
+          "name": "Netflix",
+          "url": "https://www.netflix.com/title/81444818",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/lzRQ9saurOoiw0nalaUVQLFMMC2.jpg"
+    },
+    {
+      "slug": "beau-is-afraid",
+      "title": "Beau Is Afraid",
+      "year": 2023,
+      "runtime_minutes": 179,
+      "tmdb_id": 798286,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/beau-is-afraid/",
+      "rating": 3.43,
+      "vote_count": 562415,
+      "genres": [
+        "Commedia",
+        "Avventura",
+        "Fantasy"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/xixQ5abpEF0qyvuTcRsND0tmwsv.jpg"
+    },
+    {
+      "slug": "angel-heart",
+      "title": "Angel Heart",
+      "year": 1987,
+      "runtime_minutes": 113,
+      "tmdb_id": 635,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/angel-heart/",
+      "rating": 3.68,
+      "vote_count": 100924,
+      "genres": [
+        "Horror",
+        "Mistero"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/dgY8Y8t0vrLByGCmhEkwqM7gY4Z.jpg"
+    },
+    {
+      "slug": "serpico",
+      "title": "Serpico",
+      "year": 1973,
+      "runtime_minutes": 129,
+      "tmdb_id": 9040,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/serpico/",
+      "rating": 3.91,
+      "vote_count": 224161,
+      "genres": [
+        "Crime",
+        "Dramma"
+      ],
+      "platforms": [
+        {
+          "id": "netflix",
+          "name": "Netflix",
+          "url": "https://www.netflix.com/title/60010875",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/gFI975xndBpySRlfkeXnZ55LkA4.jpg"
+    },
+    {
+      "slug": "the-insider",
+      "title": "The Insider",
+      "year": 1999,
+      "runtime_minutes": 158,
+      "tmdb_id": 9008,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-insider/",
+      "rating": 4.1,
+      "vote_count": 158169,
+      "genres": [
+        "Dramma",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/nzNmr9sc3TnUzMuSlvk8xgtvrMJ.jpg"
+    },
+    {
+      "slug": "the-girl-with-the-dragon-tattoo-2011",
+      "title": "The Girl with the Dragon Tattoo",
+      "year": 2011,
+      "runtime_minutes": 158,
+      "tmdb_id": 65754,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-girl-with-the-dragon-tattoo-2011/",
+      "rating": 3.91,
+      "vote_count": 719450,
+      "genres": [
+        "Thriller",
+        "Crime",
+        "Mistero"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.c6a9f792-1ba0-5818-6e89-54f8350da6fb",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/oIfnXfKGbpfLDNYdZfce0SGGEWW.jpg"
+    },
+    {
+      "slug": "10-cloverfield-lane",
+      "title": "10 Cloverfield Lane",
+      "year": 2016,
+      "runtime_minutes": 104,
+      "tmdb_id": 333371,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/10-cloverfield-lane/",
+      "rating": 3.55,
+      "vote_count": 710733,
+      "genres": [
+        "Thriller",
+        "Fantascienza",
+        "Dramma",
+        "Horror"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/266EUEBypO6shSfYwUpaCeNPCAb.jpg"
+    },
+    {
+      "slug": "hot-shots",
+      "title": "Hot Shots!",
+      "year": 1991,
+      "runtime_minutes": 85,
+      "tmdb_id": 9595,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/hot-shots/",
+      "rating": 3.22,
+      "vote_count": 80497,
+      "genres": [
+        "Azione",
+        "Commedia",
+        "Guerra"
+      ],
+      "platforms": [
+        {
+          "id": "disney",
+          "name": "Disney+",
+          "url": "https://www.disneyplus.com/browse/entity-858f34fa-331d-4708-9950-2eb4b41b4e35",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/1enY4yyfkGLzrzq2v1JiZ2mB3kY.jpg"
+    },
+    {
+      "slug": "behind-enemy-lines-2001",
+      "title": "Behind Enemy Lines",
+      "year": 2001,
+      "runtime_minutes": 106,
+      "tmdb_id": 8007,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/behind-enemy-lines-2001/",
+      "rating": 3.03,
+      "vote_count": 42582,
+      "genres": [
+        "Azione",
+        "Dramma",
+        "Thriller",
+        "Guerra"
+      ],
+      "platforms": [
+        {
+          "id": "disney",
+          "name": "Disney+",
+          "url": "https://www.disneyplus.com/browse/entity-777fb8fd-e593-42d3-af44-680267ad22ec",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/7yaK1r95vRAmQtqKj0Dz3y9woVU.jpg"
+    },
+    {
+      "slug": "triple-9",
+      "title": "Triple 9",
+      "year": 2016,
+      "runtime_minutes": 115,
+      "tmdb_id": 146198,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/triple-9/",
+      "rating": 2.87,
+      "vote_count": 45220,
+      "genres": [
+        "Azione",
+        "Crime",
+        "Avventura",
+        "Thriller"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.96b8a66a-3916-1663-2366-f5656807eded",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/ztxKc75XuJF43Ew0bxjlIMnMBTQ.jpg"
+    },
+    {
+      "slug": "in-the-heart-of-the-sea",
+      "title": "In the Heart of the Sea",
+      "year": 2015,
+      "runtime_minutes": 122,
+      "tmdb_id": 205775,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/in-the-heart-of-the-sea/",
+      "rating": 3.12,
+      "vote_count": 151878,
+      "genres": [
+        "Thriller",
+        "Dramma",
+        "Avventura",
+        "Azione",
+        "Storia"
+      ],
+      "platforms": [
+        {
+          "id": "netflix",
+          "name": "Netflix",
+          "url": "https://www.netflix.com/title/80017529",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/wAN0GViqoyT1616y1fBq0hNB2HR.jpg"
+    },
+    {
+      "slug": "leon-the-professional",
+      "title": "Léon: The Professional",
+      "year": 1994,
+      "runtime_minutes": 111,
+      "tmdb_id": 101,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/leon-the-professional/",
+      "rating": 4.0,
+      "vote_count": 1567910,
+      "genres": [
+        "Crime",
+        "Dramma",
+        "Azione"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/wcIFHPgRNPY5h72psFPkf9CHOf9.jpg"
+    },
+    {
+      "slug": "green-zone",
+      "title": "Green Zone",
+      "year": 2010,
+      "runtime_minutes": 115,
+      "tmdb_id": 22972,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/green-zone/",
+      "rating": 3.11,
+      "vote_count": 48230,
+      "genres": [
+        "Guerra",
+        "Azione",
+        "Avventura",
+        "Dramma",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/tCiaVylzd44MKXaKETGtsck1pk4.jpg"
+    },
+    {
+      "slug": "it-follows",
+      "title": "It Follows",
+      "year": 2014,
+      "runtime_minutes": 101,
+      "tmdb_id": 270303,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/it-follows/",
+      "rating": 3.37,
+      "vote_count": 973442,
+      "genres": [
+        "Horror",
+        "Mistero"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.de8a34b2-8a60-4aad-88e8-04dc82c6fd8e",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/86LuLSw5gUfKyGxAA32FKhEiqIv.jpg"
+    },
+    {
+      "slug": "a-few-good-men",
+      "title": "A Few Good Men",
+      "year": 1992,
+      "runtime_minutes": 138,
+      "tmdb_id": 881,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/a-few-good-men/",
+      "rating": 4.07,
+      "vote_count": 384565,
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/6nRfKEnhK0zAJEsKYqMKYKlo7z9.jpg"
+    },
+    {
+      "slug": "pans-labyrinth",
+      "title": "Pan's Labyrinth",
+      "year": 2006,
+      "runtime_minutes": 118,
+      "tmdb_id": 1417,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/pans-labyrinth/",
+      "rating": 4.16,
+      "vote_count": 1144856,
+      "genres": [
+        "Fantasy",
+        "Dramma",
+        "Guerra"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.8c42addd-cf15-4b9e-abd7-f5a951b1fb45",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/tGIOusj1HOQ2SRt4zDrPhu0mR0q.jpg"
+    },
+    {
+      "slug": "the-road",
+      "title": "The Road",
+      "year": 2009,
+      "runtime_minutes": 111,
+      "tmdb_id": 20766,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-road/",
+      "rating": 3.67,
+      "vote_count": 223947,
+      "genres": [
+        "Avventura",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/1LM9yt0kysj7y3PFDBJ8HjH72hj.jpg"
+    },
+    {
+      "slug": "coherence",
+      "title": "Coherence",
+      "year": 2013,
+      "runtime_minutes": 89,
+      "tmdb_id": 220289,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/coherence/",
+      "rating": 3.72,
+      "vote_count": 469172,
+      "genres": [
+        "Thriller",
+        "Fantascienza"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/dDuNvc3KwBVAyJESFSenIFFnfr3.jpg"
+    },
+    {
+      "slug": "casualties-of-war",
+      "title": "Casualties of War",
+      "year": 1989,
+      "runtime_minutes": 113,
+      "tmdb_id": 10142,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/casualties-of-war/",
+      "rating": 3.68,
+      "vote_count": 37289,
+      "genres": [
+        "Dramma",
+        "Storia",
+        "Guerra"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/qld7Wa9t8zuXGJcKNleG9v6dABc.jpg"
+    },
+    {
+      "slug": "brothers-2009",
+      "title": "Brothers",
+      "year": 2009,
+      "runtime_minutes": 105,
+      "tmdb_id": 7445,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/brothers-2009/",
+      "rating": 3.56,
+      "vote_count": 418637,
+      "genres": [
+        "Dramma",
+        "Thriller",
+        "Guerra"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/2LGJCAs6fjGmeFphGG7d7m55gVx.jpg"
+    },
+    {
+      "slug": "source-code",
+      "title": "Source Code",
+      "year": 2011,
+      "runtime_minutes": 93,
+      "tmdb_id": 45612,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/source-code/",
+      "rating": 3.51,
+      "vote_count": 381039,
+      "genres": [
+        "Thriller",
+        "Fantascienza",
+        "Mistero"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/cPjreWNgAdhGFN8rfNb6KIzpmjj.jpg"
+    },
+    {
+      "slug": "reminiscence-2021",
+      "title": "Reminiscence",
+      "year": 2021,
+      "runtime_minutes": 116,
+      "tmdb_id": 579047,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/reminiscence-2021/",
+      "rating": 2.59,
+      "vote_count": 79696,
+      "genres": [
+        "Mistero",
+        "Fantascienza",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/yrVK9aziTIMnOZbxNOn0WoaF87F.jpg"
+    },
+    {
+      "slug": "naked-gun-33-the-final-insult",
+      "title": "Naked Gun 33⅓: The Final Insult",
+      "year": 1994,
+      "runtime_minutes": 83,
+      "tmdb_id": 36593,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/naked-gun-33-the-final-insult/",
+      "rating": 3.21,
+      "vote_count": 135119,
+      "genres": [
+        "Commedia",
+        "Crime"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/qtvnASgZMjmJ4xumCuzVrY08ZC4.jpg"
+    },
+    {
+      "slug": "vanilla-sky",
+      "title": "Vanilla Sky",
+      "year": 2001,
+      "runtime_minutes": 136,
+      "tmdb_id": 1903,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/vanilla-sky/",
+      "rating": 3.58,
+      "vote_count": 440920,
+      "genres": [
+        "Mistero",
+        "Romance",
+        "Fantascienza"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/aV9cwAmpNhxlX8l64RXULc9jrqN.jpg"
+    },
+    {
+      "slug": "would-you-rather",
+      "title": "Would You Rather",
+      "year": 2012,
+      "runtime_minutes": 93,
+      "tmdb_id": 97051,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/would-you-rather/",
+      "rating": 2.65,
+      "vote_count": 113227,
+      "genres": [
+        "Thriller",
+        "Horror"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/unYQSQWX66qmQwUYDBaBkOOFEGm.jpg"
+    },
+    {
+      "slug": "the-experiment",
+      "title": "The Experiment",
+      "year": 2001,
+      "runtime_minutes": 120,
+      "tmdb_id": 575,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-experiment/",
+      "rating": 3.7,
+      "vote_count": 30711,
+      "genres": [
+        "Dramma",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/p2WxrilRflcFL2NdQjaGbXecdEt.jpg"
+    },
+    {
+      "slug": "when-a-stranger-calls-2006",
+      "title": "When a Stranger Calls",
+      "year": 2006,
+      "runtime_minutes": 87,
+      "tmdb_id": 10053,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/when-a-stranger-calls-2006/",
+      "rating": 2.52,
+      "vote_count": 74932,
+      "genres": [
+        "Horror",
+        "Mistero"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/5mDoW0yzhi2dZ54m5ZbraZtZ4CE.jpg"
+    },
+    {
+      "slug": "fractured-2019",
+      "title": "Fractured",
+      "year": 2019,
+      "runtime_minutes": 99,
+      "tmdb_id": 568091,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/fractured-2019/",
+      "rating": 3.17,
+      "vote_count": 385516,
+      "genres": [
+        "Thriller",
+        "Dramma"
+      ],
+      "platforms": [
+        {
+          "id": "netflix",
+          "name": "Netflix",
+          "url": "https://www.netflix.com/title/80223997",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/paZNRffT3kUckuRFKbeDBuX1YcZ.jpg"
+    },
+    {
+      "slug": "flyboys",
+      "title": "Flyboys",
+      "year": 2006,
+      "runtime_minutes": 138,
+      "tmdb_id": 9664,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/flyboys/",
+      "rating": 3.03,
+      "vote_count": 22710,
+      "genres": [
+        "Dramma",
+        "Storia",
+        "Guerra"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/jkF8yTFwId8Yg66xywy1qZkwOzk.jpg"
+    },
+    {
+      "slug": "the-aviator",
+      "title": "The Aviator",
+      "year": 2004,
+      "runtime_minutes": 170,
+      "tmdb_id": 2567,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-aviator/",
+      "rating": 3.76,
+      "vote_count": 397716,
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/tYAtvKrWCi9no7cmxNCEPHjtyxt.jpg"
+    },
+    {
+      "slug": "the-matrix-revolutions",
+      "title": "The Matrix Revolutions",
+      "year": 2003,
+      "runtime_minutes": 129,
+      "tmdb_id": 605,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-matrix-revolutions/",
+      "rating": 3.2,
+      "vote_count": 596550,
+      "genres": [
+        "Azione",
+        "Thriller",
+        "Fantascienza"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.68a9f6c8-acc8-f1a4-d982-d44ffb96ca37",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/cGprSBfxwOxgExQnwFz39XKl3H2.jpg"
+    },
+    {
+      "slug": "vivarium",
+      "title": "Vivarium",
+      "year": 2019,
+      "runtime_minutes": 99,
+      "tmdb_id": 458305,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/vivarium/",
+      "rating": 2.74,
+      "vote_count": 528496,
+      "genres": [
+        "Fantascienza",
+        "Mistero",
+        "Horror"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.4d5ec1cc-1322-43d8-95ff-ebc0f57fc3e7",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/2QwQBOdiboV1ELWUIxZER1SmtCr.jpg"
+    },
+    {
+      "slug": "side-effects-2013",
+      "title": "Side Effects",
+      "year": 2013,
+      "runtime_minutes": 106,
+      "tmdb_id": 109421,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/side-effects-2013/",
+      "rating": 3.42,
+      "vote_count": 106734,
+      "genres": [
+        "Thriller",
+        "Crime",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/it2sfI5qcgTuiowLmjRG6ekxEXj.jpg"
+    },
+    {
+      "slug": "american-history-x",
+      "title": "American History X",
+      "year": 1998,
+      "runtime_minutes": 119,
+      "tmdb_id": 73,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/american-history-x/",
+      "rating": 4.17,
+      "vote_count": 1041156,
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/4uxPbqbZzxQ8XTQ7RhScYHIwqeo.jpg"
+    },
+    {
+      "slug": "unbroken",
+      "title": "Unbroken",
+      "year": 2014,
+      "runtime_minutes": 137,
+      "tmdb_id": 227306,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/unbroken/",
+      "rating": 3.62,
+      "vote_count": 210574,
+      "genres": [
+        "Dramma",
+        "Guerra"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/bjjI5GYsdctIr6l8Fap4Od2uSAy.jpg"
+    },
+    {
+      "slug": "the-deer-hunter",
+      "title": "The Deer Hunter",
+      "year": 1978,
+      "runtime_minutes": 183,
+      "tmdb_id": 11778,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-deer-hunter/",
+      "rating": 4.23,
+      "vote_count": 343997,
+      "genres": [
+        "Dramma",
+        "Guerra"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/6RIxtQPweBPEu9y3OBN99mFUfqz.jpg"
+    },
+    {
+      "slug": "k-19-the-widowmaker",
+      "title": "K-19: The Widowmaker",
+      "year": 2002,
+      "runtime_minutes": 138,
+      "tmdb_id": 8665,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/k-19-the-widowmaker/",
+      "rating": 3.2,
+      "vote_count": 29353,
+      "genres": [
+        "Storia",
+        "Thriller",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/5jlRQSlxMNGlst7cXJYQJsM9mcz.jpg"
+    },
+    {
+      "slug": "the-ugly-stepsister",
+      "title": "The Ugly Stepsister",
+      "year": 2025,
+      "runtime_minutes": 109,
+      "tmdb_id": 1284120,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-ugly-stepsister/",
+      "rating": 3.65,
+      "vote_count": 576077,
+      "genres": [
+        "Horror",
+        "Commedia",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/eFEWcZDzlhd0K2LYsHvc43uZ8Oq.jpg"
+    },
+    {
+      "slug": "frankenstein-2025",
+      "title": "Frankenstein",
+      "year": 2025,
+      "runtime_minutes": 150,
+      "tmdb_id": 1062722,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/frankenstein-2025/",
+      "rating": 3.83,
+      "vote_count": 2868757,
+      "genres": [
+        "Dramma",
+        "Fantasy",
+        "Horror"
+      ],
+      "platforms": [
+        {
+          "id": "netflix",
+          "name": "Netflix",
+          "url": "https://www.netflix.com/title/81507921",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/73Lhoexx9xTjTBVsb5UUqqOzmH3.jpg"
+    },
+    {
+      "slug": "one-battle-after-another",
+      "title": "One Battle After Another",
+      "year": 2025,
+      "runtime_minutes": 162,
+      "tmdb_id": 1054867,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/one-battle-after-another/",
+      "rating": 4.11,
+      "vote_count": 2957588,
+      "genres": [
+        "Thriller",
+        "Crime",
+        "Commedia"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/1tSORU6WowVpbfyAKsVtFs0Vb6Z.jpg"
+    },
+    {
+      "slug": "trainspotting",
+      "title": "Trainspotting",
+      "year": 1996,
+      "runtime_minutes": 94,
+      "tmdb_id": 627,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/trainspotting/",
+      "rating": 4.23,
+      "vote_count": 1409044,
+      "genres": [
+        "Dramma",
+        "Crime"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/rW8igIeFq2reJPgUYK5gukdSVVB.jpg"
+    },
+    {
+      "slug": "the-lighthouse-2019",
+      "title": "The Lighthouse",
+      "year": 2019,
+      "runtime_minutes": 109,
+      "tmdb_id": 503919,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-lighthouse-2019/",
+      "rating": 4.0,
+      "vote_count": 1706850,
+      "genres": [
+        "Dramma",
+        "Fantasy",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/w8lnWLKBAEOT0o3GL1rpu9kZ6Q3.jpg"
+    },
+    {
+      "slug": "magnolia",
+      "title": "Magnolia",
+      "year": 1999,
+      "runtime_minutes": 189,
+      "tmdb_id": 334,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/magnolia/",
+      "rating": 4.23,
+      "vote_count": 678199,
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/eoYw97lhVvQpvTxjHoy4TsBiFY4.jpg"
+    },
+    {
+      "slug": "apocalypse-now",
+      "title": "Apocalypse Now",
+      "year": 1979,
+      "runtime_minutes": 147,
+      "tmdb_id": 28,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/apocalypse-now/",
+      "rating": 4.43,
+      "vote_count": 1110599,
+      "genres": [
+        "Dramma",
+        "Guerra"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.11a4b8d8-1668-4e0b-b9cf-92084aa5ebe6",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/eFnwzNCqNNRdIjDC034MERLp9qu.jpg"
+    },
+    {
+      "slug": "gladiator-2000",
+      "title": "Gladiator",
+      "year": 2000,
+      "runtime_minutes": 155,
+      "tmdb_id": 98,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/gladiator-2000/",
+      "rating": 4.21,
+      "vote_count": 2422832,
+      "genres": [
+        "Azione",
+        "Dramma",
+        "Avventura"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.e3127a26-c4a9-4dd0-9491-afdae2effd54",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/euOKjQaV1QXtzLyNZAa1PMHGJlJ.jpg"
+    },
+    {
+      "slug": "the-sixth-sense",
+      "title": "The Sixth Sense",
+      "year": 1999,
+      "runtime_minutes": 107,
+      "tmdb_id": 745,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-sixth-sense/",
+      "rating": 4.12,
+      "vote_count": 1785303,
+      "genres": [
+        "Mistero",
+        "Thriller",
+        "Dramma"
+      ],
+      "platforms": [
+        {
+          "id": "netflix",
+          "name": "Netflix",
+          "url": "https://www.netflix.com/title/26797528",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/1Dth4Jbh7FzPguUIddmK43deTCy.jpg"
+    },
+    {
+      "slug": "incendies",
+      "title": "Incendies",
+      "year": 2010,
+      "runtime_minutes": 131,
+      "tmdb_id": 46738,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/incendies/",
+      "rating": 4.46,
+      "vote_count": 720496,
+      "genres": [
+        "Dramma",
+        "Guerra",
+        "Mistero"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/nQZhQ5bN72hd831DO4MBtwTjy6C.jpg"
+    },
+    {
+      "slug": "spotlight",
+      "title": "Spotlight",
+      "year": 2015,
+      "runtime_minutes": 129,
+      "tmdb_id": 314365,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/spotlight/",
+      "rating": 4.14,
+      "vote_count": 665193,
+      "genres": [
+        "Dramma",
+        "Storia"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/EFafxF3rdwTdZaUCMNvOFjMdPx.jpg"
+    },
+    {
+      "slug": "eyes-wide-shut",
+      "title": "Eyes Wide Shut",
+      "year": 1999,
+      "runtime_minutes": 159,
+      "tmdb_id": 345,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/eyes-wide-shut/",
+      "rating": 3.98,
+      "vote_count": 1712084,
+      "genres": [
+        "Dramma",
+        "Thriller",
+        "Mistero"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/yTCzjCDtdZDNE1lHiJ2gGylyMcX.jpg"
+    },
+    {
+      "slug": "the-shining",
+      "title": "The Shining",
+      "year": 1980,
+      "runtime_minutes": 144,
+      "tmdb_id": 694,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-shining/",
+      "rating": 4.21,
+      "vote_count": 3614772,
+      "genres": [
+        "Horror",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/shTUOizWjurXOl5Bp2riMvSNIbZ.jpg"
+    },
+    {
+      "slug": "la-haine",
+      "title": "La Haine",
+      "year": 1995,
+      "runtime_minutes": 98,
+      "tmdb_id": 406,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/la-haine/",
+      "rating": 4.5,
+      "vote_count": 1268784,
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.9abc6dc5-df3b-599b-3b6f-2cb5083947cd",
+          "verified": true,
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/fO9B1SHiTBm2A1pUh6WQinV8V1x.jpg"
+    },
+    {
+      "slug": "stand-by-me",
+      "title": "Stand by Me",
+      "year": 1986,
+      "runtime_minutes": 89,
+      "tmdb_id": 235,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/stand-by-me/",
+      "rating": 4.2,
+      "vote_count": 1433293,
+      "genres": [
+        "Dramma",
+        "Avventura"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/pZPtkuGJPGnDT0C1ARDoO3xo13x.jpg"
+    },
+    {
+      "slug": "there-will-be-blood",
+      "title": "There Will Be Blood",
+      "year": 2007,
+      "runtime_minutes": 158,
+      "tmdb_id": 7345,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/there-will-be-blood/",
+      "rating": 4.46,
+      "vote_count": 1473041,
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/2eH78Nz708yFVrcaZAE2bspY5q5.jpg"
+    },
+    {
+      "slug": "the-truman-show",
+      "title": "The Truman Show",
+      "year": 1998,
+      "runtime_minutes": 103,
+      "tmdb_id": 37165,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-truman-show/",
+      "rating": 4.22,
+      "vote_count": 5602592,
+      "genres": [
+        "Commedia",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/vniJPHHUpjdVPTSGxn6b3z93nyK.jpg"
+    },
+    {
+      "slug": "2001-a-space-odyssey",
+      "title": "2001: A Space Odyssey",
+      "year": 1968,
+      "runtime_minutes": 149,
+      "tmdb_id": 62,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/2001-a-space-odyssey/",
+      "rating": 4.23,
+      "vote_count": 1675558,
+      "genres": [
+        "Fantascienza",
+        "Mistero",
+        "Avventura"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/uvSRVMXGHaCeYAj2pCYNdC31b2u.jpg"
+    },
+    {
+      "slug": "schindlers-list",
+      "title": "Schindler's List",
+      "year": 1993,
+      "runtime_minutes": 195,
+      "tmdb_id": 424,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/schindlers-list/",
+      "rating": 4.55,
+      "vote_count": 1585429,
+      "genres": [
+        "Dramma",
+        "Storia",
+        "Guerra"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/9SiPeJ9Wf2MoUdzUskaw5OrRV4V.jpg"
+    },
+    {
+      "slug": "eternal-sunshine-of-the-spotless-mind",
+      "title": "Eternal Sunshine of the Spotless Mind",
+      "year": 2004,
+      "runtime_minutes": 108,
+      "tmdb_id": 38,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/eternal-sunshine-of-the-spotless-mind/",
+      "rating": 4.24,
+      "vote_count": 3972911,
+      "genres": [
+        "Fantascienza",
+        "Dramma",
+        "Romance"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/uDuAYpBfFQvFMnlt2w8xUUZiWrr.jpg"
+    }
+  ]
+}

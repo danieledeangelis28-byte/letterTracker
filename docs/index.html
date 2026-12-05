@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#14181c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="Watchlist" />
+  <title>Watchlist Tracker</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <div class="app-shell" id="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-title-row">
+          <span class="lb-dots" aria-hidden="true">
+            <span class="dot dot-orange"></span>
+            <span class="dot dot-green"></span>
+            <span class="dot dot-blue"></span>
+          </span>
+          <h1>Watchlist Tracker</h1>
+        </div>
+        <p id="meta-info" class="meta">Caricamento dati...</p>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="update-btn" class="update-btn" title="Aggiorna watchlist e disponibilità">
+          <svg class="update-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+            <polyline points="21 3 21 9 15 9"></polyline>
+          </svg>
+          <span>Aggiorna</span>
+        </button>
+
+        <div id="status-badge" class="status-pill status-neutral">
+          <span class="status-dot"></span>
+          <span class="status-text">In attesa</span>
+        </div>
+      </div>
+    </header>
+
+    <section id="error-panel" class="error-panel hidden" role="alert">
+      <div class="error-panel-header">
+        <span class="error-icon" aria-hidden="true">!</span>
+        <h2>Segnalazioni ed errori rilevati</h2>
+      </div>
+      <ul id="error-list"></ul>
+    </section>
+
+    <section class="toolbar-card">
+      <div class="toolbar-top">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Cerca film, serie, anno o genere..."
+            autocomplete="off"
+          />
+          <button type="button" id="search-clear" class="search-clear hidden" aria-label="Pulisci ricerca">×</button>
+        </div>
+
+        <div class="view-toggle" id="view-toggle" role="group" aria-label="Modalità di visualizzazione">
+          <button type="button" class="view-btn active" data-view="list" title="Vista lista con locandine">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <circle cx="4" cy="6" r="1"></circle>
+              <circle cx="4" cy="12" r="1"></circle>
+              <circle cx="4" cy="18" r="1"></circle>
+            </svg>
+            <span>Lista</span>
+          </button>
+          <button type="button" class="view-btn" data-view="grid" title="Vista griglia locandine">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+            <span>Locandine</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="filter-bar">
+        <button type="button" class="filter-btn active" data-filter="all">Tutti</button>
+        <button type="button" class="filter-btn" data-filter="available">Disponibili</button>
+        <button type="button" class="filter-btn" data-filter="netflix">Netflix</button>
+        <button type="button" class="filter-btn" data-filter="prime">Prime Video</button>
+        <button type="button" class="filter-btn" data-filter="disney">Disney+</button>
+        <button type="button" class="filter-btn" data-filter="unavailable">Non disponibili</button>
+      </div>
+
+      <div class="subfilter-row">
+        <div class="subfilter-group" id="sort-bar">
+          <span class="subfilter-label">Ordina</span>
+          <button type="button" class="sort-btn active" data-sort="default">Predefinito</button>
+          <button type="button" class="sort-btn" data-sort="alpha-asc">A → Z</button>
+          <button type="button" class="sort-btn" data-sort="alpha-desc">Z → A</button>
+          <button type="button" class="sort-btn" data-sort="duration-asc">Durata ↑</button>
+          <button type="button" class="sort-btn" data-sort="duration-desc">Durata ↓</button>
+          <button type="button" class="sort-btn" data-sort="rating-desc">Voto ↓</button>
+          <button type="button" class="sort-btn" data-sort="rating-asc">Voto ↑</button>
+        </div>
+
+        <div class="subfilter-right">
+          <div class="genre-wrap">
+            <label for="genre-filter" class="subfilter-label">Genere</label>
+            <select id="genre-filter" class="genre-select">
+              <option value="all">Tutti i generi</option>
+            </select>
+          </div>
+          <span id="counter" class="total-counter">0 titoli</span>
+        </div>
+      </div>
+    </section>
+
+    <main class="content">
+      <section class="media-section">
+        <div class="section-header">
+          <h2 class="section-title">Film</h2>
+          <span id="movies-count" class="section-counter">0 film</span>
+        </div>
+        <div id="movies-container" class="media-list">
+          <div class="empty-state">Caricamento film...</div>
+        </div>
+      </section>
+
+      <section class="media-section section-spacer" id="series-section">
+        <div class="section-header">
+          <h2 class="section-title">Serie TV</h2>
+          <span id="series-count" class="section-counter">0 serie</span>
+        </div>
+        <div id="series-container" class="media-list">
+          <div class="empty-state">Caricamento serie TV...</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Pop-up modale aggiornamento -->
+  <div id="update-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="update-modal-card" class="modal-card">
+      <!-- Stato 1: Conferma -->
+      <div id="update-confirm-view" class="modal-view hidden">
+        <div class="modal-icon modal-icon-accent" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+            <polyline points="21 3 21 9 15 9"></polyline>
+          </svg>
+        </div>
+        <h2 id="modal-title" class="modal-title">Aggiornare la watchlist?</h2>
+        <p class="modal-description">
+          Verranno sincronizzati i titoli da Letterboxd e ricontrollate le disponibilità in streaming in Italia (circa 30–50 secondi).
+        </p>
+        <div class="modal-actions">
+          <button type="button" id="update-cancel-btn" class="modal-btn modal-btn-ghost">Annulla</button>
+          <button type="button" id="update-confirm-btn" class="modal-btn modal-btn-primary">Conferma aggiornamento</button>
+        </div>
+      </div>
+
+      <!-- Stato 2: Avanzamento in diretta -->
+      <div id="update-progress-view" class="modal-view hidden">
+        <div class="modal-spinner-wrap" aria-hidden="true">
+          <span class="modal-spinner"></span>
+        </div>
+        <h2 class="modal-title">Aggiornamento in corso</h2>
+        <p class="modal-description">
+          Attendi il completamento: i nuovi dati verranno caricati automaticamente al termine.
+        </p>
+        <div class="modal-status-box" aria-live="polite">
+          <span id="update-progress-text">Avvio script...</span>
+        </div>
+      </div>
+
+      <!-- Stato 3: Esito finale -->
+      <div id="update-feedback-view" class="modal-view hidden">
+        <div id="update-feedback-icon" class="modal-icon modal-icon-accent" aria-hidden="true">✓</div>
+        <h2 id="update-feedback-title" class="modal-title">Watchlist aggiornata</h2>
+        <p id="update-feedback-text" class="modal-description">
+          Tutti i dati della pagina sono stati ricaricati.
+        </p>
+        <div class="modal-actions modal-actions-single">
+          <button type="button" id="update-feedback-close" class="modal-btn modal-btn-primary">Chiudi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

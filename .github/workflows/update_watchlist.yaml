@@ -1,0 +1,45 @@
+name: Aggiorna Watchlist
+
+on:
+  schedule:
+    # Ogni giorno alle 06:00 UTC (07:00 ora solare / 08:00 ora legale in Italia)
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Scarica repository
+        uses: actions/checkout@v4
+
+      - name: Configura Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installa dipendenze
+        run: pip install -r requirements.txt
+
+      - name: Esegui aggiornamento watchlist
+        env:
+          LETTERBOXD_USERNAME: ${{ secrets.LETTERBOXD_USERNAME }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          MOTN_API_KEY: ${{ secrets.MOTN_API_KEY }}
+        run: python src/main.py
+
+      - name: Salva e pubblica i nuovi dati
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data.json data/cache.json data/streaming_cache.json
+          if git diff --staged --quiet; then
+            echo "Nessuna modifica da salvare."
+          else
+            git commit -m "Aggiornamento automatico watchlist"
+            git push
+          fi
