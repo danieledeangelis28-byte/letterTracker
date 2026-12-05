@@ -1,3 +1,13 @@
+const GITHUB_CONFIG = {
+  owner: "danieledeangelis28-byte",
+  repo: "letterTracker",
+  workflow: "update_watchlist.yaml",
+  branch: "main"
+};
+
+const STORAGE_VIEW_KEY = "watchlist_view";
+const STORAGE_TOKEN_KEY = "watchlist_gh_token";
+
 const appShell = document.getElementById("app-shell");
 const metaInfo = document.getElementById("meta-info");
 const statusBadge = document.getElementById("status-badge");
@@ -5,6 +15,12 @@ const updateBtn = document.getElementById("update-btn");
 const updateModal = document.getElementById("update-modal");
 const updateModalCard = document.getElementById("update-modal-card");
 const updateConfirmView = document.getElementById("update-confirm-view");
+const modalConfirmDesc = document.getElementById("modal-confirm-desc");
+const githubTokenBox = document.getElementById("github-token-box");
+const githubTokenInput = document.getElementById("github-token-input");
+const githubTokenSaved = document.getElementById("github-token-saved");
+const githubTokenChange = document.getElementById("github-token-change");
+const modalInlineError = document.getElementById("modal-inline-error");
 const updateConfirmBtn = document.getElementById("update-confirm-btn");
 const updateCancelBtn = document.getElementById("update-cancel-btn");
 const updateProgressView = document.getElementById("update-progress-view");
@@ -33,12 +49,22 @@ let activeFilter = "all";
 let activeSort = "default";
 let activeGenre = "all";
 let activeView = loadSavedView();
+let currentUpdatedAt = null;
 let pollTimer = null;
 let isUpdating = false;
 
+function isLocalMode() {
+  const host = window.location.hostname;
+  return host === "localhost" || host === "127.0.0.1" || host === "";
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 function loadSavedView() {
   try {
-    const saved = localStorage.getItem("watchlist_view");
+    const saved = localStorage.getItem(STORAGE_VIEW_KEY);
     return saved === "grid" ? "grid" : "list";
   } catch {
     return "list";
@@ -47,7 +73,27 @@ function loadSavedView() {
 
 function saveView(view) {
   try {
-    localStorage.setItem("watchlist_view", view);
+    localStorage.setItem(STORAGE_VIEW_KEY, view);
+  } catch {
+    // Ignora se localStorage non è disponibile
+  }
+}
+
+function loadGithubToken() {
+  try {
+    return (localStorage.getItem(STORAGE_TOKEN_KEY) || "").trim();
+  } catch {
+    return "";
+  }
+}
+
+function saveGithubToken(token) {
+  try {
+    if (token) {
+      localStorage.setItem(STORAGE_TOKEN_KEY, token.trim());
+    } else {
+      localStorage.removeItem(STORAGE_TOKEN_KEY);
+    }
   } catch {
     // Ignora se localStorage non è disponibile
   }
@@ -57,6 +103,41 @@ function syncViewButtons() {
   viewToggle.querySelectorAll(".view-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.view === activeView);
   });
+}
+
+function showInlineError(message) {
+  if (!message) {
+    modalInlineError.textContent = "";
+    modalInlineError.classList.add("hidden");
+    return;
+  }
+  modalInlineError.textContent = message;
+  modalInlineError.classList.remove("hidden");
+}
+
+function prepareConfirmView() {
+  showInlineError("");
+
+  if (isLocalMode()) {
+    modalConfirmDesc.textContent =
+      "Verranno sincronizzati i titoli da Letterboxd e ricontrollate le disponibilità in streaming in Italia (circa 30–50 secondi).";
+    githubTokenBox.classList.add("hidden");
+    githubTokenSaved.classList.add("hidden");
+    return;
+  }
+
+  modalConfirmDesc.textContent =
+    "Verrà avviato l'aggiornamento su GitHub Actions e il sito si aggiornerà automaticamente al termine (circa 1–2 minuti).";
+
+  const savedToken = loadGithubToken();
+  if (savedToken) {
+    githubTokenBox.classList.add("hidden");
+    githubTokenSaved.classList.remove("hidden");
+  } else {
+    githubTokenInput.value = "";
+    githubTokenBox.classList.remove("hidden");
+    githubTokenSaved.classList.add("hidden");
+  }
 }
 
 function openModal(mode, options = {}) {
@@ -70,8 +151,13 @@ function openModal(mode, options = {}) {
   updateFeedbackView.classList.add("hidden");
 
   if (mode === "confirm") {
+    prepareConfirmView();
     updateConfirmView.classList.remove("hidden");
-    updateConfirmBtn.focus();
+    if (!githubTokenBox.classList.contains("hidden")) {
+      githubTokenInput.focus();
+    } else {
+      updateConfirmBtn.focus();
+    }
   } else if (mode === "progress") {
     updateProgressView.classList.remove("hidden");
     if (options.text) {
@@ -98,6 +184,7 @@ function closeModal() {
   if (isUpdating) return;
   updateModal.classList.add("hidden");
   updateModalCard.classList.remove("modal-error");
+  showInlineError("");
   document.body.classList.remove("modal-open");
   if (appShell) appShell.inert = false;
   updateBtn.focus();
@@ -116,21 +203,24 @@ function setUpdatingUi(running, lineText = "") {
   }
 }
 
+/* --- AGGIORNAMENTO LOCALE (src/server.py) --- */
+
 async function checkInitialUpdateStatus() {
+  if (!isLocalMode()) return;
   try {
     const resp = await fetch(`/api/status?t=${Date.now()}`);
     if (!resp.ok) return;
     const status = await resp.json();
     if (status.running) {
       setUpdatingUi(true, status.last_line);
-      startPollingStatus();
+      startPollingLocalStatus();
     }
   } catch {
-    // Server statico senza /api/status: nessun problema
+    // Server statico senza /api/status
   }
 }
 
-function startPollingStatus() {
+function startPollingLocalStatus() {
   clearInterval(pollTimer);
   pollTimer = setInterval(async () => {
     try {
@@ -197,7 +287,7 @@ async function triggerLocalUpdate() {
     if (result.last_line) {
       updateProgressText.textContent = result.last_line;
     }
-    startPollingStatus();
+    startPollingLocalStatus();
   } catch (err) {
     setUpdatingUi(false);
     openModal("feedback", {
@@ -208,14 +298,237 @@ async function triggerLocalUpdate() {
   }
 }
 
+/* --- AGGIORNAMENTO ONLINE (GITHUB ACTIONS + GITHUB PAGES) --- */
+
+function githubHeaders(token) {
+  return {
+    Accept: "application/vnd.github+json",
+    Authorization: `Bearer ${token}`,
+    "X-GitHub-Api-Version": "2022-11-28"
+  };
+}
+
+async function fetchLatestDispatchRun(token) {
+  const { owner, repo, workflow } = GITHUB_CONFIG;
+  const url = `https://api.github.com/repos/${owner}/${repo}/actions/workflows/${encodeURIComponent(workflow)}/runs?event=workflow_dispatch&per_page=5`;
+  const resp = await fetch(url, { headers: githubHeaders(token), cache: "no-store" });
+  if (!resp.ok) return null;
+  const data = await resp.json();
+  return Array.isArray(data.workflow_runs) ? data.workflow_runs : [];
+}
+
+async function fetchActiveStepName(token, runId) {
+  const { owner, repo } = GITHUB_CONFIG;
+  const url = `https://api.github.com/repos/${owner}/${repo}/actions/runs/${runId}/jobs`;
+  try {
+    const resp = await fetch(url, { headers: githubHeaders(token), cache: "no-store" });
+    if (!resp.ok) return null;
+    const data = await resp.json();
+    const job = Array.isArray(data.jobs) ? data.jobs[0] : null;
+    if (!job || !Array.isArray(job.steps)) return null;
+    const active = job.steps.find((s) => s.status === "in_progress");
+    return active ? active.name : null;
+  } catch {
+    return null;
+  }
+}
+
+async function waitForPagesPublish(previousUpdatedAt) {
+  updateProgressText.textContent = "Script completato! Attendo la pubblicazione su GitHub Pages...";
+
+  for (let attempt = 0; attempt < 30; attempt++) {
+    await sleep(4000);
+    try {
+      const resp = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
+      if (!resp.ok) continue;
+      const freshData = await resp.json();
+      if (freshData.updated_at && freshData.updated_at !== previousUpdatedAt) {
+        return true;
+      }
+    } catch {
+      // Riprova al ciclo successivo
+    }
+  }
+  return false;
+}
+
+async function triggerGithubUpdate() {
+  let token = loadGithubToken();
+
+  if (!githubTokenBox.classList.contains("hidden")) {
+    const typed = githubTokenInput.value.trim();
+    if (!typed) {
+      showInlineError("Inserisci il tuo token GitHub per avviare l'aggiornamento.");
+      githubTokenInput.focus();
+      return;
+    }
+    token = typed;
+    saveGithubToken(token);
+  }
+
+  if (!token) {
+    githubTokenBox.classList.remove("hidden");
+    githubTokenSaved.classList.add("hidden");
+    showInlineError("Inserisci il tuo token GitHub per avviare l'aggiornamento.");
+    githubTokenInput.focus();
+    return;
+  }
+
+  showInlineError("");
+  const previousUpdatedAt = currentUpdatedAt;
+  setUpdatingUi(true, "Invio richiesta a GitHub Actions...");
+
+  const { owner, repo, workflow, branch } = GITHUB_CONFIG;
+
+  try {
+    // 1. Legge l'ID dell'ultima esecuzione precedente per riconoscere con certezza quella nuova
+    const existingRuns = await fetchLatestDispatchRun(token);
+    const previousRunId = existingRuns && existingRuns.length > 0 ? existingRuns[0].id : 0;
+
+    // 2. Avvia il workflow
+    const dispatchUrl = `https://api.github.com/repos/${owner}/${repo}/actions/workflows/${encodeURIComponent(workflow)}/dispatches`;
+    const dispatchResp = await fetch(dispatchUrl, {
+      method: "POST",
+      headers: {
+        ...githubHeaders(token),
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ ref: branch })
+    });
+
+    if (dispatchResp.status === 401) {
+      saveGithubToken("");
+      setUpdatingUi(false);
+      openModal("feedback", {
+        title: "Token GitHub non valido o scaduto",
+        text: "Il token salvato è stato rimosso. Riapri 'Aggiorna' e inserisci un Fine-grained token valido.",
+        isError: true
+      });
+      return;
+    }
+
+    if (dispatchResp.status === 403) {
+      setUpdatingUi(false);
+      openModal("feedback", {
+        title: "Permessi insufficienti sul token",
+        text: "Verifica su GitHub che il token abbia il permesso 'Actions: Read and write' sul repository letterTracker.",
+        isError: true
+      });
+      return;
+    }
+
+    if (!dispatchResp.ok) {
+      throw new Error(`GitHub ha risposto HTTP ${dispatchResp.status}`);
+    }
+
+    // 3. Attende che GitHub crei la nuova run
+    updateProgressText.textContent = "Richiesta accettata: in attesa dell'avvio su GitHub Actions...";
+    let targetRun = null;
+
+    for (let i = 0; i < 20; i++) {
+      await sleep(3000);
+      const runs = await fetchLatestDispatchRun(token);
+      if (runs) {
+        const found = runs.find((r) => r.id > previousRunId);
+        if (found) {
+          targetRun = found;
+          break;
+        }
+      }
+    }
+
+    if (!targetRun) {
+      setUpdatingUi(false);
+      openModal("feedback", {
+        title: "Workflow avviato in background",
+        text: "L'aggiornamento è stato richiesto ma sta impiegando più tempo del previsto ad avviarsi. Ricarica la pagina tra 1–2 minuti.",
+        isError: false
+      });
+      return;
+    }
+
+    // 4. Segue l'avanzamento della run fino al completamento
+    const runUrl = `https://api.github.com/repos/${owner}/${repo}/actions/runs/${targetRun.id}`;
+    let finalRun = targetRun;
+
+    for (let i = 0; i < 90; i++) {
+      const resp = await fetch(runUrl, { headers: githubHeaders(token), cache: "no-store" });
+      if (resp.ok) {
+        finalRun = await resp.json();
+        if (finalRun.status === "completed") {
+          break;
+        }
+        if (finalRun.status === "in_progress") {
+          const stepName = await fetchActiveStepName(token, targetRun.id);
+          updateProgressText.textContent = stepName
+            ? `In esecuzione: ${stepName}...`
+            : "Aggiornamento watchlist in corso su GitHub...";
+        } else {
+          updateProgressText.textContent = "Workflow in coda su GitHub Actions...";
+        }
+      }
+      await sleep(4000);
+    }
+
+    if (finalRun.status !== "completed") {
+      setUpdatingUi(false);
+      openModal("feedback", {
+        title: "Aggiornamento ancora in corso",
+        text: "Il workflow sta impiegando più del solito su GitHub Actions. Ricarica la pagina tra un paio di minuti.",
+        isError: false
+      });
+      return;
+    }
+
+    if (finalRun.conclusion !== "success") {
+      setUpdatingUi(false);
+      openModal("feedback", {
+        title: "Workflow terminato con errore",
+        text: `Esito GitHub Actions: ${finalRun.conclusion || "errore"}. Controlla i log nella scheda Actions del repository.`,
+        isError: true
+      });
+      return;
+    }
+
+    // 5. Attende la pubblicazione aggiornata su GitHub Pages e ricarica la pagina
+    const published = await waitForPagesPublish(previousUpdatedAt);
+    setUpdatingUi(false);
+    await loadData();
+
+    if (published) {
+      openModal("feedback", {
+        title: "Watchlist aggiornata",
+        text: "Tutti i nuovi dati sono stati pubblicati e ricaricati automaticamente.",
+        isError: false
+      });
+    } else {
+      openModal("feedback", {
+        title: "Aggiornamento completato su GitHub",
+        text: "Lo script è terminato con successo; GitHub Pages potrebbe impiegare ancora qualche secondo a propagare i dati. Ricarica tra un attimo se l'orario non è ancora cambiato.",
+        isError: false
+      });
+    }
+  } catch (err) {
+    setUpdatingUi(false);
+    openModal("feedback", {
+      title: "Errore durante l'aggiornamento",
+      text: `Impossibile comunicare con GitHub (${err.message}).`,
+      isError: true
+    });
+  }
+}
+
+/* --- CARICAMENTO E RENDER DATI --- */
+
 async function loadData() {
   syncViewButtons();
   try {
-    const response = await fetch(`./data.json?t=${Date.now()}`);
+    const response = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
     if (!response.ok) {
       throw new Error(`Impossibile leggere data.json (HTTP ${response.status})`);
     }
     const data = await response.json();
+    currentUpdatedAt = data.updated_at || null;
     renderHeader(data);
     renderErrors(data.errors || []);
     allItems = Array.isArray(data.movies) ? data.movies : [];
@@ -224,12 +537,12 @@ async function loadData() {
     applyFilters();
   } catch (err) {
     setBadge("error", "Errore di caricamento");
-    metaInfo.textContent = "Impossibile caricare i dati locali.";
+    metaInfo.textContent = "Impossibile caricare i dati.";
     renderErrors([
       {
         code: "LOAD_ERROR",
         stage: "webapp",
-        message: `${err.message}. Avvia avvia_webapp.bat per visualizzare la pagina.`
+        message: `${err.message}.`
       }
     ]);
     renderCollection(moviesContainer, [], "Nessun film da mostrare.");
@@ -707,6 +1020,8 @@ function renderCollection(container, items, emptyMessage) {
   container.appendChild(fragment);
 }
 
+/* --- EVENTI --- */
+
 updateBtn.addEventListener("click", () => {
   if (isUpdating) return;
   openModal("confirm");
@@ -714,7 +1029,29 @@ updateBtn.addEventListener("click", () => {
 
 updateCancelBtn.addEventListener("click", closeModal);
 updateFeedbackClose.addEventListener("click", closeModal);
-updateConfirmBtn.addEventListener("click", triggerLocalUpdate);
+
+githubTokenChange.addEventListener("click", () => {
+  githubTokenInput.value = "";
+  githubTokenSaved.classList.add("hidden");
+  githubTokenBox.classList.remove("hidden");
+  showInlineError("");
+  githubTokenInput.focus();
+});
+
+githubTokenInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    updateConfirmBtn.click();
+  }
+});
+
+updateConfirmBtn.addEventListener("click", () => {
+  if (isLocalMode()) {
+    triggerLocalUpdate();
+  } else {
+    triggerGithubUpdate();
+  }
+});
 
 filterBar.addEventListener("click", (event) => {
   const btn = event.target.closest(".filter-btn");
@@ -760,6 +1097,7 @@ searchClear.addEventListener("click", () => {
 
 loadData();
 checkInitialUpdateStatus();
+
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js").catch(() => {

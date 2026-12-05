@@ -1184,3 +1184,81 @@ body.modal-open {
     padding-bottom: max(48px, env(safe-area-inset-bottom));
   }
 }
+/* Campo Token GitHub nel pop-up modale */
+.token-box {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.token-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.token-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+
+.token-input:focus {
+  outline: none;
+  border-color: rgba(0, 224, 84, 0.7);
+  box-shadow: 0 0 0 3px rgba(0, 224, 84, 0.14);
+}
+
+.token-hint {
+  font-size: 0.74rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.token-saved-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.token-link-btn {
+  background: none;
+  border: none;
+  color: var(--lb-blue);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.token-link-btn:hover {
+  text-decoration: underline;
+}
+
+.modal-inline-error {
+  width: 100%;
+  font-size: 0.8rem;
+  color: var(--error-text);
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  text-align: left;
+}

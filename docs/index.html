@@ -169,9 +169,30 @@
           </svg>
         </div>
         <h2 id="modal-title" class="modal-title">Aggiornare la watchlist?</h2>
-        <p class="modal-description">
+        <p id="modal-confirm-desc" class="modal-description">
           Verranno sincronizzati i titoli da Letterboxd e ricontrollate le disponibilità in streaming in Italia (circa 30–50 secondi).
         </p>
+
+        <div id="github-token-box" class="token-box hidden">
+          <label for="github-token-input" class="token-label">Token GitHub (salvato solo su questo dispositivo)</label>
+          <input
+            type="password"
+            id="github-token-input"
+            class="token-input"
+            placeholder="Incolla github_pat_..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <p class="token-hint">Permesso richiesto: <strong>Actions (Read and write)</strong> su questo repository.</p>
+        </div>
+
+        <div id="github-token-saved" class="token-saved-row hidden">
+          <span>Token GitHub configurato su questo dispositivo</span>
+          <button type="button" id="github-token-change" class="token-link-btn">Cambia</button>
+        </div>
+
+        <p id="modal-inline-error" class="modal-inline-error hidden"></p>
+
         <div class="modal-actions">
           <button type="button" id="update-cancel-btn" class="modal-btn modal-btn-ghost">Annulla</button>
           <button type="button" id="update-confirm-btn" class="modal-btn modal-btn-primary">Conferma aggiornamento</button>
