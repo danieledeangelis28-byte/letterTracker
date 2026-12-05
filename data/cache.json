@@ -515,18 +515,6 @@
     "details_fetched": true,
     "rating_fetched": true
   },
-  "end-of-watch": {
-    "title": "End of Watch",
-    "year": 2012,
-    "runtime_minutes": 109,
-    "tmdb_id": 77016,
-    "tmdb_type": "movie",
-    "letterboxd_rating": 3.82,
-    "letterboxd_vote_count": 359198,
-    "letterboxd_url": "https://letterboxd.com/film/end-of-watch/",
-    "details_fetched": true,
-    "rating_fetched": true
-  },
   "primal-fear": {
     "title": "Primal Fear",
     "year": 1996,

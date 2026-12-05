@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-05T17:23:56+00:00",
+  "updated_at": "2026-12-05T23:49:30+00:00",
   "username": "Daniele_28",
   "users": [
     {
       "username": "daniele_28",
       "display_name": "Daniele_28",
       "is_owner": true,
-      "count": 140
+      "count": 139
     },
     {
       "username": "chri__",
@@ -1084,28 +1084,6 @@
       "platforms": [],
       "checked": true,
       "poster_url": "https://image.tmdb.org/t/p/w342/26nfQY68vryF7PcM6QoZyylsAuA.jpg"
-    },
-    {
-      "slug": "end-of-watch",
-      "title": "End of Watch",
-      "year": 2012,
-      "runtime_minutes": 109,
-      "tmdb_id": 77016,
-      "tmdb_type": "movie",
-      "letterboxd_url": "https://letterboxd.com/film/end-of-watch/",
-      "rating": 3.82,
-      "vote_count": 359198,
-      "users": [
-        "daniele_28"
-      ],
-      "genres": [
-        "Crime",
-        "Dramma",
-        "Thriller"
-      ],
-      "platforms": [],
-      "checked": true,
-      "poster_url": "https://image.tmdb.org/t/p/w342/1utTYWCNgP3eIzmkzfZQvOrTuT1.jpg"
     },
     {
       "slug": "primal-fear",
