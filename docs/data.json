@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T15:22:26+01:00",
+  "updated_at": "2026-12-05T15:16:45+00:00",
   "username": "Daniele_28",
   "source": "letterboxd",
   "status": "ok",
@@ -763,7 +763,17 @@
         "Dramma",
         "Thriller"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://www.themoviedb.org/movie/413992-sweet-virginia/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
       "checked": true,
       "poster_url": "https://image.tmdb.org/t/p/w342/oArWgsA0qwQyVRdUfgRSvwuQYAG.jpg"
     },
