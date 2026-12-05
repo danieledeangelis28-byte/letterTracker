@@ -1177,7 +1177,7 @@ body.modal-open {
   }
 }
 /* Rifiniture modalità PWA standalone */
-@media all and (display-mode: standalone) {
+@media all and (display-mode: standalone), (display-mode: fullscreen) {
   body {
     overscroll-behavior-y: contain;
   }

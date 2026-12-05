@@ -1,4 +1,4 @@
-const CACHE_NAME = "watchlist-tracker-v3";
+const CACHE_NAME = "watchlist-tracker-v4";
 const CORE_ASSETS = [
   "./",
   "./index.html",
