@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T17:22:32+00:00",
+  "updated_at": "2026-12-05T17:23:56+00:00",
   "username": "Daniele_28",
   "users": [
     {
@@ -7,6 +7,12 @@
       "display_name": "Daniele_28",
       "is_owner": true,
       "count": 140
+    },
+    {
+      "username": "chri__",
+      "display_name": "ChRi__",
+      "is_owner": false,
+      "count": 28
     }
   ],
   "social": [
@@ -1209,7 +1215,8 @@
       "rating": 3.45,
       "vote_count": 130720,
       "users": [
-        "daniele_28"
+        "daniele_28",
+        "chri__"
       ],
       "genres": [
         "Fantascienza",
@@ -1892,7 +1899,8 @@
       "rating": 3.49,
       "vote_count": 78585,
       "users": [
-        "daniele_28"
+        "daniele_28",
+        "chri__"
       ],
       "genres": [
         "Commedia",
@@ -3330,7 +3338,8 @@
       "rating": 4.5,
       "vote_count": 1268784,
       "users": [
-        "daniele_28"
+        "daniele_28",
+        "chri__"
       ],
       "genres": [
         "Dramma"
@@ -3475,6 +3484,606 @@
       "platforms": [],
       "checked": true,
       "poster_url": "https://image.tmdb.org/t/p/w342/uDuAYpBfFQvFMnlt2w8xUUZiWrr.jpg"
+    },
+    {
+      "slug": "the-chaser",
+      "title": "The Chaser",
+      "year": 2008,
+      "runtime_minutes": 125,
+      "tmdb_id": 13855,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-chaser/",
+      "rating": 4.02,
+      "vote_count": 112370,
+      "users": [
+        "chri__"
+      ],
+      "genres": [
+        "Crime",
+        "Thriller",
+        "Azione"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://www.themoviedb.org/movie/13855-chugyeogja/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/nChElNDgCIwFnNXNEMpk1WGGgTH.jpg"
+    },
+    {
+      "slug": "before-the-devil-knows-youre-dead",
+      "title": "Before the Devil Knows You're Dead",
+      "year": 2007,
+      "runtime_minutes": 117,
+      "tmdb_id": 7972,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/before-the-devil-knows-youre-dead/",
+      "rating": 3.72,
+      "vote_count": 146183,
+      "users": [
+        "chri__"
+      ],
+      "genres": [
+        "Crime",
+        "Dramma",
+        "Thriller"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://www.themoviedb.org/movie/7972-before-the-devil-knows-you-re-dead/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/k1TxES1FoyoImjf6udbFTYoz2AF.jpg"
+    },
+    {
+      "slug": "in-the-bleak-midwinter",
+      "title": "In the Bleak Midwinter",
+      "year": 1995,
+      "runtime_minutes": 99,
+      "tmdb_id": 40154,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/in-the-bleak-midwinter/",
+      "rating": 3.63,
+      "vote_count": 1582,
+      "users": [
+        "chri__"
+      ],
+      "genres": [
+        "Commedia"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/g5gERFIyzGlrwjPQPyhwOjZLEZ2.jpg"
+    },
+    {
+      "slug": "cure",
+      "title": "Cure",
+      "year": 1997,
+      "runtime_minutes": 111,
+      "tmdb_id": 36095,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/cure/",
+      "rating": 4.28,
+      "vote_count": 442681,
+      "users": [
+        "chri__"
+      ],
+      "genres": [
+        "Horror",
+        "Mistero",
+        "Crime"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/2KR0IDLxBIW3nQfS69o63BLeRWJ.jpg"
+    },
+    {
+      "slug": "barton-fink",
+      "title": "Barton Fink",
+      "year": 1991,
+      "runtime_minutes": 117,
+      "tmdb_id": 290,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/barton-fink/",
+      "rating": 4.06,
+      "vote_count": 189397,
+      "users": [
+        "chri__"
+      ],
+      "genres": [
+        "Commedia",
+        "Dramma",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/rYRNKfJdwBVzZIW44NBqAH5Ipw5.jpg"
+    },
+    {
+      "slug": "passenger-57",
+      "title": "Passenger 57",
+      "year": 1992,
+      "runtime_minutes": 84,
+      "tmdb_id": 10538,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/passenger-57/",
+      "rating": 2.94,
+      "vote_count": 26215,
+      "users": [
+        "chri__"
+      ],
+      "genres": [
+        "Azione",
+        "Avventura",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/54gYUO2t0SNjQBe4nXkCnz7jUkQ.jpg"
+    },
+    {
+      "slug": "lucky-number-slevin",
+      "title": "Lucky Number Slevin",
+      "year": 2006,
+      "runtime_minutes": 110,
+      "tmdb_id": 186,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/lucky-number-slevin/",
+      "rating": 3.62,
+      "vote_count": 117715,
+      "users": [
+        "chri__"
+      ],
+      "genres": [
+        "Dramma",
+        "Thriller",
+        "Crime",
+        "Mistero"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/suzTox5mFsrmmrZcLbnJw7GWAXY.jpg"
+    },
+    {
+      "slug": "la-vie-de-boheme",
+      "title": "La Vie de Bohème",
+      "year": 1992,
+      "runtime_minutes": 103,
+      "tmdb_id": 28212,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/la-vie-de-boheme/",
+      "rating": 3.96,
+      "vote_count": 13728,
+      "users": [
+        "chri__"
+      ],
+      "genres": [
+        "Dramma",
+        "Romance"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/hFX3wJwzWK3oytvJkw4fyC6VKx6.jpg"
+    },
+    {
+      "slug": "the-wicker-man",
+      "title": "The Wicker Man",
+      "year": 1973,
+      "runtime_minutes": 93,
+      "tmdb_id": 16307,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-wicker-man/",
+      "rating": 3.97,
+      "vote_count": 364499,
+      "users": [
+        "chri__"
+      ],
+      "genres": [
+        "Horror"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/wzHZ0Mb1wEpMPUQlb2AkUloNoKd.jpg"
+    },
+    {
+      "slug": "the-face-of-another",
+      "title": "The Face of Another",
+      "year": 1966,
+      "runtime_minutes": 122,
+      "tmdb_id": 29452,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-face-of-another/",
+      "rating": 4.25,
+      "vote_count": 69045,
+      "users": [
+        "chri__"
+      ],
+      "genres": [
+        "Dramma",
+        "Fantascienza"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/cRRiPgtpsnjW5waKfTGmJcd6ICl.jpg"
+    },
+    {
+      "slug": "memoir-of-a-snail",
+      "title": "Memoir of a Snail",
+      "year": 2024,
+      "runtime_minutes": 94,
+      "tmdb_id": 1064486,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/memoir-of-a-snail/",
+      "rating": 4.19,
+      "vote_count": 328723,
+      "users": [
+        "chri__"
+      ],
+      "genres": [
+        "Animazione",
+        "Commedia",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/woaN8CbloH0akyX0E72ayxlJAB4.jpg"
+    },
+    {
+      "slug": "frankenweenie-2012",
+      "title": "Frankenweenie",
+      "year": 2012,
+      "runtime_minutes": 87,
+      "tmdb_id": 62214,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/frankenweenie-2012/",
+      "rating": 3.56,
+      "vote_count": 469123,
+      "users": [
+        "chri__"
+      ],
+      "genres": [
+        "Animazione",
+        "Commedia",
+        "Famiglia",
+        "Horror",
+        "Fantascienza"
+      ],
+      "platforms": [
+        {
+          "id": "disney",
+          "name": "Disney+",
+          "url": "https://www.themoviedb.org/movie/62214-frankenweenie/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/jxJNYIs8qMjwr77Cq9HqzRbYeuy.jpg"
+    },
+    {
+      "slug": "strange-days",
+      "title": "Strange Days",
+      "year": 1995,
+      "runtime_minutes": 145,
+      "tmdb_id": 281,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/strange-days/",
+      "rating": 3.85,
+      "vote_count": 111033,
+      "users": [
+        "chri__"
+      ],
+      "genres": [
+        "Fantascienza",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/t9sGsBl4UB4G2yahPxRl6OR5Qey.jpg"
+    },
+    {
+      "slug": "the-graduate",
+      "title": "The Graduate",
+      "year": 1967,
+      "runtime_minutes": 107,
+      "tmdb_id": 37247,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-graduate/",
+      "rating": 4.1,
+      "vote_count": 557127,
+      "users": [
+        "chri__"
+      ],
+      "genres": [
+        "Dramma",
+        "Romance",
+        "Commedia"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://www.themoviedb.org/movie/37247-the-graduate/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/fX22yOUe85EA9T3zF3T9eCNvHm1.jpg"
+    },
+    {
+      "slug": "videodrome",
+      "title": "Videodrome",
+      "year": 1983,
+      "runtime_minutes": 88,
+      "tmdb_id": 837,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/videodrome/",
+      "rating": 3.86,
+      "vote_count": 464919,
+      "users": [
+        "chri__"
+      ],
+      "genres": [
+        "Horror",
+        "Fantascienza",
+        "Mistero"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/twlUmenWKB9EfUi3xA684m4solR.jpg"
+    },
+    {
+      "slug": "wings-of-desire",
+      "title": "Wings of Desire",
+      "year": 1987,
+      "runtime_minutes": 128,
+      "tmdb_id": 144,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/wings-of-desire/",
+      "rating": 4.3,
+      "vote_count": 211045,
+      "users": [
+        "chri__"
+      ],
+      "genres": [
+        "Dramma",
+        "Fantasy",
+        "Romance"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/lP5RCnonnc7jq7bq6NHRSfBgSvB.jpg"
+    },
+    {
+      "slug": "the-children-are-watching-us",
+      "title": "The Children Are Watching Us",
+      "year": 1943,
+      "runtime_minutes": 84,
+      "tmdb_id": 61461,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-children-are-watching-us/",
+      "rating": 3.87,
+      "vote_count": 4760,
+      "users": [
+        "chri__"
+      ],
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/uB4xLmffIybOzCLzKTe0gnCta7x.jpg"
+    },
+    {
+      "slug": "double-indemnity",
+      "title": "Double Indemnity",
+      "year": 1944,
+      "runtime_minutes": 107,
+      "tmdb_id": 996,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/double-indemnity/",
+      "rating": 4.26,
+      "vote_count": 247143,
+      "users": [
+        "chri__"
+      ],
+      "genres": [
+        "Crime",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/gSRoxA3ApCM3CJwTOLxWprDnFxo.jpg"
+    },
+    {
+      "slug": "sunset-boulevard",
+      "title": "Sunset Boulevard",
+      "year": 1950,
+      "runtime_minutes": 110,
+      "tmdb_id": 599,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/sunset-boulevard/",
+      "rating": 4.43,
+      "vote_count": 399847,
+      "users": [
+        "chri__"
+      ],
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/nx6FlG1BMRYrHkUeQ2jJ1o3qL6n.jpg"
+    },
+    {
+      "slug": "last-year-at-marienbad",
+      "title": "Last Year at Marienbad",
+      "year": 1961,
+      "runtime_minutes": 95,
+      "tmdb_id": 4024,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/last-year-at-marienbad/",
+      "rating": 4.08,
+      "vote_count": 69123,
+      "users": [
+        "chri__"
+      ],
+      "genres": [
+        "Dramma",
+        "Romance"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/31M9IWDoliJ9ejTKgjr5hPQXOrD.jpg"
+    },
+    {
+      "slug": "mr-nobody",
+      "title": "Mr. Nobody",
+      "year": 2009,
+      "runtime_minutes": 141,
+      "tmdb_id": 31011,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/mr-nobody/",
+      "rating": 3.69,
+      "vote_count": 225289,
+      "users": [
+        "chri__"
+      ],
+      "genres": [
+        "Fantascienza",
+        "Dramma",
+        "Romance"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/mkgNfKfsExcGbtHeapaQKSVcyoq.jpg"
+    },
+    {
+      "slug": "the-night-of-the-hunter",
+      "title": "The Night of the Hunter",
+      "year": 1955,
+      "runtime_minutes": 93,
+      "tmdb_id": 3112,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-night-of-the-hunter/",
+      "rating": 4.25,
+      "vote_count": 285837,
+      "users": [
+        "chri__"
+      ],
+      "genres": [
+        "Crime",
+        "Dramma",
+        "Thriller"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://www.themoviedb.org/movie/3112-the-night-of-the-hunter/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/dZ4m1w52MA0p3HjQujuoyfBeL9y.jpg"
+    },
+    {
+      "slug": "strawberry-mansion",
+      "title": "Strawberry Mansion",
+      "year": 2021,
+      "runtime_minutes": 91,
+      "tmdb_id": 776561,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/strawberry-mansion/",
+      "rating": 3.61,
+      "vote_count": 40357,
+      "users": [
+        "chri__"
+      ],
+      "genres": [
+        "Fantasy",
+        "Fantascienza",
+        "Avventura"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://www.themoviedb.org/movie/776561-strawberry-mansion/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/xJtBlQIJaioDugwl5ZQbgrMRSi5.jpg"
+    },
+    {
+      "slug": "click",
+      "title": "Click",
+      "year": 2006,
+      "runtime_minutes": 107,
+      "tmdb_id": 9339,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/click/",
+      "rating": 3.03,
+      "vote_count": 788442,
+      "users": [
+        "chri__"
+      ],
+      "genres": [
+        "Commedia",
+        "Dramma",
+        "Fantasy"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/2I0mZkxW8cddDmRINlxtETYfiSW.jpg"
+    },
+    {
+      "slug": "the-postman",
+      "title": "The Postman",
+      "year": 1997,
+      "runtime_minutes": 178,
+      "tmdb_id": 9922,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-postman/",
+      "rating": 2.81,
+      "vote_count": 24474,
+      "users": [
+        "chri__"
+      ],
+      "genres": [
+        "Avventura",
+        "Azione",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/yMXEgJoriKKtbqm70dumIxpC3oK.jpg"
     }
   ]
 }
