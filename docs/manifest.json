@@ -1,6 +1,6 @@
 {
   "name": "Watchlist Tracker",
-  "short_name": "Watchlist",
+  "short_name": "Watchlistd",
   "description": "Disponibilità streaming in Italia della tua watchlist Letterboxd",
   "lang": "it",
   "start_url": "./",

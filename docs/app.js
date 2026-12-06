@@ -5,6 +5,9 @@ const GITHUB_CONFIG = {
   branch: "main"
 };
 
+const REMOTE_DATA_URL = "https://danieledeangelis28-byte.github.io/letterTracker/data.json";
+const STORAGE_CACHED_DATA_KEY = "watchlist_cached_data_json";
+
 const STORAGE_VIEW_KEY = "watchlist_view";
 const STORAGE_TOKEN_KEY = "watchlist_gh_token";
 const STORAGE_SELECTED_USERS_KEY = "watchlist_selected_users";
@@ -93,7 +96,16 @@ function normalizeUsername(raw) {
     .toLowerCase();
 }
 
+function isCapacitorApp() {
+  return Boolean(
+    window.Capacitor &&
+      typeof window.Capacitor.isNativePlatform === "function" &&
+      window.Capacitor.isNativePlatform()
+  );
+}
+
 function isLocalMode() {
+  if (isCapacitorApp()) return false;
   const host = window.location.hostname;
   return host === "localhost" || host === "127.0.0.1" || host === "";
 }
@@ -668,11 +680,12 @@ async function fetchActiveStepName(token, runId) {
 
 async function waitForPagesPublish(previousUpdatedAt) {
   updateProgressText.textContent = "Script completato! Attendo la pubblicazione su GitHub Pages...";
+  const dataUrl = isCapacitorApp() ? REMOTE_DATA_URL : "./data.json";
 
   for (let attempt = 0; attempt < 30; attempt++) {
     await sleep(4000);
     try {
-      const resp = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
+      const resp = await fetch(`${dataUrl}?t=${Date.now()}`, { cache: "no-store" });
       if (!resp.ok) continue;
       const freshData = await resp.json();
       if (freshData.updated_at && freshData.updated_at !== previousUpdatedAt) {
@@ -989,14 +1002,48 @@ function refreshDynamicFiltersAndList() {
   applyFilters(userItems, { refreshGenres: true });
 }
 
-async function loadData() {
-  syncViewButtons();
-  try {
+async function fetchWatchlistData() {
+  if (!isCapacitorApp()) {
     const response = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
     if (!response.ok) {
       throw new Error(`Impossibile leggere data.json (HTTP ${response.status})`);
     }
+    return await response.json();
+  }
+
+  try {
+    const response = await fetch(`${REMOTE_DATA_URL}?t=${Date.now()}`, { cache: "no-store" });
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
     const data = await response.json();
+    try {
+      localStorage.setItem(STORAGE_CACHED_DATA_KEY, JSON.stringify(data));
+    } catch {
+      // Ignora quota localStorage
+    }
+    return data;
+  } catch (remoteErr) {
+    try {
+      const cachedRaw = localStorage.getItem(STORAGE_CACHED_DATA_KEY);
+      if (cachedRaw) {
+        return JSON.parse(cachedRaw);
+      }
+    } catch {
+      // Ignora
+    }
+    const localResp = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
+    if (localResp.ok) {
+      return await localResp.json();
+    }
+    throw new Error(`Impossibile scaricare i dati (${remoteErr.message})`);
+  }
+}
+
+async function loadData() {
+  syncViewButtons();
+  try {
+    const data = await fetchWatchlistData();
     currentUpdatedAt = data.updated_at || null;
     allItems = Array.isArray(data.movies) ? data.movies : [];
     initUsersFromData(data);
@@ -1727,7 +1774,7 @@ searchClear.addEventListener("click", () => {
 loadData();
 checkInitialUpdateStatus();
 
-if ("serviceWorker" in navigator) {
+if ("serviceWorker" in navigator && !isCapacitorApp()) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js").catch(() => {
       // Ignora errori se aperto da file:// senza server
