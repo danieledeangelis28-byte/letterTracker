@@ -2,7 +2,7 @@ name: Aggiorna Watchlist
 
 on:
   schedule:
-    - cron: "30 19 * * *"
+    - cron: "13 05 * * *"
   workflow_dispatch:
     inputs:
       extra_users:
