@@ -104,9 +104,9 @@ body {
   display: block;
 }
 
-.dot-orange { background: var(--lb-orange); }
-.dot-green { background: var(--lb-green); }
+.dot-red { background: var(--netflix); }
 .dot-blue { background: var(--lb-blue); }
+.dot-purple { background: #9d4edd; }
 
 h1 {
   font-family: "Newsreader", Georgia, "Times New Roman", serif;
@@ -375,6 +375,12 @@ h1 {
   font-weight: 600;
 }
 
+.filter-btn[data-filter="expiring"].active {
+  background: rgba(255, 128, 0, 0.22);
+  border-color: rgba(255, 128, 0, 0.85);
+  color: #ffb35c;
+}
+
 .filter-btn[data-filter="netflix"].active {
   background: rgba(217, 25, 33, 0.22);
   border-color: rgba(217, 25, 33, 0.8);
@@ -591,7 +597,7 @@ h1 {
 
 .card-title-row {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   flex-wrap: wrap;
   gap: 8px;
 }
@@ -608,6 +614,21 @@ h1 {
   font-weight: 400;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
+}
+
+.expiring-banner {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #e66a00;
+  border: 1px solid rgba(255, 198, 128, 0.55);
+  color: #ffffff;
+  font-size: 0.71rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 
 .card-meta-row {
@@ -702,22 +723,57 @@ h1 {
   outline-offset: 2px;
 }
 
-.poster-rating-overlay {
+.poster-top-overlays {
   position: absolute;
-  top: 7px;
-  right: 7px;
+  top: 6px;
+  left: 6px;
+  right: 6px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.poster-expiring-overlay {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: rgba(230, 106, 0, 0.94);
+  border: 1px solid rgba(255, 198, 128, 0.6);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: auto;
+}
+
+.poster-rating-overlay {
+  margin-left: auto;
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  padding: 3px 7px;
+  padding: 3px 6px;
   border-radius: 6px;
-  background: rgba(15, 20, 25, 0.84);
+  background: rgba(15, 20, 25, 0.86);
   backdrop-filter: blur(6px);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 600;
+  line-height: 1.15;
   color: #ffffff;
   font-variant-numeric: tabular-nums;
+  pointer-events: auto;
 }
 
 .poster-card-body {
@@ -791,7 +847,7 @@ h1 {
 }
 
 .expiring-tag {
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(0, 0, 0, 0.28);
   padding: 1px 5px;
   border-radius: 4px;
   font-size: 0.69rem;

@@ -494,7 +494,6 @@ async function saveUsersAndTriggerSync() {
     return;
   }
 
-  // Se vengono aggiunti nuovi utenti, selezioniamoli subito così al termine siano visibili
   draftExtraUsers.forEach((u) => selectedUsers.add(u));
   saveSelectedUsers();
 
@@ -946,7 +945,6 @@ function renderUsersFilterBar() {
         if (selectedUsers.size > 1) {
           selectedUsers.delete(user.username);
         } else if (activeUsersData.length > 1) {
-          // Se è l'unico selezionato e ci clicchi sopra, riattiva l'utente principale
           selectedUsers.clear();
           selectedUsers.add(activeUsersData[0].username);
         }
@@ -988,8 +986,7 @@ function getItemsForSelectedUsers() {
 function refreshDynamicFiltersAndList() {
   const userItems = getItemsForSelectedUsers();
   updateFilterCounts(userItems);
-  populateGenreFilter(userItems);
-  applyFilters(userItems);
+  applyFilters(userItems, { refreshGenres: true });
 }
 
 async function loadData() {
@@ -1079,14 +1076,73 @@ function hasPlatform(item, platformId) {
   return Array.isArray(item.platforms) && item.platforms.some((p) => p.id === platformId);
 }
 
+function getExpiringPlatforms(item) {
+  const platforms = Array.isArray(item.platforms) ? item.platforms : [];
+  return platforms.filter((p) => Boolean(p.expires_soon));
+}
+
+function isExpiring(item) {
+  return getExpiringPlatforms(item).length > 0;
+}
+
+function getExpiringSummary(item) {
+  const expPlatforms = getExpiringPlatforms(item);
+  if (!expPlatforms.length) return null;
+
+  const dated = expPlatforms
+    .filter((p) => typeof p.expires_on === "number" && p.expires_on > 0)
+    .sort((a, b) => a.expires_on - b.expires_on);
+
+  const earliest = dated.length > 0 ? dated[0] : null;
+  const shortDate = earliest
+    ? new Date(earliest.expires_on * 1000).toLocaleDateString("it-IT", {
+        day: "2-digit",
+        month: "2-digit"
+      })
+    : null;
+
+  const details = expPlatforms.map((p) => {
+    if (typeof p.expires_on === "number" && p.expires_on > 0) {
+      const d = new Date(p.expires_on * 1000).toLocaleDateString("it-IT");
+      return `${p.name} (scade il ${d})`;
+    }
+    return `${p.name} (in scadenza)`;
+  });
+
+  return {
+    shortDate,
+    tooltip: `In scadenza su ${details.join(", ")}`
+  };
+}
+
 function hasGenre(item, genre) {
   return Array.isArray(item.genres) && item.genres.includes(genre);
+}
+
+function matchesPlatformFilter(item) {
+  const platforms = Array.isArray(item.platforms) ? item.platforms : [];
+  if (activeFilter === "available") return platforms.length > 0;
+  if (activeFilter === "unavailable") return platforms.length === 0;
+  if (activeFilter === "expiring") return isExpiring(item);
+  if (["netflix", "prime", "disney"].includes(activeFilter)) {
+    return hasPlatform(item, activeFilter);
+  }
+  return true;
+}
+
+function matchesSearchQuery(item, query) {
+  if (!query) return true;
+  const title = (item.title || "").toLowerCase();
+  const year = String(item.year || "");
+  const genresText = Array.isArray(item.genres) ? item.genres.join(" ").toLowerCase() : "";
+  return title.includes(query) || year.includes(query) || genresText.includes(query);
 }
 
 function updateFilterCounts(baseItems) {
   const counts = {
     all: baseItems.length,
     available: baseItems.filter((m) => Array.isArray(m.platforms) && m.platforms.length > 0).length,
+    expiring: baseItems.filter((m) => isExpiring(m)).length,
     netflix: baseItems.filter((m) => hasPlatform(m, "netflix")).length,
     prime: baseItems.filter((m) => hasPlatform(m, "prime")).length,
     disney: baseItems.filter((m) => hasPlatform(m, "disney")).length,
@@ -1096,6 +1152,7 @@ function updateFilterCounts(baseItems) {
   const labels = {
     all: "Tutti",
     available: "Disponibili",
+    expiring: "In scadenza",
     netflix: "Netflix",
     prime: "Prime Video",
     disney: "Disney+",
@@ -1108,9 +1165,9 @@ function updateFilterCounts(baseItems) {
   });
 }
 
-function populateGenreFilter(baseItems) {
+function populateGenreFilter(itemsForGenres) {
   const genreCounts = new Map();
-  baseItems.forEach((item) => {
+  itemsForGenres.forEach((item) => {
     if (!Array.isArray(item.genres)) return;
     item.genres.forEach((g) => {
       genreCounts.set(g, (genreCounts.get(g) || 0) + 1);
@@ -1184,27 +1241,24 @@ function sortItems(items) {
   return sorted;
 }
 
-function applyFilters(baseItems = getItemsForSelectedUsers()) {
+function applyFilters(baseItems = getItemsForSelectedUsers(), options = {}) {
+  const { refreshGenres = true } = options;
   const query = searchInput.value.trim().toLowerCase();
   searchClear.classList.toggle("hidden", query.length === 0);
 
-  const filtered = baseItems.filter((item) => {
-    const platforms = Array.isArray(item.platforms) ? item.platforms : [];
-    if (activeFilter === "available" && platforms.length === 0) return false;
-    if (activeFilter === "unavailable" && platforms.length > 0) return false;
-    if (["netflix", "prime", "disney"].includes(activeFilter) && !hasPlatform(item, activeFilter)) {
-      return false;
-    }
+  const preGenreItems = baseItems.filter(
+    (item) => matchesPlatformFilter(item) && matchesSearchQuery(item, query)
+  );
 
+  if (refreshGenres) {
+    populateGenreFilter(preGenreItems);
+  }
+
+  const filtered = preGenreItems.filter((item) => {
     if (activeGenre !== "all" && !hasGenre(item, activeGenre)) {
       return false;
     }
-
-    if (!query) return true;
-    const title = (item.title || "").toLowerCase();
-    const year = String(item.year || "");
-    const genresText = Array.isArray(item.genres) ? item.genres.join(" ").toLowerCase() : "";
-    return title.includes(query) || year.includes(query) || genresText.includes(query);
+    return true;
   });
 
   const totalMovies = baseItems.filter((item) => !isTvSeries(item)).length;
@@ -1266,7 +1320,7 @@ function buildUsersBadgesRow(item) {
   return row;
 }
 
-function buildPosterElement(item, includeRatingOverlay = false) {
+function buildPosterElement(item, includeOverlays = false) {
   const frame = document.createElement("div");
   frame.className = "poster-frame";
 
@@ -1293,16 +1347,36 @@ function buildPosterElement(item, includeRatingOverlay = false) {
     frame.appendChild(makeFallback());
   }
 
-  if (includeRatingOverlay && typeof item.rating === "number" && item.rating > 0) {
-    const badge = document.createElement("div");
-    badge.className = "poster-rating-overlay";
-    const star = document.createElement("span");
-    star.className = "rating-star";
-    star.textContent = "★";
-    const val = document.createElement("span");
-    val.textContent = item.rating.toFixed(1);
-    badge.append(star, val);
-    frame.appendChild(badge);
+  if (includeOverlays) {
+    const expSummary = getExpiringSummary(item);
+    const hasRating = typeof item.rating === "number" && item.rating > 0;
+
+    if (expSummary || hasRating) {
+      const overlays = document.createElement("div");
+      overlays.className = "poster-top-overlays";
+
+      if (expSummary) {
+        const expBadge = document.createElement("div");
+        expBadge.className = "poster-expiring-overlay";
+        expBadge.textContent = "In scadenza";
+        expBadge.title = expSummary.tooltip;
+        overlays.appendChild(expBadge);
+      }
+
+      if (hasRating) {
+        const badge = document.createElement("div");
+        badge.className = "poster-rating-overlay";
+        const star = document.createElement("span");
+        star.className = "rating-star";
+        star.textContent = "★";
+        const val = document.createElement("span");
+        val.textContent = item.rating.toFixed(1);
+        badge.append(star, val);
+        overlays.appendChild(badge);
+      }
+
+      frame.appendChild(overlays);
+    }
   }
 
   return frame;
@@ -1402,6 +1476,17 @@ function buildListCard(item) {
     year.className = "card-year";
     year.textContent = String(item.year);
     titleRow.appendChild(year);
+  }
+
+  const expSummary = getExpiringSummary(item);
+  if (expSummary) {
+    const banner = document.createElement("span");
+    banner.className = "expiring-banner";
+    banner.textContent = expSummary.shortDate
+      ? `In scadenza · ${expSummary.shortDate}`
+      : "In scadenza";
+    banner.title = expSummary.tooltip;
+    titleRow.appendChild(banner);
   }
 
   const metaRow = document.createElement("div");
@@ -1614,7 +1699,7 @@ sortBar.addEventListener("click", (event) => {
   sortBar.querySelectorAll(".sort-btn").forEach((b) => {
     b.classList.toggle("active", b === btn);
   });
-  applyFilters();
+  applyFilters(getItemsForSelectedUsers(), { refreshGenres: false });
 });
 
 viewToggle.addEventListener("click", (event) => {
@@ -1623,12 +1708,12 @@ viewToggle.addEventListener("click", (event) => {
   activeView = btn.dataset.view;
   saveView(activeView);
   syncViewButtons();
-  applyFilters();
+  applyFilters(getItemsForSelectedUsers(), { refreshGenres: false });
 });
 
 genreFilter.addEventListener("change", (event) => {
   activeGenre = event.target.value;
-  applyFilters();
+  applyFilters(getItemsForSelectedUsers(), { refreshGenres: false });
 });
 
 searchInput.addEventListener("input", () => applyFilters());
