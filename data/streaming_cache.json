@@ -303,22 +303,6 @@
       }
     ]
   },
-  "movie/1226578": {
-    "checked_at": "2026-12-05T10:31:51+00:00",
-    "tmdb_services": [
-      "prime"
-    ],
-    "platforms": [
-      {
-        "id": "prime",
-        "name": "Prime Video",
-        "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.7826b4c4-2798-4eb6-857d-0ca4e65f7808",
-        "verified": true,
-        "expires_soon": false,
-        "expires_on": null
-      }
-    ]
-  },
   "movie/522627": {
     "checked_at": "2026-12-05T10:31:52+00:00",
     "tmdb_services": [
@@ -728,34 +712,34 @@
   },
   "_meta": {
     "call_timestamps": [
-      "2026-12-05T10:44:33+00:00",
-      "2026-12-05T10:44:34+00:00",
-      "2026-12-05T10:44:34+00:00",
-      "2026-12-05T10:44:35+00:00",
-      "2026-12-05T10:44:35+00:00",
-      "2026-12-05T10:44:36+00:00",
-      "2026-12-05T10:44:36+00:00",
-      "2026-12-05T10:44:36+00:00",
-      "2026-12-05T10:44:37+00:00",
-      "2026-12-05T10:44:37+00:00",
-      "2026-12-05T10:44:38+00:00",
-      "2026-12-05T10:44:38+00:00",
-      "2026-12-05T10:44:39+00:00",
-      "2026-12-05T10:44:39+00:00",
-      "2026-12-05T10:44:40+00:00",
-      "2026-12-05T10:44:40+00:00",
-      "2026-12-05T10:44:40+00:00",
-      "2026-12-05T10:44:41+00:00",
-      "2026-12-05T10:44:41+00:00",
-      "2026-12-05T10:44:42+00:00",
-      "2026-12-05T10:44:42+00:00",
-      "2026-12-05T10:44:43+00:00",
-      "2026-12-05T10:44:43+00:00",
-      "2026-12-05T10:44:43+00:00",
-      "2026-12-05T10:44:44+00:00",
-      "2026-12-05T10:44:44+00:00",
-      "2026-12-05T10:44:45+00:00",
-      "2026-12-05T10:44:45+00:00"
+      "2026-12-06T11:20:02+00:00",
+      "2026-12-06T11:20:02+00:00",
+      "2026-12-06T11:20:03+00:00",
+      "2026-12-06T11:20:03+00:00",
+      "2026-12-06T11:20:03+00:00",
+      "2026-12-06T11:20:04+00:00",
+      "2026-12-06T11:20:04+00:00",
+      "2026-12-06T11:20:04+00:00",
+      "2026-12-06T11:20:05+00:00",
+      "2026-12-06T11:20:05+00:00",
+      "2026-12-06T11:20:05+00:00",
+      "2026-12-06T11:20:06+00:00",
+      "2026-12-06T11:20:06+00:00",
+      "2026-12-06T11:20:07+00:00",
+      "2026-12-06T11:20:07+00:00",
+      "2026-12-06T11:20:07+00:00",
+      "2026-12-06T11:20:08+00:00",
+      "2026-12-06T11:20:08+00:00",
+      "2026-12-06T11:20:08+00:00",
+      "2026-12-06T11:20:09+00:00",
+      "2026-12-06T11:20:09+00:00",
+      "2026-12-06T11:20:09+00:00",
+      "2026-12-06T11:20:10+00:00",
+      "2026-12-06T11:20:10+00:00",
+      "2026-12-06T11:20:10+00:00",
+      "2026-12-06T11:20:11+00:00",
+      "2026-12-06T11:20:11+00:00",
+      "2026-12-06T11:20:12+00:00"
     ]
   },
   "movie/8740": {
@@ -894,7 +878,218 @@
     "platforms": []
   },
   "movie/413992": {
-    "checked_at": "2026-12-05T10:44:45+00:00",
+    "checked_at": "2026-12-06T11:20:02+00:00",
+    "tmdb_services": [
+      "prime"
+    ],
+    "platforms": []
+  },
+  "movie/300668": {
+    "checked_at": "2026-12-06T11:20:02+00:00",
+    "tmdb_services": [
+      "disney"
+    ],
+    "platforms": []
+  },
+  "movie/13855": {
+    "checked_at": "2026-12-06T11:20:03+00:00",
+    "tmdb_services": [
+      "prime"
+    ],
+    "platforms": [
+      {
+        "id": "prime",
+        "name": "Prime Video",
+        "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.7cba39d3-ec87-1f19-a2ec-d14271282100",
+        "verified": true,
+        "source": "both",
+        "expires_soon": false,
+        "expires_on": null
+      }
+    ]
+  },
+  "movie/7972": {
+    "checked_at": "2026-12-06T11:20:03+00:00",
+    "tmdb_services": [
+      "prime"
+    ],
+    "platforms": [
+      {
+        "id": "prime",
+        "name": "Prime Video",
+        "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.17bab20e-a08f-4276-bd51-66eafc481239",
+        "verified": true,
+        "source": "both",
+        "expires_soon": false,
+        "expires_on": null
+      }
+    ]
+  },
+  "movie/62214": {
+    "checked_at": "2026-12-06T11:20:03+00:00",
+    "tmdb_services": [
+      "disney"
+    ],
+    "platforms": [
+      {
+        "id": "disney",
+        "name": "Disney+",
+        "url": "https://www.disneyplus.com/browse/entity-1313be39-85f5-4808-b5b0-d4af93e665e4",
+        "verified": true,
+        "source": "both",
+        "expires_soon": false,
+        "expires_on": null
+      }
+    ]
+  },
+  "movie/37247": {
+    "checked_at": "2026-12-06T11:20:04+00:00",
+    "tmdb_services": [
+      "prime"
+    ],
+    "platforms": [
+      {
+        "id": "prime",
+        "name": "Prime Video",
+        "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.1d46b95b-94ee-4a42-a7ff-284359753c99",
+        "verified": true,
+        "source": "both",
+        "expires_soon": false,
+        "expires_on": null
+      }
+    ]
+  },
+  "movie/3112": {
+    "checked_at": "2026-12-06T11:20:04+00:00",
+    "tmdb_services": [
+      "prime"
+    ],
+    "platforms": [
+      {
+        "id": "prime",
+        "name": "Prime Video",
+        "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.d8b87d59-4400-59c8-8586-86cd2bcb73c6",
+        "verified": true,
+        "source": "both",
+        "expires_soon": false,
+        "expires_on": null
+      }
+    ]
+  },
+  "movie/776561": {
+    "checked_at": "2026-12-06T11:20:04+00:00",
+    "tmdb_services": [
+      "prime"
+    ],
+    "platforms": [
+      {
+        "id": "prime",
+        "name": "Prime Video",
+        "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.4db05933-c8a5-4c5b-9045-59f25bab0570",
+        "verified": true,
+        "source": "both",
+        "expires_soon": false,
+        "expires_on": null
+      }
+    ]
+  },
+  "movie/8053": {
+    "checked_at": "2026-12-06T11:20:05+00:00",
+    "tmdb_services": [],
+    "platforms": []
+  },
+  "movie/700391": {
+    "checked_at": "2026-12-06T11:20:05+00:00",
+    "tmdb_services": [],
+    "platforms": []
+  },
+  "movie/63": {
+    "checked_at": "2026-12-06T11:20:05+00:00",
+    "tmdb_services": [],
+    "platforms": []
+  },
+  "movie/8413": {
+    "checked_at": "2026-12-06T11:20:06+00:00",
+    "tmdb_services": [],
+    "platforms": []
+  },
+  "movie/12149": {
+    "checked_at": "2026-12-06T11:20:06+00:00",
+    "tmdb_services": [],
+    "platforms": []
+  },
+  "movie/68730": {
+    "checked_at": "2026-12-06T11:20:07+00:00",
+    "tmdb_services": [],
+    "platforms": []
+  },
+  "movie/1592": {
+    "checked_at": "2026-12-06T11:20:07+00:00",
+    "tmdb_services": [],
+    "platforms": []
+  },
+  "movie/810413": {
+    "checked_at": "2026-12-06T11:20:07+00:00",
+    "tmdb_services": [],
+    "platforms": []
+  },
+  "movie/639933": {
+    "checked_at": "2026-12-06T11:20:08+00:00",
+    "tmdb_services": [],
+    "platforms": []
+  },
+  "movie/530385": {
+    "checked_at": "2026-12-06T11:20:08+00:00",
+    "tmdb_services": [],
+    "platforms": []
+  },
+  "movie/686": {
+    "checked_at": "2026-12-06T11:20:08+00:00",
+    "tmdb_services": [],
+    "platforms": []
+  },
+  "movie/762504": {
+    "checked_at": "2026-12-06T11:20:09+00:00",
+    "tmdb_services": [],
+    "platforms": []
+  },
+  "movie/1954": {
+    "checked_at": "2026-12-06T11:20:09+00:00",
+    "tmdb_services": [],
+    "platforms": []
+  },
+  "movie/493922": {
+    "checked_at": "2026-12-06T11:20:09+00:00",
+    "tmdb_services": [],
+    "platforms": []
+  },
+  "movie/1008042": {
+    "checked_at": "2026-12-06T11:20:10+00:00",
+    "tmdb_services": [],
+    "platforms": []
+  },
+  "movie/431": {
+    "checked_at": "2026-12-06T11:20:10+00:00",
+    "tmdb_services": [],
+    "platforms": []
+  },
+  "movie/1164": {
+    "checked_at": "2026-12-06T11:20:10+00:00",
+    "tmdb_services": [],
+    "platforms": []
+  },
+  "movie/1669": {
+    "checked_at": "2026-12-06T11:20:11+00:00",
+    "tmdb_services": [],
+    "platforms": []
+  },
+  "movie/273477": {
+    "checked_at": "2026-12-06T11:20:11+00:00",
+    "tmdb_services": [],
+    "platforms": []
+  },
+  "movie/134": {
+    "checked_at": "2026-12-06T11:20:12+00:00",
     "tmdb_services": [],
     "platforms": []
   }

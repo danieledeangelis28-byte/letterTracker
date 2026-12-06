@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-05T23:49:30+00:00",
+  "updated_at": "2026-12-06T11:20:12+00:00",
   "username": "Daniele_28",
   "users": [
     {
       "username": "daniele_28",
       "display_name": "Daniele_28",
       "is_owner": true,
-      "count": 139
+      "count": 138
     },
     {
       "username": "chri__",
@@ -908,17 +908,7 @@
         "Dramma",
         "Thriller"
       ],
-      "platforms": [
-        {
-          "id": "prime",
-          "name": "Prime Video",
-          "url": "https://www.themoviedb.org/movie/413992-sweet-virginia/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
-          "expires_soon": false,
-          "expires_on": null
-        }
-      ],
+      "platforms": [],
       "checked": true,
       "poster_url": "https://image.tmdb.org/t/p/w342/oArWgsA0qwQyVRdUfgRSvwuQYAG.jpg"
     },
@@ -1517,37 +1507,6 @@
       "poster_url": "https://image.tmdb.org/t/p/w342/jOo7CF5uML58rgruomqHgOC4tvD.jpg"
     },
     {
-      "slug": "longlegs",
-      "title": "Longlegs",
-      "year": 2024,
-      "runtime_minutes": 101,
-      "tmdb_id": 1226578,
-      "tmdb_type": "movie",
-      "letterboxd_url": "https://letterboxd.com/film/longlegs/",
-      "rating": 3.29,
-      "vote_count": 1961117,
-      "users": [
-        "daniele_28"
-      ],
-      "genres": [
-        "Crime",
-        "Horror",
-        "Mistero"
-      ],
-      "platforms": [
-        {
-          "id": "prime",
-          "name": "Prime Video",
-          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.7826b4c4-2798-4eb6-857d-0ca4e65f7808",
-          "verified": true,
-          "expires_soon": false,
-          "expires_on": null
-        }
-      ],
-      "checked": true,
-      "poster_url": "https://image.tmdb.org/t/p/w342/qrvtL5AQ0NklaOZvH275sm3RctS.jpg"
-    },
-    {
       "slug": "hereditary",
       "title": "Hereditary",
       "year": 2018,
@@ -1666,17 +1625,7 @@
         "Fantascienza",
         "Horror"
       ],
-      "platforms": [
-        {
-          "id": "disney",
-          "name": "Disney+",
-          "url": "https://www.themoviedb.org/movie/300668-annihilation/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
-          "expires_soon": false,
-          "expires_on": null
-        }
-      ],
+      "platforms": [],
       "checked": true,
       "poster_url": "https://image.tmdb.org/t/p/w342/uBw48lpspzCRSCVjwZ8Y41fseK0.jpg"
     },
@@ -3485,9 +3434,9 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://www.themoviedb.org/movie/13855-chugyeogja/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.7cba39d3-ec87-1f19-a2ec-d14271282100",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -3517,9 +3466,9 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://www.themoviedb.org/movie/7972-before-the-devil-knows-you-re-dead/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.17bab20e-a08f-4276-bd51-66eafc481239",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -3744,9 +3693,9 @@
         {
           "id": "disney",
           "name": "Disney+",
-          "url": "https://www.themoviedb.org/movie/62214-frankenweenie/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://www.disneyplus.com/browse/entity-1313be39-85f5-4808-b5b0-d4af93e665e4",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -3797,9 +3746,9 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://www.themoviedb.org/movie/37247-the-graduate/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.1d46b95b-94ee-4a42-a7ff-284359753c99",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -3977,9 +3926,9 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://www.themoviedb.org/movie/3112-the-night-of-the-hunter/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.d8b87d59-4400-59c8-8586-86cd2bcb73c6",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -4009,9 +3958,9 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://www.themoviedb.org/movie/776561-strawberry-mansion/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.4db05933-c8a5-4c5b-9045-59f25bab0570",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
