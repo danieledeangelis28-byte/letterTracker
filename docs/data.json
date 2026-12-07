@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-07T15:37:31+00:00",
+  "updated_at": "2026-12-07T17:51:08+00:00",
   "username": "Daniele_28",
   "users": [
     {
       "username": "daniele_28",
       "display_name": "Daniele_28",
       "is_owner": true,
-      "count": 139
+      "count": 140
     },
     {
       "username": "chri__",
@@ -45,6 +45,36 @@
   "status": "ok",
   "errors": [],
   "movies": [
+    {
+      "slug": "rocky",
+      "title": "Rocky",
+      "year": 1976,
+      "runtime_minutes": 119,
+      "tmdb_id": 1366,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/rocky/",
+      "rating": 4.12,
+      "vote_count": 1195352,
+      "users": [
+        "daniele_28"
+      ],
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://www.themoviedb.org/movie/1366-rocky/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "poster_url": "https://image.tmdb.org/t/p/w342/drkb38iICkgy712cMWJAH4IFqSQ.jpg"
+    },
     {
       "slug": "no-sudden-move",
       "title": "No Sudden Move",
