@@ -13,6 +13,15 @@ const STORAGE_TOKEN_KEY = "watchlist_gh_token";
 const STORAGE_SELECTED_USERS_KEY = "watchlist_selected_users";
 const STORAGE_MATCH_MODE_KEY = "watchlist_match_mode";
 const STORAGE_ACTIVE_TAB_KEY = "watchlist_active_tab";
+const STORAGE_LAST_DAILY_SYNC_DATE_KEY = "watchlist_last_daily_sync_date";
+const STORAGE_LAST_BG_SYNC_TS_KEY = "watchlist_last_bg_sync_ts";
+
+const LETTERBOXD_RESERVED_SLUGS = new Set([
+  "film", "films", "list", "lists", "members", "member", "journal", "search",
+  "s", "pro", "patron", "about", "settings", "sign-in", "create-account",
+  "activity", "apps", "contact", "legal", "welcome", "year", "actor", "director",
+  "crew", "studio", "genre", "country", "language", "tag", "ajax", "csi"
+]);
 
 const SORT_OPTIONS = [
   { value: "default", label: "Predefinito" },
@@ -58,6 +67,12 @@ const activeFiltersStrip = document.getElementById("active-filters-strip");
 const errorPanel = document.getElementById("error-panel");
 const errorList = document.getElementById("error-list");
 
+const bgSyncBanner = document.getElementById("bg-sync-banner");
+const bgSyncTitle = document.getElementById("bg-sync-title");
+const bgSyncDetail = document.getElementById("bg-sync-detail");
+const bgSyncReloadBtn = document.getElementById("bg-sync-reload-btn");
+const bgSyncDismissBtn = document.getElementById("bg-sync-dismiss-btn");
+
 const moviesContainer = document.getElementById("movies-container");
 const seriesContainer = document.getElementById("series-container");
 const expiringContainer = document.getElementById("expiring-container");
@@ -100,6 +115,7 @@ const userMatchToggle = document.getElementById("user-match-toggle");
 const trackedUsersList = document.getElementById("tracked-users-list");
 const manualUserForm = document.getElementById("manual-user-form");
 const manualUserInput = document.getElementById("manual-user-input");
+const userSuggestionsMenu = document.getElementById("user-suggestions-menu");
 const socialTabs = document.getElementById("social-tabs");
 const socialSearchInput = document.getElementById("social-search-input");
 const socialUsersList = document.getElementById("social-users-list");
@@ -128,6 +144,8 @@ const updateFeedbackClose = document.getElementById("update-feedback-close");
 
 /* --- STATO APPLICAZIONE --- */
 
+let currentRawData = null;
+let baselineItemsSnapshot = [];
 let allItems = [];
 let ownerUsername = "";
 let activeUsersData = [];
@@ -149,7 +167,12 @@ let activeView = loadSavedView();
 let currentUpdatedAt = null;
 let pollTimer = null;
 let isUpdating = false;
+let isBackgroundSyncing = false;
+let pendingFreshData = null;
 let wakeLockSentinel = null;
+
+let userSearchTimer = null;
+let userSearchSeq = 0;
 
 /* --- UTILITY --- */
 
@@ -169,6 +192,12 @@ function isCapacitorApp() {
   );
 }
 
+function getCapacitorHttpPlugin() {
+  if (!isCapacitorApp()) return null;
+  const plugin = window.Capacitor?.Plugins?.CapacitorHttp;
+  return plugin && typeof plugin.get === "function" ? plugin : null;
+}
+
 function isLocalMode() {
   if (isCapacitorApp()) return false;
   const host = window.location.hostname;
@@ -177,6 +206,32 @@ function isLocalMode() {
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function getLocalDateKey(dateObj = new Date()) {
+  const y = dateObj.getFullYear();
+  const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+  const d = String(dateObj.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function extractFilmSlug(url) {
+  const match = String(url || "").match(/\/film\/([^/?#]+)/i);
+  return match ? match[1].toLowerCase() : "";
+}
+
+function getItemKey(item) {
+  const slug = extractFilmSlug(item.letterboxd_url);
+  if (slug) return `slug:${slug}`;
+  return `title:${String(item.title || "").trim().toLowerCase()}:${item.year || ""}`;
+}
+
+function escapeHtml(text) {
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
 function loadSavedView() {
@@ -285,7 +340,41 @@ function ensureAtLeastOneUser(targetSet) {
   }
 }
 
-/* --- SCHERMO SEMPRE ATTIVO (PWA / BROWSER) --- */
+/* --- HTTP NATIVO ANDROID (BYPASS CORS PER LETTERBOXD) --- */
+
+async function nativeHttpGet(url) {
+  const httpPlugin = getCapacitorHttpPlugin();
+  if (!httpPlugin) {
+    return { ok: false, status: 0, text: "" };
+  }
+  try {
+    const response = await httpPlugin.get({
+      url,
+      headers: {
+        "User-Agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36",
+        Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "it-IT,it;q=0.9,en-US;q=0.8,en;q=0.7"
+      },
+      connectTimeout: 10000,
+      readTimeout: 12000
+    });
+    const text = typeof response.data === "string" ? response.data : "";
+    const isBlocked =
+      response.status === 403 ||
+      response.status === 503 ||
+      /Just a moment|cf-browser-verification|challenge-platform/i.test(text);
+    return {
+      ok: response.status >= 200 && response.status < 300 && !isBlocked,
+      status: response.status || 0,
+      blocked: isBlocked,
+      text
+    };
+  } catch {
+    return { ok: false, status: 0, blocked: false, text: "" };
+  }
+}
+
+/* --- SCHERMO SEMPRE ATTIVO --- */
 
 async function requestScreenWakeLock() {
   if (!("wakeLock" in navigator)) return;
@@ -305,7 +394,7 @@ document.addEventListener("visibilitychange", () => {
   }
 });
 
-/* --- NAVIGAZIONE TAB + EFFETTO SCORRIMENTO E SWIPE --- */
+/* --- NAVIGAZIONE TAB + SWIPE --- */
 
 function updateTabIndicator() {
   const buttons = topTabs.querySelectorAll(".tab-btn");
@@ -414,7 +503,7 @@ function initTabSwipe() {
   tabsViewport.addEventListener("touchcancel", finishSwipe, { passive: true });
 }
 
-/* --- TENDINE PERSONALIZZATE (GENERE E ORDINAMENTO) --- */
+/* --- TENDINE PERSONALIZZATE --- */
 
 function closeAllDropdowns(exceptEl = null) {
   [genreDropdownEl, sortDropdownEl].forEach((el) => {
@@ -480,6 +569,474 @@ function setupCustomSelect(dropdownEl, options, currentValue, onSelect) {
   }
 }
 
+/* --- SUGGERIMENTO AUTOMATICO UTENTI ESISTENTI (LETTERBOXD) --- */
+
+function hideUserSuggestions() {
+  userSuggestionsMenu.classList.add("hidden");
+  userSuggestionsMenu.innerHTML = "";
+}
+
+function parseLetterboxdMemberSearchHtml(html) {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const results = [];
+  const seen = new Set();
+
+  const anchors = doc.querySelectorAll(
+    "li.search-result a.name, .person-summary a.name, .table-person a.name, h3.title-3 a"
+  );
+
+  anchors.forEach((a) => {
+    const href = a.getAttribute("href") || "";
+    const match = href.match(/^\/([a-zA-Z0-9_-]+)\/?$/);
+    if (!match) return;
+    const uname = normalizeUsername(match[1]);
+    if (!uname || LETTERBOXD_RESERVED_SLUGS.has(uname) || seen.has(uname)) return;
+    seen.add(uname);
+    const displayName = (a.textContent || "").trim() || uname;
+    results.push({ username: uname, display_name: displayName, source: "letterboxd" });
+  });
+
+  return results.slice(0, 8);
+}
+
+async function checkExactLetterboxdProfile(username) {
+  const norm = normalizeUsername(username);
+  if (!norm || !/^[a-z0-9_-]{2,}$/.test(norm) || LETTERBOXD_RESERVED_SLUGS.has(norm)) {
+    return null;
+  }
+  const resp = await nativeHttpGet(`https://letterboxd.com/${encodeURIComponent(norm)}/`);
+  if (!resp.ok || !resp.text) return null;
+
+  const doc = new DOMParser().parseFromString(resp.text, "text/html");
+  const ogTitle = doc.querySelector('meta[property="og:title"]')?.getAttribute("content") || "";
+  const h1Text = doc.querySelector("h1.title-1, .profile-name-wrap h1")?.textContent || "";
+  const rawTitle = (h1Text || ogTitle).replace(/’s profile.*$/i, "").replace(/'s profile.*$/i, "").trim();
+
+  if (/Page not found|404/i.test(doc.title || "")) return null;
+  return {
+    username: norm,
+    display_name: rawTitle || norm,
+    source: "letterboxd"
+  };
+}
+
+function renderUserSuggestions(items, statusMessage = "") {
+  userSuggestionsMenu.innerHTML = "";
+
+  if (statusMessage && items.length === 0) {
+    const statusEl = document.createElement("div");
+    statusEl.className = "user-suggestion-status";
+    statusEl.textContent = statusMessage;
+    userSuggestionsMenu.appendChild(statusEl);
+    userSuggestionsMenu.classList.remove("hidden");
+    return;
+  }
+
+  if (items.length === 0) {
+    hideUserSuggestions();
+    return;
+  }
+
+  const fragment = document.createDocumentFragment();
+  items.forEach((person) => {
+    const uname = normalizeUsername(person.username);
+    const isOwner = uname === ownerUsername;
+    const isAdded = isOwner || draftExtraUsers.includes(uname);
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "user-suggestion-item";
+    btn.disabled = isAdded;
+
+    const meta = document.createElement("div");
+    meta.className = "user-suggestion-meta";
+
+    const name = document.createElement("div");
+    name.className = "user-suggestion-name";
+    name.textContent = person.display_name || uname;
+
+    const handle = document.createElement("div");
+    handle.className = "user-suggestion-handle";
+    handle.textContent = `@${uname}`;
+
+    meta.append(name, handle);
+
+    const badge = document.createElement("span");
+    badge.className = `user-suggestion-badge${isAdded ? " is-added" : ""}`;
+    badge.textContent = isOwner ? "Principale" : isAdded ? "Aggiunto" : "+ Aggiungi";
+
+    btn.append(meta, badge);
+    if (!isAdded) {
+      btn.addEventListener("click", () => {
+        addDraftUser(uname);
+        manualUserInput.value = "";
+        hideUserSuggestions();
+      });
+    }
+
+    fragment.appendChild(btn);
+  });
+
+  if (statusMessage) {
+    const footerStatus = document.createElement("div");
+    footerStatus.className = "user-suggestion-status";
+    footerStatus.textContent = statusMessage;
+    fragment.appendChild(footerStatus);
+  }
+
+  userSuggestionsMenu.appendChild(fragment);
+  userSuggestionsMenu.classList.remove("hidden");
+}
+
+function handleManualUserInputChange() {
+  const raw = manualUserInput.value.trim();
+  const q = normalizeUsername(raw);
+  clearTimeout(userSearchTimer);
+  userSearchSeq += 1;
+  const currentSeq = userSearchSeq;
+
+  if (raw.length < 2) {
+    hideUserSuggestions();
+    return;
+  }
+
+  // 1. Suggerimenti istantanei dai contatti locali già sincronizzati
+  const localMatches = socialConnections
+    .filter((p) => {
+      const u = (p.username || "").toLowerCase();
+      const d = (p.display_name || "").toLowerCase();
+      return u.includes(q) || d.includes(raw.toLowerCase());
+    })
+    .slice(0, 5)
+    .map((p) => ({
+      username: normalizeUsername(p.username),
+      display_name: p.display_name || p.username,
+      source: "local"
+    }));
+
+  const canSearchLive = Boolean(getCapacitorHttpPlugin()) && raw.length >= 3;
+
+  if (canSearchLive) {
+    renderUserSuggestions(localMatches, "Ricerca profili su Letterboxd...");
+    userSearchTimer = setTimeout(async () => {
+      const encoded = encodeURIComponent(raw);
+      let resp = await nativeHttpGet(`https://letterboxd.com/s/search/members/${encoded}/`);
+      if (!resp.ok) {
+        resp = await nativeHttpGet(`https://letterboxd.com/search/members/${encoded}/`);
+      }
+      if (currentSeq !== userSearchSeq) return;
+
+      let liveResults = resp.ok ? parseLetterboxdMemberSearchHtml(resp.text) : [];
+
+      // Se l'utente sta scrivendo uno username esatto, verifica direttamente anche quel profilo
+      if (!liveResults.some((r) => r.username === q) && /^[a-z0-9_-]{3,}$/.test(q)) {
+        const exact = await checkExactLetterboxdProfile(q);
+        if (currentSeq !== userSearchSeq) return;
+        if (exact) {
+          liveResults = [exact, ...liveResults];
+        }
+      }
+
+      const merged = [];
+      const seen = new Set();
+      [...localMatches, ...liveResults].forEach((p) => {
+        if (!p.username || seen.has(p.username)) return;
+        seen.add(p.username);
+        merged.push(p);
+      });
+
+      if (merged.length > 0) {
+        renderUserSuggestions(merged.slice(0, 8), "");
+      } else {
+        renderUserSuggestions([], "Nessun profilo Letterboxd trovato.");
+      }
+    }, 450);
+  } else {
+    renderUserSuggestions(localMatches, "");
+  }
+}
+
+/* --- SINCRONIZZAZIONE LIVE WATCHLIST AD OGNI ACCESSO (ANDROID) --- */
+
+function parseLetterboxdWatchlistPage(html) {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const films = [];
+  const seen = new Set();
+
+  const nodes = doc.querySelectorAll("[data-item-slug], [data-film-slug]");
+  nodes.forEach((node) => {
+    const slug = (
+      node.getAttribute("data-item-slug") ||
+      node.getAttribute("data-film-slug") ||
+      ""
+    )
+      .trim()
+      .toLowerCase();
+    if (!slug || seen.has(slug)) return;
+    seen.add(slug);
+
+    const img = node.querySelector("img");
+    let rawTitle = (
+      node.getAttribute("data-item-name") ||
+      node.getAttribute("data-film-name") ||
+      img?.getAttribute("alt") ||
+      ""
+    ).trim();
+
+    let year = null;
+    const yearMatch = rawTitle.match(/\s*\((\d{4})\)\s*$/);
+    if (yearMatch) {
+      year = parseInt(yearMatch[1], 10);
+      rawTitle = rawTitle.replace(/\s*\(\d{4}\)\s*$/, "").trim();
+    }
+
+    if (!rawTitle) {
+      rawTitle = slug
+        .split("-")
+        .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : ""))
+        .join(" ");
+    }
+
+    const rawSrc = img?.getAttribute("src") || "";
+    const posterUrl =
+      rawSrc.startsWith("https://") && !rawSrc.includes("empty-poster") ? rawSrc : null;
+
+    films.push({
+      slug,
+      title: rawTitle,
+      year,
+      letterboxd_url: `https://letterboxd.com/film/${slug}/`,
+      poster_url: posterUrl
+    });
+  });
+
+  const nextAnchor = doc.querySelector("a.next");
+  const nextHref = nextAnchor ? nextAnchor.getAttribute("href") : null;
+
+  return { films, nextHref };
+}
+
+async function fetchLiveWatchlistForUser(username) {
+  const allFilms = [];
+  const seenSlugs = new Set();
+  let nextUrl = `https://letterboxd.com/${encodeURIComponent(username)}/watchlist/`;
+  let pageCount = 0;
+  let isComplete = true;
+
+  while (nextUrl && pageCount < 10) {
+    const resp = await nativeHttpGet(nextUrl);
+    if (!resp.ok || !resp.text) {
+      if (pageCount === 0) {
+        return { ok: false, isComplete: false, films: [] };
+      }
+      isComplete = false;
+      break;
+    }
+
+    const { films, nextHref } = parseLetterboxdWatchlistPage(resp.text);
+    films.forEach((f) => {
+      if (!seenSlugs.has(f.slug)) {
+        seenSlugs.add(f.slug);
+        allFilms.push(f);
+      }
+    });
+
+    pageCount += 1;
+    if (nextHref) {
+      nextUrl = nextHref.startsWith("http")
+        ? nextHref
+        : `https://letterboxd.com${nextHref.startsWith("/") ? "" : "/"}${nextHref}`;
+    } else {
+      nextUrl = null;
+    }
+  }
+
+  if (nextUrl) isComplete = false;
+  return { ok: true, isComplete, films: allFilms };
+}
+
+async function syncLiveWatchlistOnOpen() {
+  if (!getCapacitorHttpPlugin() || activeUsersData.length === 0) {
+    return { added: 0, removed: 0 };
+  }
+
+  let addedCount = 0;
+  let removedCount = 0;
+  const usersToCheck = activeUsersData.slice(0, 5);
+
+  const bySlug = new Map();
+  allItems.forEach((item) => {
+    const slug = extractFilmSlug(item.letterboxd_url);
+    if (slug) bySlug.set(slug, item);
+  });
+
+  for (const userObj of usersToCheck) {
+    const uname = userObj.username;
+    const result = await fetchLiveWatchlistForUser(uname);
+    if (!result.ok) continue;
+
+    const liveSlugSet = new Set(result.films.map((f) => f.slug));
+
+    // Aggiungi nuovi titoli trovati live (anche se solo pagina 1)
+    for (let i = result.films.length - 1; i >= 0; i--) {
+      const f = result.films[i];
+      const existing = bySlug.get(f.slug);
+      if (existing) {
+        const usersList = getItemUsers(existing);
+        if (!usersList.includes(uname)) {
+          existing.users = [...usersList, uname];
+          addedCount += 1;
+        }
+      } else {
+        const newItem = {
+          title: f.title,
+          year: f.year,
+          letterboxd_url: f.letterboxd_url,
+          poster_url: f.poster_url,
+          rating: null,
+          runtime_minutes: null,
+          genres: [],
+          platforms: [],
+          checked: false,
+          tmdb_type: "movie",
+          users: [uname]
+        };
+        allItems.unshift(newItem);
+        bySlug.set(f.slug, newItem);
+        addedCount += 1;
+      }
+    }
+
+    // Rimuovi titoli eliminati solo se siamo riusciti a leggere tutte le pagine
+    if (result.isComplete) {
+      for (let i = allItems.length - 1; i >= 0; i--) {
+        const item = allItems[i];
+        const slug = extractFilmSlug(item.letterboxd_url);
+        if (!slug) continue;
+        const usersList = getItemUsers(item);
+        if (usersList.includes(uname) && !liveSlugSet.has(slug)) {
+          const remaining = usersList.filter((u) => u !== uname);
+          if (remaining.length === 0) {
+            allItems.splice(i, 1);
+            bySlug.delete(slug);
+          } else {
+            item.users = remaining;
+          }
+          removedCount += 1;
+        }
+      }
+    }
+  }
+
+  if (addedCount > 0 || removedCount > 0) {
+    activeUsersData.forEach((u) => {
+      u.count = allItems.filter((item) => getItemUsers(item).includes(u.username)).length;
+    });
+    renderUsersFilterBar();
+    refreshDynamicFiltersAndList();
+    if (currentRawData) {
+      const baseMeta = metaInfo.textContent.replace(/\s*·\s*Live.*$/, "");
+      metaInfo.textContent = `${baseMeta} · Live (+${addedCount}/-${removedCount})`;
+    }
+  }
+
+  return { added: addedCount, removed: removedCount };
+}
+
+/* --- CONFRONTO VARIAZIONI E AVVISO BACKGROUND --- */
+
+function computeDataDiff(oldItems, newItems) {
+  const oldMap = new Map();
+  (oldItems || []).forEach((item) => oldMap.set(getItemKey(item), item));
+
+  const newMap = new Map();
+  (newItems || []).forEach((item) => newMap.set(getItemKey(item), item));
+
+  let addedTitles = 0;
+  let removedTitles = 0;
+  let newStreaming = 0;
+  let lostStreaming = 0;
+  let newExpiring = 0;
+
+  newMap.forEach((newItem, key) => {
+    const oldItem = oldMap.get(key);
+    const newPlats = new Set((newItem.platforms || []).map((p) => p.id));
+    const newExp = isExpiring(newItem);
+
+    if (!oldItem) {
+      addedTitles += 1;
+      if (newPlats.size > 0) newStreaming += 1;
+      if (newExp) newExpiring += 1;
+      return;
+    }
+
+    const oldPlats = new Set((oldItem.platforms || []).map((p) => p.id));
+    const oldExp = isExpiring(oldItem);
+
+    let gainedPlat = false;
+    newPlats.forEach((id) => {
+      if (!oldPlats.has(id)) gainedPlat = true;
+    });
+    if (gainedPlat) newStreaming += 1;
+
+    let droppedPlat = false;
+    oldPlats.forEach((id) => {
+      if (!newPlats.has(id)) droppedPlat = true;
+    });
+    if (droppedPlat) lostStreaming += 1;
+
+    if (newExp && !oldExp) newExpiring += 1;
+  });
+
+  oldMap.forEach((_, key) => {
+    if (!newMap.has(key)) removedTitles += 1;
+  });
+
+  const parts = [];
+  if (addedTitles > 0) parts.push(`+${addedTitles} ${addedTitles === 1 ? "titolo" : "titoli"}`);
+  if (removedTitles > 0) parts.push(`-${removedTitles} ${removedTitles === 1 ? "rimosso" : "rimossi"}`);
+  if (newStreaming > 0) parts.push(`${newStreaming} ${newStreaming === 1 ? "nuova disponibilità" : "nuove disponibilità"}`);
+  if (lostStreaming > 0) parts.push(`${lostStreaming} ${lostStreaming === 1 ? "uscita" : "uscite"} streaming`);
+  if (newExpiring > 0) parts.push(`${newExpiring} in scadenza`);
+
+  return {
+    hasChanges: parts.length > 0,
+    summary: parts.length > 0 ? parts.join(" · ") : "Nessuna variazione rilevata"
+  };
+}
+
+function showBackgroundReloadBanner(freshData) {
+  pendingFreshData = freshData;
+  const diff = computeDataDiff(baselineItemsSnapshot, freshData.movies || []);
+  bgSyncTitle.textContent = diff.hasChanges
+    ? "Aggiornamento completato · Novità disponibili"
+    : "Aggiornamento giornaliero completato";
+  bgSyncDetail.textContent = diff.summary;
+  bgSyncBanner.classList.remove("hidden");
+}
+
+function hideBackgroundReloadBanner() {
+  bgSyncBanner.classList.add("hidden");
+}
+
+function applyPendingFreshData() {
+  if (!pendingFreshData) {
+    hideBackgroundReloadBanner();
+    return;
+  }
+  const fresh = pendingFreshData;
+  pendingFreshData = null;
+  hideBackgroundReloadBanner();
+
+  try {
+    localStorage.setItem(STORAGE_CACHED_DATA_KEY, JSON.stringify(fresh));
+  } catch {
+    // Ignora
+  }
+
+  applyLoadedData(fresh);
+}
+
 /* --- GESTIONE BOTTOM NAV & PANNELLI --- */
 
 function syncBottomNavActiveState() {
@@ -503,6 +1060,7 @@ function syncBottomNavActiveState() {
 
 function closeAllSheets() {
   closeAllDropdowns();
+  hideUserSuggestions();
   filtersSheet.classList.add("hidden");
   usersSheet.classList.add("hidden");
   showUsersFilterHint("");
@@ -524,6 +1082,9 @@ function switchUsersSubtab(panelName) {
   });
   usersFilterPanel.classList.toggle("hidden", activeUsersSubtab !== "filter");
   usersManagePanel.classList.toggle("hidden", activeUsersSubtab !== "manage");
+  if (activeUsersSubtab !== "manage") {
+    hideUserSuggestions();
+  }
 }
 
 function openUsersSheet(initialSubtab = "filter") {
@@ -538,6 +1099,7 @@ function openUsersSheet(initialSubtab = "filter") {
   activeSocialTab = "all";
   socialSearchInput.value = "";
   manualUserInput.value = "";
+  hideUserSuggestions();
   showUsersFilterHint("");
   showUsersModalError("");
 
@@ -658,10 +1220,18 @@ function setUpdatingUi(running, lineText = "") {
   isUpdating = running;
   navUpdateBtn.disabled = running;
   navUsersBtn.disabled = running;
-  navUpdateBtn.classList.toggle("is-loading", running);
-  updateNavLabel.textContent = running ? "Aggiorno..." : "Aggiorna";
+  navUpdateBtn.classList.toggle("is-loading", running || isBackgroundSyncing);
+  updateNavLabel.textContent = running ? "Aggiorno..." : isBackgroundSyncing ? "Sync..." : "Aggiorna";
   if (running) {
     openModal("progress", { text: lineText || "Aggiornamento in corso..." });
+  }
+}
+
+function setBackgroundSyncUi(running) {
+  isBackgroundSyncing = running;
+  navUpdateBtn.classList.toggle("is-loading", running || isUpdating);
+  if (!isUpdating) {
+    updateNavLabel.textContent = running ? "Sync..." : "Aggiorna";
   }
 }
 
@@ -738,7 +1308,7 @@ function renderSocialPickerList() {
     const note = document.createElement("div");
     note.className = "social-empty-note";
     note.textContent =
-      "Contatti non ancora sincronizzati. Puoi comunque aggiungere qualsiasi username manualmente qui sopra.";
+      "Contatti non ancora sincronizzati. Puoi comunque cercare e aggiungere qualsiasi profilo qui sopra.";
     socialUsersList.appendChild(note);
     return;
   }
@@ -925,7 +1495,7 @@ function startPollingLocalStatus() {
       clearInterval(pollTimer);
       pollTimer = null;
       setUpdatingUi(false);
-      await loadData();
+      await loadData({ runAutoSync: false });
 
       if (status.last_exit_code === 0) {
         openModal("feedback", {
@@ -971,7 +1541,7 @@ async function triggerLocalUpdate() {
   }
 }
 
-/* --- AGGIORNAMENTO ONLINE (GITHUB ACTIONS) --- */
+/* --- AGGIORNAMENTO ONLINE (GITHUB ACTIONS: MANUALE E BACKGROUND) --- */
 
 function githubHeaders(token) {
   return {
@@ -1006,8 +1576,8 @@ async function fetchActiveStepName(token, runId) {
   }
 }
 
-async function waitForPagesPublish(previousUpdatedAt) {
-  updateProgressText.textContent = "Script completato! Attendo la pubblicazione...";
+async function waitForPagesPublishAndFetch(previousUpdatedAt, onStatus = null) {
+  if (onStatus) onStatus("Script completato! Attendo la pubblicazione...");
   const dataUrl = isCapacitorApp() ? REMOTE_DATA_URL : "./data.json";
 
   for (let attempt = 0; attempt < 30; attempt++) {
@@ -1017,13 +1587,123 @@ async function waitForPagesPublish(previousUpdatedAt) {
       if (!resp.ok) continue;
       const freshData = await resp.json();
       if (freshData.updated_at && freshData.updated_at !== previousUpdatedAt) {
-        return true;
+        return freshData;
       }
     } catch {
       // Riprova
     }
   }
-  return false;
+  return null;
+}
+
+async function triggerBackgroundGithubSync() {
+  if (isLocalMode() || isUpdating || isBackgroundSyncing) return;
+  const token = loadGithubToken();
+  if (!token) return;
+
+  const previousUpdatedAt = currentUpdatedAt;
+  const { owner, repo, workflow, branch } = GITHUB_CONFIG;
+
+  setBackgroundSyncUi(true);
+  try {
+    localStorage.setItem(STORAGE_LAST_DAILY_SYNC_DATE_KEY, getLocalDateKey());
+    localStorage.setItem(STORAGE_LAST_BG_SYNC_TS_KEY, String(Date.now()));
+  } catch {
+    // Ignora
+  }
+
+  try {
+    const existingRuns = await fetchLatestDispatchRun(token);
+    const activeExisting = (existingRuns || []).find(
+      (r) => r.status === "in_progress" || r.status === "queued"
+    );
+
+    let targetRun = activeExisting || null;
+
+    if (!targetRun) {
+      const previousRunId = existingRuns && existingRuns.length > 0 ? existingRuns[0].id : 0;
+      const dispatchUrl = `https://api.github.com/repos/${owner}/${repo}/actions/workflows/${encodeURIComponent(workflow)}/dispatches`;
+      const dispatchResp = await fetch(dispatchUrl, {
+        method: "POST",
+        headers: { ...githubHeaders(token), "Content-Type": "application/json" },
+        body: JSON.stringify({ ref: branch })
+      });
+
+      if (!dispatchResp.ok) {
+        setBackgroundSyncUi(false);
+        return;
+      }
+
+      for (let i = 0; i < 20; i++) {
+        await sleep(3000);
+        const runs = await fetchLatestDispatchRun(token);
+        if (runs) {
+          const found = runs.find((r) => r.id > previousRunId);
+          if (found) {
+            targetRun = found;
+            break;
+          }
+        }
+      }
+    }
+
+    if (!targetRun) {
+      setBackgroundSyncUi(false);
+      return;
+    }
+
+    const runUrl = `https://api.github.com/repos/${owner}/${repo}/actions/runs/${targetRun.id}`;
+    let finalRun = targetRun;
+
+    for (let i = 0; i < 120; i++) {
+      const resp = await fetch(runUrl, { headers: githubHeaders(token), cache: "no-store" });
+      if (resp.ok) {
+        finalRun = await resp.json();
+        if (finalRun.status === "completed") break;
+      }
+      await sleep(5000);
+    }
+
+    if (finalRun.status !== "completed" || finalRun.conclusion !== "success") {
+      setBackgroundSyncUi(false);
+      return;
+    }
+
+    const freshData = await waitForPagesPublishAndFetch(previousUpdatedAt);
+    setBackgroundSyncUi(false);
+
+    if (freshData) {
+      showBackgroundReloadBanner(freshData);
+    }
+  } catch {
+    setBackgroundSyncUi(false);
+  }
+}
+
+function maybeRunDailyBackgroundSync(liveSyncResult = { added: 0, removed: 0 }) {
+  if (isLocalMode() || isUpdating || isBackgroundSyncing) return;
+  if (!loadGithubToken()) return;
+
+  const todayKey = getLocalDateKey();
+  const dataDateKey = currentUpdatedAt ? getLocalDateKey(new Date(currentUpdatedAt)) : "";
+
+  let lastTriggeredDate = "";
+  let lastBgTs = 0;
+  try {
+    lastTriggeredDate = localStorage.getItem(STORAGE_LAST_DAILY_SYNC_DATE_KEY) || "";
+    lastBgTs = parseInt(localStorage.getItem(STORAGE_LAST_BG_SYNC_TS_KEY) || "0", 10) || 0;
+  } catch {
+    // Ignora
+  }
+
+  const needsDailyStreamingSync = dataDateKey !== todayKey && lastTriggeredDate !== todayKey;
+  const hasLiveWatchlistDelta =
+    (liveSyncResult.added > 0 || liveSyncResult.removed > 0) &&
+    Date.now() - lastBgTs > 10 * 60 * 1000;
+
+  if (needsDailyStreamingSync || hasLiveWatchlistDelta) {
+    triggerBackgroundGithubSync();
+  }
 }
 
 async function triggerGithubUpdate(workflowInputs = null) {
@@ -1049,6 +1729,7 @@ async function triggerGithubUpdate(workflowInputs = null) {
   }
 
   showInlineError("");
+  hideBackgroundReloadBanner();
   const previousUpdatedAt = currentUpdatedAt;
   setUpdatingUi(true, "Invio richiesta a GitHub Actions...");
 
@@ -1158,17 +1839,35 @@ async function triggerGithubUpdate(workflowInputs = null) {
       return;
     }
 
-    const published = await waitForPagesPublish(previousUpdatedAt);
-    setUpdatingUi(false);
-    await loadData();
-
-    openModal("feedback", {
-      title: published ? "Watchlist aggiornata" : "Completato su GitHub",
-      text: published
-        ? "Tutti i nuovi dati sono stati caricati automaticamente."
-        : "Lo script è terminato: i dati appariranno entro pochi secondi.",
-      isError: false
+    const freshData = await waitForPagesPublishAndFetch(previousUpdatedAt, (txt) => {
+      updateProgressText.textContent = txt;
     });
+    setUpdatingUi(false);
+
+    if (freshData) {
+      try {
+        localStorage.setItem(STORAGE_CACHED_DATA_KEY, JSON.stringify(freshData));
+        localStorage.setItem(STORAGE_LAST_DAILY_SYNC_DATE_KEY, getLocalDateKey());
+      } catch {
+        // Ignora
+      }
+      const diff = computeDataDiff(baselineItemsSnapshot, freshData.movies || []);
+      applyLoadedData(freshData);
+      openModal("feedback", {
+        title: "Watchlist aggiornata",
+        text: diff.hasChanges
+          ? `Variazioni rilevate: ${diff.summary}.`
+          : "Tutti i dati sono aggiornati (nessuna variazione rilevata).",
+        isError: false
+      });
+    } else {
+      await loadData({ runAutoSync: false });
+      openModal("feedback", {
+        title: "Completato su GitHub",
+        text: "Lo script è terminato: i dati appariranno entro pochi secondi.",
+        isError: false
+      });
+    }
   } catch (err) {
     setUpdatingUi(false);
     openModal("feedback", {
@@ -1342,18 +2041,40 @@ async function fetchWatchlistData() {
   }
 }
 
-async function loadData() {
+function applyLoadedData(data) {
+  currentRawData = data;
+  currentUpdatedAt = data.updated_at || null;
+  const movies = Array.isArray(data.movies) ? data.movies : [];
+  baselineItemsSnapshot = movies.map((m) => ({
+    ...m,
+    platforms: Array.isArray(m.platforms) ? m.platforms.map((p) => ({ ...p })) : [],
+    users: Array.isArray(m.users) ? [...m.users] : []
+  }));
+  allItems = movies.map((m) => ({
+    ...m,
+    platforms: Array.isArray(m.platforms) ? [...m.platforms] : [],
+    users: Array.isArray(m.users) ? [...m.users] : []
+  }));
+
+  initUsersFromData(data);
+  renderHeader(data);
+  renderErrors(data.errors || []);
+  renderUsersFilterBar();
+  refreshDynamicFiltersAndList();
+}
+
+async function loadData(options = {}) {
+  const { runAutoSync = true } = options;
   syncViewButtons();
   renderSortDropdown();
   try {
     const data = await fetchWatchlistData();
-    currentUpdatedAt = data.updated_at || null;
-    allItems = Array.isArray(data.movies) ? data.movies : [];
-    initUsersFromData(data);
-    renderHeader(data);
-    renderErrors(data.errors || []);
-    renderUsersFilterBar();
-    refreshDynamicFiltersAndList();
+    applyLoadedData(data);
+
+    if (runAutoSync) {
+      const liveResult = await syncLiveWatchlistOnOpen();
+      maybeRunDailyBackgroundSync(liveResult);
+    }
   } catch (err) {
     setStatusDot("error");
     metaInfo.textContent = "Errore di caricamento dati";
@@ -1566,6 +2287,7 @@ function sortItems(items) {
 }
 
 function renderActiveFiltersStrip() {
+  ensureAtLeastOneUser(selectedUsers);
   activeFiltersStrip.innerHTML = "";
   const pills = [];
 
@@ -1573,7 +2295,8 @@ function renderActiveFiltersStrip() {
   if (q) {
     pills.push({
       label: `"${q}"`,
-      clear: () => {
+      removable: true,
+      action: () => {
         searchInput.value = "";
         applyFilters();
       }
@@ -1583,7 +2306,8 @@ function renderActiveFiltersStrip() {
   if (activeFilter !== "all") {
     pills.push({
       label: PLATFORM_LABELS[activeFilter] || activeFilter,
-      clear: () => {
+      removable: true,
+      action: () => {
         activeFilter = "all";
         filterBar.querySelectorAll(".chip-btn").forEach((b) => {
           b.classList.toggle("active", b.dataset.filter === "all");
@@ -1596,7 +2320,8 @@ function renderActiveFiltersStrip() {
   if (activeGenre !== "all") {
     pills.push({
       label: activeGenre,
-      clear: () => {
+      removable: true,
+      action: () => {
         activeGenre = "all";
         applyFilters();
       }
@@ -1607,7 +2332,8 @@ function renderActiveFiltersStrip() {
     const sortObj = SORT_OPTIONS.find((s) => s.value === activeSort);
     pills.push({
       label: sortObj ? sortObj.label : activeSort,
-      clear: () => {
+      removable: true,
+      action: () => {
         activeSort = "default";
         renderSortDropdown();
         applyFilters(getItemsForSelectedUsers(), { refreshGenres: false });
@@ -1615,20 +2341,46 @@ function renderActiveFiltersStrip() {
     });
   }
 
-  if (activeUsersData.length > 1 && selectedUsers.size < activeUsersData.length) {
-    const names = Array.from(selectedUsers).map((u) => (u === ownerUsername ? "Tu" : `@${u}`));
-    const modeTag = selectedUsers.size > 1 && userMatchMode === "intersection" ? " (in comune)" : "";
-    pills.push({
-      label: `${names.join(", ")}${modeTag}`,
-      clear: () => {
-        activeUsersData.forEach((u) => selectedUsers.add(u.username));
-        ensureAtLeastOneUser(selectedUsers);
-        draftSelectedUsers = new Set(selectedUsers);
-        saveSelectedUsers();
-        renderUsersFilterBar();
-        refreshDynamicFiltersAndList();
-      }
+  // Utenti nella barra alta: impossibile rimuovere l'ultimo utente rimasto
+  const hasUserFilter = activeUsersData.length > 1 && selectedUsers.size < activeUsersData.length;
+  if (hasUserFilter) {
+    const selectedArr = Array.from(selectedUsers);
+    const canRemoveIndividual = selectedArr.length > 1;
+
+    selectedArr.forEach((uname) => {
+      const displayLabel = uname === ownerUsername ? "Tu" : `@${uname}`;
+      pills.push({
+        label: displayLabel,
+        removable: canRemoveIndividual,
+        locked: !canRemoveIndividual,
+        action: () => {
+          if (selectedUsers.size <= 1) {
+            openUsersSheet("filter");
+            return;
+          }
+          selectedUsers.delete(uname);
+          ensureAtLeastOneUser(selectedUsers);
+          draftSelectedUsers = new Set(selectedUsers);
+          saveSelectedUsers();
+          renderUsersFilterBar();
+          refreshDynamicFiltersAndList();
+        }
+      });
     });
+
+    if (selectedArr.length > 1 && userMatchMode === "intersection") {
+      pills.push({
+        label: "In comune",
+        removable: true,
+        action: () => {
+          userMatchMode = "union";
+          draftMatchMode = "union";
+          saveMatchMode("union");
+          syncMatchModeButtons();
+          refreshDynamicFiltersAndList();
+        }
+      });
+    }
   }
 
   if (!pills.length) {
@@ -1640,31 +2392,28 @@ function renderActiveFiltersStrip() {
   pills.forEach((p) => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "active-pill";
-    btn.innerHTML = `<span>${escapeHtml(p.label)}</span><span>×</span>`;
-    btn.addEventListener("click", p.clear);
+    btn.className = `active-pill${p.locked ? " active-pill-locked" : ""}`;
+    btn.innerHTML = p.removable
+      ? `<span>${escapeHtml(p.label)}</span><span>×</span>`
+      : `<span>${escapeHtml(p.label)}</span>`;
+    btn.addEventListener("click", p.action);
     activeFiltersStrip.appendChild(btn);
   });
 
-  if (pills.length > 1) {
+  const hasResettable =
+    Boolean(q) || activeFilter !== "all" || activeGenre !== "all" || activeSort !== "default" || hasUserFilter;
+
+  if (hasResettable && pills.length > 1) {
     const resetAll = document.createElement("button");
     resetAll.type = "button";
     resetAll.className = "active-pill active-pill-reset";
-    resetAll.textContent = "Azzera tutto";
+    resetAll.textContent = "Azzera filtri";
     resetAll.addEventListener("click", resetAllFilters);
     activeFiltersStrip.appendChild(resetAll);
   }
 
   activeFiltersStrip.classList.remove("hidden");
   syncBottomNavActiveState();
-}
-
-function escapeHtml(text) {
-  return String(text)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
 }
 
 function resetAllFilters() {
@@ -1680,7 +2429,10 @@ function resetAllFilters() {
     activeUsersData.forEach((u) => selectedUsers.add(u.username));
     ensureAtLeastOneUser(selectedUsers);
     draftSelectedUsers = new Set(selectedUsers);
+    userMatchMode = "union";
+    draftMatchMode = "union";
     saveSelectedUsers();
+    saveMatchMode("union");
     renderUsersFilterBar();
   }
   refreshDynamicFiltersAndList();
@@ -1855,7 +2607,7 @@ function appendPlatforms(container, item, compact = false) {
 
   const muted = document.createElement("span");
   muted.className = "status-muted-pill";
-  muted.textContent = item.checked ? "Non incluso" : "Non verificato";
+  muted.textContent = item.checked ? "Non incluso" : "In verifica";
   container.appendChild(muted);
 }
 
@@ -2004,6 +2756,9 @@ topTabs.addEventListener("click", (e) => {
 
 window.addEventListener("resize", updateTabIndicator);
 
+bgSyncReloadBtn.addEventListener("click", applyPendingFreshData);
+bgSyncDismissBtn.addEventListener("click", hideBackgroundReloadBanner);
+
 bottomNav.addEventListener("click", (e) => {
   const btn = e.target.closest(".bottom-nav-btn");
   if (!btn) return;
@@ -2023,7 +2778,16 @@ bottomNav.addEventListener("click", (e) => {
   } else if (action === "search") {
     toggleSearchDrawer();
   } else if (action === "update") {
-    if (!isUpdating) openModal("confirm");
+    if (isUpdating) return;
+    if (isBackgroundSyncing) {
+      openModal("feedback", {
+        title: "Sincronizzazione già attiva",
+        text: "L'aggiornamento giornaliero è già in esecuzione in background. Riceverai un avviso appena pronto.",
+        isError: false
+      });
+      return;
+    }
+    openModal("confirm");
   } else if (action === "filters") {
     if (filtersSheet.classList.contains("hidden")) {
       openFiltersSheet();
@@ -2067,6 +2831,7 @@ filtersSheet.addEventListener("click", (e) => {
 
 usersSheet.addEventListener("click", (e) => {
   if (e.target === usersSheet) closeAllSheets();
+  if (!e.target.closest(".user-autocomplete-wrap")) hideUserSuggestions();
 });
 
 usersSheetClose.addEventListener("click", closeAllSheets);
@@ -2079,12 +2844,15 @@ usersSubtabs.addEventListener("click", (e) => {
   switchUsersSubtab(btn.dataset.panel);
 });
 
+manualUserInput.addEventListener("input", handleManualUserInputChange);
+
 manualUserForm.addEventListener("submit", (e) => {
   e.preventDefault();
   const val = manualUserInput.value.trim();
   if (!val) return;
   addDraftUser(val);
   manualUserInput.value = "";
+  hideUserSuggestions();
 });
 
 socialTabs.addEventListener("click", (e) => {

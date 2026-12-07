@@ -1479,3 +1479,181 @@ button {
     opacity: 1;
   }
 }
+/* --- PILLOLA UTENTE UNICO NON RIMOVIBILE NELLA BARRA ALTA --- */
+
+.active-pill-locked {
+  border-color: rgba(0, 224, 84, 0.45);
+  background-color: var(--accent-green-soft);
+  color: var(--accent-green);
+}
+
+/* --- SUGGERIMENTI AUTOMATICI UTENTI LETTERBOXD --- */
+
+.user-autocomplete-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.user-suggestions-menu {
+  max-height: 210px;
+  overflow-y: auto;
+  border-radius: var(--radius-md);
+  background-color: #13181E;
+  border: 1px solid var(--border-strong);
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+}
+
+.user-suggestion-item {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  background-color: transparent;
+  transition: background-color 0.15s ease;
+}
+
+.user-suggestion-item:active,
+.user-suggestion-item:hover {
+  background-color: var(--bg-surface-elevated);
+}
+
+.user-suggestion-item:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.user-suggestion-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.user-suggestion-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-suggestion-handle {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.user-suggestion-badge {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background-color: var(--bg-bottom);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.user-suggestion-badge.is-added {
+  background-color: var(--accent-green-soft);
+  color: var(--accent-green);
+}
+
+.user-suggestion-status {
+  padding: 10px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* --- BANNER AVVISO COMPLETAMENTO WORKFLOW IN BACKGROUND --- */
+
+.bg-sync-banner {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background-color: #1B252E;
+  border-top: 1px solid rgba(0, 224, 84, 0.35);
+  animation: slideUp 0.22s ease;
+  z-index: 25;
+}
+
+.bg-sync-content {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bg-sync-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--accent-green);
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(0, 224, 84, 0.18);
+}
+
+.bg-sync-texts {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.bg-sync-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.2;
+}
+
+.bg-sync-detail {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bg-sync-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.bg-sync-reload-btn {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background-color: var(--accent-green);
+  color: #08120B;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.bg-sync-dismiss-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--bg-surface-elevated);
+  color: var(--text-secondary);
+  font-size: 17px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

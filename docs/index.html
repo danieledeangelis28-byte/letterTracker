@@ -101,6 +101,21 @@
       </div>
     </main>
 
+    <!-- AVVISO COMPLETAMENTO WORKFLOW IN BACKGROUND -->
+    <div id="bg-sync-banner" class="bg-sync-banner hidden" role="status" aria-live="polite">
+      <div class="bg-sync-content">
+        <span class="bg-sync-dot" aria-hidden="true"></span>
+        <div class="bg-sync-texts">
+          <div id="bg-sync-title" class="bg-sync-title">Aggiornamento completato</div>
+          <div id="bg-sync-detail" class="bg-sync-detail">Nuovi dati pronti</div>
+        </div>
+      </div>
+      <div class="bg-sync-actions">
+        <button id="bg-sync-reload-btn" type="button" class="bg-sync-reload-btn">Ricarica</button>
+        <button id="bg-sync-dismiss-btn" type="button" class="bg-sync-dismiss-btn" aria-label="Chiudi avviso">×</button>
+      </div>
+    </div>
+
     <!-- BANNER INFERIORE FISSO -->
     <nav id="bottom-nav" class="bottom-nav" aria-label="Menu principale">
       <button id="nav-catalog" type="button" class="bottom-nav-btn active" data-action="catalog">
@@ -227,7 +242,7 @@
     </div>
   </div>
 
-  <!-- PANNELLO UTENTI (GESTIONE SOLO TRAMITE TAB + FOOTER UNICO CANCELLA / SALVA) -->
+  <!-- PANNELLO UTENTI -->
   <div id="users-sheet" class="sheet-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="users-sheet-title">
     <div class="sheet-card sheet-card-tall">
       <div class="sheet-handle" aria-hidden="true"></div>
@@ -271,10 +286,13 @@
 
           <div class="sheet-section">
             <span class="sheet-label">Aggiungi profilo Letterboxd</span>
-            <form id="manual-user-form" class="inline-form">
-              <input id="manual-user-input" type="text" placeholder="es. username_letterboxd" autocomplete="off" />
-              <button type="submit" class="btn-secondary btn-compact">Aggiungi</button>
-            </form>
+            <div class="user-autocomplete-wrap">
+              <form id="manual-user-form" class="inline-form">
+                <input id="manual-user-input" type="text" placeholder="es. username_letterboxd" autocomplete="off" />
+                <button type="submit" class="btn-secondary btn-compact">Aggiungi</button>
+              </form>
+              <div id="user-suggestions-menu" class="user-suggestions-menu hidden" role="listbox"></div>
+            </div>
           </div>
 
           <div class="sheet-section">
