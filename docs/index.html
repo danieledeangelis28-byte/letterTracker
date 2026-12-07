@@ -2,326 +2,346 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#14181c" />
-  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Watchlistd" />
-  <title>Watchlist Tracker</title>
-  <link rel="manifest" href="./manifest.json?v=3" />
+  <title>Watchlistd</title>
+  <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="apple-touch-icon" href="./icons/icon-192.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap"
-    rel="stylesheet"
-  />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <div class="ambient-glow" aria-hidden="true"></div>
-
-  <div class="app-shell" id="app-shell">
-    <header class="topbar">
-      <div class="brand-block">
-        <div class="brand-title-row">
-          <span class="lb-dots" aria-hidden="true">
-            <span class="dot dot-red"></span>
-            <span class="dot dot-blue"></span>
-            <span class="dot dot-purple"></span>
-          </span>
-          <h1>Watchlist Tracker</h1>
+  <div id="app-shell" class="app-shell">
+    <!-- BANNER SUPERIORE FISSO -->
+    <header class="app-header">
+      <div class="header-top">
+        <h1 class="app-title">Watchlistd</h1>
+        <div class="header-meta">
+          <span id="status-dot" class="status-dot status-ok" aria-hidden="true"></span>
+          <span id="meta-info" class="meta-text">Caricamento...</span>
         </div>
-        <p id="meta-info" class="meta">Caricamento dati...</p>
       </div>
 
-      <div class="topbar-actions">
-        <button type="button" id="manage-users-btn" class="update-btn" title="Gestisci follower e following da includere">
-          <svg class="update-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-            <circle cx="9" cy="7" r="4"></circle>
-            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-          </svg>
-          <span>Utenti</span>
+      <!-- TAB DI NAVIGAZIONE CON BARRA VERDE SCORREVOLE -->
+      <nav id="top-tabs" class="top-tabs" role="tablist" aria-label="Sezioni catalogo">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="0">
+          <span>Film</span>
+          <span id="tab-count-movies" class="tab-count">0</span>
         </button>
-
-        <button type="button" id="update-btn" class="update-btn" title="Aggiorna watchlist e disponibilità">
-          <svg class="update-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
-            <polyline points="21 3 21 9 15 9"></polyline>
-          </svg>
-          <span>Aggiorna</span>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="1">
+          <span>Serie TV</span>
+          <span id="tab-count-series" class="tab-count">0</span>
         </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="2">
+          <span>Scadenze</span>
+          <span id="expiring-tab-dot" class="tab-alert-dot hidden" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="3">
+          <span>Tutti</span>
+          <span id="tab-count-all" class="tab-count">0</span>
+        </button>
+        <div id="tab-indicator" class="tab-indicator" aria-hidden="true"></div>
+      </nav>
 
-        <div id="status-badge" class="status-pill status-neutral">
-          <span class="status-dot"></span>
-          <span class="status-text">In attesa</span>
+      <!-- BARRA DI RICERCA A SCOMPARSA -->
+      <div id="search-drawer" class="search-drawer hidden">
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="search-input" type="search" placeholder="Cerca titolo, anno o genere..." autocomplete="off" />
+          <button id="search-clear" type="button" class="search-clear hidden" aria-label="Svuota ricerca">×</button>
         </div>
+        <button id="search-close-btn" type="button" class="search-close-btn">Chiudi</button>
       </div>
     </header>
 
-    <section id="error-panel" class="error-panel hidden" role="alert">
-      <div class="error-panel-header">
-        <span class="error-icon" aria-hidden="true">!</span>
-        <h2>Segnalazioni ed errori rilevati</h2>
-      </div>
-      <ul id="error-list"></ul>
-    </section>
+    <!-- CONTENUTO PRINCIPALE SCORREVOLE TRA TAB -->
+    <main class="app-main">
+      <div id="active-filters-strip" class="active-filters-strip hidden"></div>
 
-    <section class="toolbar-card">
-      <div class="toolbar-top">
-        <div class="search-box">
-          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"></circle>
-            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input
-            type="search"
-            id="search-input"
-            placeholder="Cerca film, serie, anno o genere..."
-            autocomplete="off"
-          />
-          <button type="button" id="search-clear" class="search-clear hidden" aria-label="Pulisci ricerca">×</button>
+      <section id="error-panel" class="error-banner hidden" aria-live="polite">
+        <div class="error-banner-head">
+          <span class="error-badge">AVVISO</span>
+          <span>Segnalazioni dell'ultimo aggiornamento</span>
         </div>
-
-        <div class="view-toggle" id="view-toggle" role="group" aria-label="Modalità di visualizzazione">
-          <button type="button" class="view-btn active" data-view="list" title="Vista lista con locandine">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <line x1="8" y1="6" x2="21" y2="6"></line>
-              <line x1="8" y1="12" x2="21" y2="12"></line>
-              <line x1="8" y1="18" x2="21" y2="18"></line>
-              <circle cx="4" cy="6" r="1"></circle>
-              <circle cx="4" cy="12" r="1"></circle>
-              <circle cx="4" cy="18" r="1"></circle>
-            </svg>
-            <span>Lista</span>
-          </button>
-          <button type="button" class="view-btn" data-view="grid" title="Vista griglia locandine">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
-            </svg>
-            <span>Locandine</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Barra filtro Utenti / Watchlist -->
-      <div class="users-filter-row" id="users-filter-row">
-        <div class="users-chips-wrap">
-          <span class="subfilter-label">Watchlist</span>
-          <div class="users-filter-bar" id="users-filter-bar"></div>
-          <button type="button" id="add-user-inline-btn" class="user-add-chip" title="Aggiungi o rimuovi follower/following">
-            + Gestisci
-          </button>
-        </div>
-
-        <div id="user-match-toggle" class="match-mode-toggle hidden" role="group" aria-label="Combinazione watchlist selezionate">
-          <button type="button" class="match-btn active" data-mode="union" title="Mostra tutti i titoli delle watchlist selezionate">
-            Somma
-          </button>
-          <button type="button" class="match-btn" data-mode="intersection" title="Mostra solo i titoli presenti in tutte le watchlist selezionate">
-            In comune
-          </button>
-        </div>
-      </div>
-
-      <div class="filter-bar" id="filter-bar">
-        <button type="button" class="filter-btn active" data-filter="all">Tutti</button>
-        <button type="button" class="filter-btn" data-filter="available">Disponibili</button>
-        <button type="button" class="filter-btn" data-filter="expiring">In scadenza</button>
-        <button type="button" class="filter-btn" data-filter="netflix">Netflix</button>
-        <button type="button" class="filter-btn" data-filter="prime">Prime Video</button>
-        <button type="button" class="filter-btn" data-filter="disney">Disney+</button>
-        <button type="button" class="filter-btn" data-filter="unavailable">Non disponibili</button>
-      </div>
-
-      <div class="subfilter-row">
-        <div class="subfilter-group" id="sort-bar">
-          <span class="subfilter-label">Ordina</span>
-          <button type="button" class="sort-btn active" data-sort="default">Predefinito</button>
-          <button type="button" class="sort-btn" data-sort="alpha-asc">A → Z</button>
-          <button type="button" class="sort-btn" data-sort="alpha-desc">Z → A</button>
-          <button type="button" class="sort-btn" data-sort="duration-asc">Durata ↑</button>
-          <button type="button" class="sort-btn" data-sort="duration-desc">Durata ↓</button>
-          <button type="button" class="sort-btn" data-sort="rating-desc">Voto ↓</button>
-          <button type="button" class="sort-btn" data-sort="rating-asc">Voto ↑</button>
-        </div>
-
-        <div class="subfilter-right">
-          <div class="genre-wrap">
-            <label for="genre-filter" class="subfilter-label">Genere</label>
-            <select id="genre-filter" class="genre-select">
-              <option value="all">Tutti i generi</option>
-            </select>
-          </div>
-          <span id="counter" class="total-counter">0 titoli</span>
-        </div>
-      </div>
-    </section>
-
-    <main class="content">
-      <section class="media-section">
-        <div class="section-header">
-          <h2 class="section-title">Film</h2>
-          <span id="movies-count" class="section-counter">0 film</span>
-        </div>
-        <div id="movies-container" class="media-list">
-          <div class="empty-state">Caricamento film...</div>
-        </div>
+        <ul id="error-list" class="error-list"></ul>
       </section>
 
-      <section class="media-section section-spacer" id="series-section">
-        <div class="section-header">
-          <h2 class="section-title">Serie TV</h2>
-          <span id="series-count" class="section-counter">0 serie</span>
+      <div id="tabs-viewport" class="tabs-viewport">
+        <div id="tabs-track" class="tabs-track">
+          <section id="pane-movies" class="tab-pane" role="tabpanel" aria-label="Film">
+            <div class="pane-inner">
+              <div id="movies-container" class="media-list"></div>
+            </div>
+          </section>
+
+          <section id="pane-series" class="tab-pane" role="tabpanel" aria-label="Serie TV">
+            <div class="pane-inner">
+              <div id="series-container" class="media-list"></div>
+            </div>
+          </section>
+
+          <section id="pane-expiring" class="tab-pane" role="tabpanel" aria-label="In scadenza">
+            <div class="pane-inner">
+              <div id="expiring-container" class="media-list"></div>
+            </div>
+          </section>
+
+          <section id="pane-all" class="tab-pane" role="tabpanel" aria-label="Tutti i titoli">
+            <div class="pane-inner">
+              <div id="all-container" class="media-list"></div>
+            </div>
+          </section>
         </div>
-        <div id="series-container" class="media-list">
-          <div class="empty-state">Caricamento serie TV...</div>
-        </div>
-      </section>
+      </div>
     </main>
+
+    <!-- BANNER INFERIORE FISSO -->
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Menu principale">
+      <button id="nav-catalog" type="button" class="bottom-nav-btn active" data-action="catalog">
+        <span class="nav-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="12" height="16" rx="2"></rect>
+            <path d="M18 6h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-1"></path>
+          </svg>
+        </span>
+        <span class="nav-label">Catalogo</span>
+      </button>
+
+      <button id="nav-search" type="button" class="bottom-nav-btn" data-action="search">
+        <span class="nav-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <line x1="20.5" y1="20.5" x2="16.4" y2="16.4"></line>
+          </svg>
+          <span id="search-badge-dot" class="nav-badge-dot hidden"></span>
+        </span>
+        <span class="nav-label">Cerca</span>
+      </button>
+
+      <button id="nav-update" type="button" class="bottom-nav-btn bottom-nav-center" data-action="update">
+        <span class="nav-icon-wrap nav-center-ring">
+          <svg id="update-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+            <polyline points="21 3 21 9 15 9"></polyline>
+          </svg>
+        </span>
+        <span id="update-nav-label" class="nav-label">Aggiorna</span>
+      </button>
+
+      <button id="nav-filters" type="button" class="bottom-nav-btn" data-action="filters">
+        <span class="nav-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="7" y1="12" x2="17" y2="12"></line>
+            <line x1="10" y1="18" x2="14" y2="18"></line>
+          </svg>
+          <span id="filters-badge-dot" class="nav-badge-dot hidden"></span>
+        </span>
+        <span class="nav-label">Filtri</span>
+      </button>
+
+      <button id="nav-users" type="button" class="bottom-nav-btn" data-action="users">
+        <span class="nav-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span id="users-badge-dot" class="nav-badge-dot hidden"></span>
+        </span>
+        <span class="nav-label">Utenti</span>
+      </button>
+    </nav>
   </div>
 
-  <!-- Pop-up modale Gestione Utenti (Follower / Following) -->
-  <div id="users-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="users-modal-title">
-    <div class="modal-card modal-card-wide">
-      <div class="users-modal-header">
+  <!-- PANNELLO FILTRI, ORDINAMENTO E VISTA -->
+  <div id="filters-sheet" class="sheet-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="filters-sheet-title">
+    <div class="sheet-card">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
         <div>
-          <h2 id="users-modal-title" class="modal-title">Watchlist monitorate</h2>
-          <p class="users-modal-subtitle">Scegli quali follower o profili seguiti includere nella scansione.</p>
+          <h2 id="filters-sheet-title" class="sheet-title">Filtri e vista</h2>
+          <p id="counter" class="sheet-subtitle">0 titoli</p>
         </div>
-        <button type="button" id="users-modal-close-x" class="modal-close-x" aria-label="Chiudi menù utenti">×</button>
+        <button id="filters-sheet-close" type="button" class="icon-close-btn" aria-label="Chiudi">×</button>
       </div>
 
-      <div class="users-section-block">
-        <span class="subfilter-label">Profili attivi nell'elenco</span>
-        <div id="tracked-users-list" class="tracked-users-list"></div>
-      </div>
-
-      <form id="manual-user-form" class="manual-user-form">
-        <input
-          type="text"
-          id="manual-user-input"
-          class="token-input"
-          placeholder="Aggiungi username Letterboxd (es. marco_rossi)..."
-          autocomplete="off"
-          spellcheck="false"
-        />
-        <button type="submit" class="modal-btn modal-btn-ghost manual-add-btn">+ Aggiungi</button>
-      </form>
-
-      <div class="users-section-block social-picker-block">
-        <div class="social-picker-top">
-          <div class="social-tabs" id="social-tabs">
-            <button type="button" class="social-tab active" data-rel="all">Tutti</button>
-            <button type="button" class="social-tab" data-rel="following">Seguiti</button>
-            <button type="button" class="social-tab" data-rel="followers">Follower</button>
+      <div class="sheet-body">
+        <div class="sheet-section">
+          <span class="sheet-label">Visualizzazione</span>
+          <div id="view-toggle" class="segmented-control">
+            <button type="button" class="segmented-btn active" data-view="list">Lista</button>
+            <button type="button" class="segmented-btn" data-view="grid">Locandine</button>
           </div>
-          <input
-            type="search"
-            id="social-search-input"
-            class="social-search-input"
-            placeholder="Filtra elenco..."
-            autocomplete="off"
-          />
         </div>
 
-        <div id="social-users-list" class="social-users-list"></div>
+        <div class="sheet-section">
+          <span class="sheet-label">Disponibilità e piattaforme</span>
+          <div id="filter-bar" class="chips-grid">
+            <button type="button" class="chip-btn active" data-filter="all">Tutti</button>
+            <button type="button" class="chip-btn" data-filter="available">Disponibili</button>
+            <button type="button" class="chip-btn chip-expiring" data-filter="expiring">In scadenza</button>
+            <button type="button" class="chip-btn" data-filter="netflix">Netflix</button>
+            <button type="button" class="chip-btn" data-filter="prime">Prime Video</button>
+            <button type="button" class="chip-btn" data-filter="disney">Disney+</button>
+            <button type="button" class="chip-btn" data-filter="unavailable">Non disponibili</button>
+          </div>
+        </div>
+
+        <div class="sheet-section">
+          <span class="sheet-label">Genere</span>
+          <div id="genre-dropdown" class="custom-select">
+            <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="custom-select-value">Tutti i generi</span>
+              <svg class="custom-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="custom-select-menu hidden" role="listbox"></div>
+          </div>
+        </div>
+
+        <div class="sheet-section">
+          <span class="sheet-label">Ordina per</span>
+          <div id="sort-dropdown" class="custom-select">
+            <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="custom-select-value">Predefinito</span>
+              <svg class="custom-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="custom-select-menu hidden" role="listbox"></div>
+          </div>
+        </div>
       </div>
 
-      <div id="users-token-box" class="token-box hidden">
-        <label for="users-token-input" class="token-label">Token GitHub (necessario per salvare e sincronizzare online)</label>
-        <input
-          type="password"
-          id="users-token-input"
-          class="token-input"
-          placeholder="Incolla github_pat_..."
-          autocomplete="off"
-          spellcheck="false"
-        />
-      </div>
-
-      <p id="users-modal-error" class="modal-inline-error hidden"></p>
-
-      <div class="modal-actions">
-        <button type="button" id="users-cancel-btn" class="modal-btn modal-btn-ghost">Chiudi</button>
-        <button type="button" id="users-save-btn" class="modal-btn modal-btn-primary">Salva e aggiorna watchlist</button>
+      <div class="sheet-footer">
+        <button id="filters-reset-btn" type="button" class="btn-secondary">Ripristina</button>
+        <button id="filters-apply-btn" type="button" class="btn-primary">Mostra risultati</button>
       </div>
     </div>
   </div>
 
-  <!-- Pop-up modale aggiornamento -->
-  <div id="update-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div id="update-modal-card" class="modal-card">
-      <!-- Stato 1: Conferma -->
-      <div id="update-confirm-view" class="modal-view hidden">
-        <div class="modal-icon modal-icon-accent" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
-            <polyline points="21 3 21 9 15 9"></polyline>
-          </svg>
+  <!-- PANNELLO UTENTI (GESTIONE SOLO TRAMITE TAB + FOOTER UNICO CANCELLA / SALVA) -->
+  <div id="users-sheet" class="sheet-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="users-sheet-title">
+    <div class="sheet-card sheet-card-tall">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <div>
+          <h2 id="users-sheet-title" class="sheet-title">Watchlist e profili</h2>
+          <p class="sheet-subtitle">Filtra le watchlist attive o gestisci i profili</p>
         </div>
-        <h2 id="modal-title" class="modal-title">Aggiornare la watchlist?</h2>
-        <p id="modal-confirm-desc" class="modal-description">
-          Verranno sincronizzati i titoli da Letterboxd e ricontrollate le disponibilità in streaming in Italia (circa 30–50 secondi).
-        </p>
+        <button id="users-sheet-close" type="button" class="icon-close-btn" aria-label="Chiudi">×</button>
+      </div>
+
+      <div id="users-subtabs" class="sheet-subtabs">
+        <button type="button" class="sheet-subtab active" data-panel="filter">Filtra attivi</button>
+        <button type="button" class="sheet-subtab" data-panel="manage">Gestisci profili</button>
+      </div>
+
+      <div class="sheet-body">
+        <!-- SOTTOPANNELLO 1: FILTRO UTENTI ATTIVI -->
+        <div id="users-filter-panel" class="users-panel">
+          <div class="sheet-section">
+            <span class="sheet-label">Seleziona profili da mostrare</span>
+            <div id="users-filter-bar" class="chips-grid"></div>
+            <p id="users-filter-hint" class="inline-hint hidden"></p>
+          </div>
+
+          <div id="user-match-section" class="sheet-section hidden">
+            <span class="sheet-label">Combinazione profili selezionati</span>
+            <div id="user-match-toggle" class="segmented-control">
+              <button type="button" class="segmented-btn active" data-mode="union">Somma</button>
+              <button type="button" class="segmented-btn" data-mode="intersection">In comune</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SOTTOPANNELLO 2: AGGIUNGI / RIMUOVI PROFILI -->
+        <div id="users-manage-panel" class="users-panel hidden">
+          <div class="sheet-section">
+            <span class="sheet-label">Profili tracciati</span>
+            <div id="tracked-users-list" class="tracked-pills"></div>
+          </div>
+
+          <div class="sheet-section">
+            <span class="sheet-label">Aggiungi profilo Letterboxd</span>
+            <form id="manual-user-form" class="inline-form">
+              <input id="manual-user-input" type="text" placeholder="es. username_letterboxd" autocomplete="off" />
+              <button type="submit" class="btn-secondary btn-compact">Aggiungi</button>
+            </form>
+          </div>
+
+          <div class="sheet-section">
+            <span class="sheet-label">I tuoi contatti Letterboxd</span>
+            <div id="social-tabs" class="segmented-control segmented-compact">
+              <button type="button" class="segmented-btn active" data-rel="all">Tutti</button>
+              <button type="button" class="segmented-btn" data-rel="following">Seguiti</button>
+              <button type="button" class="segmented-btn" data-rel="followers">Follower</button>
+            </div>
+            <input id="social-search-input" class="field-input" type="search" placeholder="Filtra contatti..." autocomplete="off" />
+            <div id="social-users-list" class="social-list"></div>
+          </div>
+
+          <div id="users-token-box" class="sheet-section hidden">
+            <label for="users-token-input" class="sheet-label">Token GitHub (salvato sul dispositivo)</label>
+            <input id="users-token-input" class="field-input" type="password" placeholder="github_pat_..." autocomplete="off" />
+          </div>
+
+          <p id="users-modal-error" class="inline-error hidden"></p>
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <button id="users-cancel-btn" type="button" class="btn-secondary">Cancella</button>
+        <button id="users-save-btn" type="button" class="btn-primary">Salva</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE AGGIORNAMENTO -->
+  <div id="update-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="update-modal-title">
+    <div id="update-modal-card" class="modal-card">
+      <div id="update-confirm-view">
+        <div class="modal-icon modal-icon-accent">↻</div>
+        <h2 id="update-modal-title" class="modal-title">Aggiorna watchlist</h2>
+        <p id="modal-confirm-desc" class="modal-desc"></p>
 
         <div id="github-token-box" class="token-box hidden">
-          <label for="github-token-input" class="token-label">Token GitHub (salvato solo su questo dispositivo)</label>
-          <input
-            type="password"
-            id="github-token-input"
-            class="token-input"
-            placeholder="Incolla github_pat_..."
-            autocomplete="off"
-            spellcheck="false"
-          />
-          <p class="token-hint">Permesso richiesto: <strong>Actions (Read and write)</strong> su questo repository.</p>
+          <label for="github-token-input" class="sheet-label">Fine-grained Token GitHub</label>
+          <input id="github-token-input" class="field-input" type="password" placeholder="github_pat_..." autocomplete="off" />
         </div>
 
-        <div id="github-token-saved" class="token-saved-row hidden">
-          <span>Token GitHub configurato su questo dispositivo</span>
-          <button type="button" id="github-token-change" class="token-link-btn">Cambia</button>
+        <div id="github-token-saved" class="token-saved hidden">
+          <span>Token GitHub salvato sul dispositivo</span>
+          <button id="github-token-change" type="button" class="text-link-btn">Cambia</button>
         </div>
 
-        <p id="modal-inline-error" class="modal-inline-error hidden"></p>
+        <p id="modal-inline-error" class="inline-error hidden"></p>
 
         <div class="modal-actions">
-          <button type="button" id="update-cancel-btn" class="modal-btn modal-btn-ghost">Annulla</button>
-          <button type="button" id="update-confirm-btn" class="modal-btn modal-btn-primary">Conferma aggiornamento</button>
+          <button id="update-cancel-btn" type="button" class="btn-secondary">Annulla</button>
+          <button id="update-confirm-btn" type="button" class="btn-primary">Avvia</button>
         </div>
       </div>
 
-      <!-- Stato 2: Avanzamento in diretta -->
-      <div id="update-progress-view" class="modal-view hidden">
-        <div class="modal-spinner-wrap" aria-hidden="true">
-          <span class="modal-spinner"></span>
-        </div>
+      <div id="update-progress-view" class="hidden">
+        <div class="modal-spinner" aria-hidden="true"></div>
         <h2 class="modal-title">Aggiornamento in corso</h2>
-        <p class="modal-description">
-          Attendi il completamento: i nuovi dati verranno caricati automaticamente al termine.
-        </p>
-        <div class="modal-status-box" aria-live="polite">
-          <span id="update-progress-text">Avvio script...</span>
-        </div>
+        <p id="update-progress-text" class="modal-desc">Connessione a GitHub Actions...</p>
       </div>
 
-      <!-- Stato 3: Esito finale -->
-      <div id="update-feedback-view" class="modal-view hidden">
-        <div id="update-feedback-icon" class="modal-icon modal-icon-accent" aria-hidden="true">✓</div>
+      <div id="update-feedback-view" class="hidden">
+        <div id="update-feedback-icon" class="modal-icon modal-icon-accent">✓</div>
         <h2 id="update-feedback-title" class="modal-title">Watchlist aggiornata</h2>
-        <p id="update-feedback-text" class="modal-description">
-          Tutti i dati della pagina sono stati ricaricati.
-        </p>
+        <p id="update-feedback-text" class="modal-desc"></p>
         <div class="modal-actions modal-actions-single">
-          <button type="button" id="update-feedback-close" class="modal-btn modal-btn-primary">Chiudi</button>
+          <button id="update-feedback-close" type="button" class="btn-primary">Chiudi</button>
         </div>
       </div>
     </div>

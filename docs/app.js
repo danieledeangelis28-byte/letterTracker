@@ -12,19 +12,91 @@ const STORAGE_VIEW_KEY = "watchlist_view";
 const STORAGE_TOKEN_KEY = "watchlist_gh_token";
 const STORAGE_SELECTED_USERS_KEY = "watchlist_selected_users";
 const STORAGE_MATCH_MODE_KEY = "watchlist_match_mode";
+const STORAGE_ACTIVE_TAB_KEY = "watchlist_active_tab";
+
+const SORT_OPTIONS = [
+  { value: "default", label: "Predefinito" },
+  { value: "rating-desc", label: "Voto: dal più alto" },
+  { value: "rating-asc", label: "Voto: dal più basso" },
+  { value: "alpha-asc", label: "Titolo: A → Z" },
+  { value: "alpha-desc", label: "Titolo: Z → A" },
+  { value: "duration-asc", label: "Durata: più brevi" },
+  { value: "duration-desc", label: "Durata: più lunghi" }
+];
+
+const PLATFORM_LABELS = {
+  all: "Tutti",
+  available: "Disponibili",
+  expiring: "In scadenza",
+  netflix: "Netflix",
+  prime: "Prime Video",
+  disney: "Disney+",
+  unavailable: "Non disponibili"
+};
+
+/* --- ELEMENTI DOM --- */
 
 const appShell = document.getElementById("app-shell");
 const metaInfo = document.getElementById("meta-info");
-const statusBadge = document.getElementById("status-badge");
-const manageUsersBtn = document.getElementById("manage-users-btn");
-const addUserInlineBtn = document.getElementById("add-user-inline-btn");
-const updateBtn = document.getElementById("update-btn");
+const statusDot = document.getElementById("status-dot");
+
+const topTabs = document.getElementById("top-tabs");
+const tabIndicator = document.getElementById("tab-indicator");
+const tabsViewport = document.getElementById("tabs-viewport");
+const tabsTrack = document.getElementById("tabs-track");
+const tabCountMovies = document.getElementById("tab-count-movies");
+const tabCountSeries = document.getElementById("tab-count-series");
+const tabCountAll = document.getElementById("tab-count-all");
+const expiringTabDot = document.getElementById("expiring-tab-dot");
+
+const searchDrawer = document.getElementById("search-drawer");
+const searchInput = document.getElementById("search-input");
+const searchClear = document.getElementById("search-clear");
+const searchCloseBtn = document.getElementById("search-close-btn");
+
+const activeFiltersStrip = document.getElementById("active-filters-strip");
+const errorPanel = document.getElementById("error-panel");
+const errorList = document.getElementById("error-list");
+
+const moviesContainer = document.getElementById("movies-container");
+const seriesContainer = document.getElementById("series-container");
+const expiringContainer = document.getElementById("expiring-container");
+const allContainer = document.getElementById("all-container");
+const tabPanes = Array.from(document.querySelectorAll(".tab-pane"));
+
+const bottomNav = document.getElementById("bottom-nav");
+const navCatalogBtn = document.getElementById("nav-catalog");
+const navSearchBtn = document.getElementById("nav-search");
+const navUpdateBtn = document.getElementById("nav-update");
+const updateNavLabel = document.getElementById("update-nav-label");
+const navFiltersBtn = document.getElementById("nav-filters");
+const navUsersBtn = document.getElementById("nav-users");
+const searchBadgeDot = document.getElementById("search-badge-dot");
+const filtersBadgeDot = document.getElementById("filters-badge-dot");
+const usersBadgeDot = document.getElementById("users-badge-dot");
+
+const filtersSheet = document.getElementById("filters-sheet");
+const filtersSheetClose = document.getElementById("filters-sheet-close");
+const filtersResetBtn = document.getElementById("filters-reset-btn");
+const filtersApplyBtn = document.getElementById("filters-apply-btn");
+const filterBar = document.getElementById("filter-bar");
+const viewToggle = document.getElementById("view-toggle");
+const counter = document.getElementById("counter");
+const genreDropdownEl = document.getElementById("genre-dropdown");
+const sortDropdownEl = document.getElementById("sort-dropdown");
+
+const usersSheet = document.getElementById("users-sheet");
+const usersSheetClose = document.getElementById("users-sheet-close");
+const usersSubtabs = document.getElementById("users-subtabs");
+const usersFilterPanel = document.getElementById("users-filter-panel");
+const usersManagePanel = document.getElementById("users-manage-panel");
+const usersCancelBtn = document.getElementById("users-cancel-btn");
+const usersSaveBtn = document.getElementById("users-save-btn");
 
 const usersFilterBar = document.getElementById("users-filter-bar");
+const usersFilterHint = document.getElementById("users-filter-hint");
+const userMatchSection = document.getElementById("user-match-section");
 const userMatchToggle = document.getElementById("user-match-toggle");
-
-const usersModal = document.getElementById("users-modal");
-const usersModalCloseX = document.getElementById("users-modal-close-x");
 const trackedUsersList = document.getElementById("tracked-users-list");
 const manualUserForm = document.getElementById("manual-user-form");
 const manualUserInput = document.getElementById("manual-user-input");
@@ -34,8 +106,6 @@ const socialUsersList = document.getElementById("social-users-list");
 const usersTokenBox = document.getElementById("users-token-box");
 const usersTokenInput = document.getElementById("users-token-input");
 const usersModalError = document.getElementById("users-modal-error");
-const usersCancelBtn = document.getElementById("users-cancel-btn");
-const usersSaveBtn = document.getElementById("users-save-btn");
 
 const updateModal = document.getElementById("update-modal");
 const updateModalCard = document.getElementById("update-modal-card");
@@ -56,30 +126,22 @@ const updateFeedbackTitle = document.getElementById("update-feedback-title");
 const updateFeedbackText = document.getElementById("update-feedback-text");
 const updateFeedbackClose = document.getElementById("update-feedback-close");
 
-const errorPanel = document.getElementById("error-panel");
-const errorList = document.getElementById("error-list");
-const filterBar = document.getElementById("filter-bar");
-const sortBar = document.getElementById("sort-bar");
-const genreFilter = document.getElementById("genre-filter");
-const searchInput = document.getElementById("search-input");
-const searchClear = document.getElementById("search-clear");
-const viewToggle = document.getElementById("view-toggle");
-const counter = document.getElementById("counter");
-const moviesCount = document.getElementById("movies-count");
-const moviesContainer = document.getElementById("movies-container");
-const seriesCount = document.getElementById("series-count");
-const seriesContainer = document.getElementById("series-container");
+/* --- STATO APPLICAZIONE --- */
 
 let allItems = [];
 let ownerUsername = "";
 let activeUsersData = [];
 let socialConnections = [];
 let selectedUsers = new Set();
-let userMatchMode = loadSavedMatchMode(); // "union" (somma) | "intersection" (in comune)
+let userMatchMode = loadSavedMatchMode();
 
+let draftSelectedUsers = new Set();
+let draftMatchMode = userMatchMode;
 let draftExtraUsers = [];
 let activeSocialTab = "all";
+let activeUsersSubtab = "filter";
 
+let activeTabIndex = loadSavedActiveTab();
 let activeFilter = "all";
 let activeSort = "default";
 let activeGenre = "all";
@@ -87,6 +149,9 @@ let activeView = loadSavedView();
 let currentUpdatedAt = null;
 let pollTimer = null;
 let isUpdating = false;
+let wakeLockSentinel = null;
+
+/* --- UTILITY --- */
 
 function normalizeUsername(raw) {
   return String(raw || "")
@@ -125,6 +190,23 @@ function loadSavedView() {
 function saveView(view) {
   try {
     localStorage.setItem(STORAGE_VIEW_KEY, view);
+  } catch {
+    // Ignora
+  }
+}
+
+function loadSavedActiveTab() {
+  try {
+    const idx = parseInt(localStorage.getItem(STORAGE_ACTIVE_TAB_KEY), 10);
+    return Number.isInteger(idx) && idx >= 0 && idx <= 3 ? idx : 0;
+  } catch {
+    return 0;
+  }
+}
+
+function saveActiveTab(index) {
+  try {
+    localStorage.setItem(STORAGE_ACTIVE_TAB_KEY, String(index));
   } catch {
     // Ignora
   }
@@ -187,40 +269,325 @@ function saveGithubToken(token) {
   }
 }
 
-function syncViewButtons() {
-  viewToggle.querySelectorAll(".view-btn").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.view === activeView);
+function ensureAtLeastOneUser(targetSet) {
+  const validUsers = activeUsersData.map((u) => u.username).filter(Boolean);
+  for (const u of Array.from(targetSet)) {
+    if (!validUsers.includes(u)) {
+      targetSet.delete(u);
+    }
+  }
+  if (targetSet.size === 0) {
+    if (ownerUsername && validUsers.includes(ownerUsername)) {
+      targetSet.add(ownerUsername);
+    } else if (validUsers.length > 0) {
+      targetSet.add(validUsers[0]);
+    }
+  }
+}
+
+/* --- SCHERMO SEMPRE ATTIVO (PWA / BROWSER) --- */
+
+async function requestScreenWakeLock() {
+  if (!("wakeLock" in navigator)) return;
+  try {
+    wakeLockSentinel = await navigator.wakeLock.request("screen");
+    wakeLockSentinel.addEventListener("release", () => {
+      wakeLockSentinel = null;
+    });
+  } catch {
+    // Ignora
+  }
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") {
+    requestScreenWakeLock();
+  }
+});
+
+/* --- NAVIGAZIONE TAB + EFFETTO SCORRIMENTO E SWIPE --- */
+
+function updateTabIndicator() {
+  const buttons = topTabs.querySelectorAll(".tab-btn");
+  const activeBtn = buttons[activeTabIndex];
+  if (!activeBtn) return;
+
+  tabIndicator.style.width = `${activeBtn.offsetWidth}px`;
+  tabIndicator.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+}
+
+function setActiveTab(index, options = {}) {
+  const { animate = true } = options;
+  const clamped = Math.max(0, Math.min(3, index));
+  activeTabIndex = clamped;
+  saveActiveTab(clamped);
+
+  topTabs.querySelectorAll(".tab-btn").forEach((btn, idx) => {
+    const isSelected = idx === clamped;
+    btn.classList.toggle("active", isSelected);
+    btn.setAttribute("aria-selected", String(isSelected));
+  });
+
+  if (!animate) {
+    tabsTrack.classList.add("is-dragging");
+  } else {
+    tabsTrack.classList.remove("is-dragging");
+  }
+
+  tabsTrack.style.transform = `translateX(-${clamped * 100}%)`;
+  updateTabIndicator();
+
+  if (!animate) {
+    requestAnimationFrame(() => tabsTrack.classList.remove("is-dragging"));
+  }
+}
+
+function initTabSwipe() {
+  let startX = 0;
+  let startY = 0;
+  let currentDx = 0;
+  let swipeMode = null;
+
+  tabsViewport.addEventListener(
+    "touchstart",
+    (e) => {
+      if (e.touches.length !== 1) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      currentDx = 0;
+      swipeMode = null;
+    },
+    { passive: true }
+  );
+
+  tabsViewport.addEventListener(
+    "touchmove",
+    (e) => {
+      if (e.touches.length !== 1) return;
+      const dx = e.touches[0].clientX - startX;
+      const dy = e.touches[0].clientY - startY;
+
+      if (swipeMode === null) {
+        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+        swipeMode = Math.abs(dx) > Math.abs(dy) * 1.25 ? "horizontal" : "vertical";
+      }
+
+      if (swipeMode !== "horizontal") return;
+
+      currentDx = dx;
+      let resistedDx = dx;
+      if ((activeTabIndex === 0 && dx > 0) || (activeTabIndex === 3 && dx < 0)) {
+        resistedDx = dx * 0.28;
+      }
+
+      const width = tabsViewport.offsetWidth || 1;
+      const percentOffset = -activeTabIndex * 100 + (resistedDx / width) * 100;
+      tabsTrack.classList.add("is-dragging");
+      tabsTrack.style.transform = `translateX(${percentOffset}%)`;
+    },
+    { passive: true }
+  );
+
+  const finishSwipe = () => {
+    if (swipeMode !== "horizontal") {
+      swipeMode = null;
+      return;
+    }
+
+    tabsTrack.classList.remove("is-dragging");
+    const width = tabsViewport.offsetWidth || 300;
+    const threshold = width * 0.2;
+
+    if (currentDx < -threshold && activeTabIndex < 3) {
+      setActiveTab(activeTabIndex + 1);
+    } else if (currentDx > threshold && activeTabIndex > 0) {
+      setActiveTab(activeTabIndex - 1);
+    } else {
+      setActiveTab(activeTabIndex);
+    }
+
+    swipeMode = null;
+    currentDx = 0;
+  };
+
+  tabsViewport.addEventListener("touchend", finishSwipe, { passive: true });
+  tabsViewport.addEventListener("touchcancel", finishSwipe, { passive: true });
+}
+
+/* --- TENDINE PERSONALIZZATE (GENERE E ORDINAMENTO) --- */
+
+function closeAllDropdowns(exceptEl = null) {
+  [genreDropdownEl, sortDropdownEl].forEach((el) => {
+    if (el === exceptEl) return;
+    el.classList.remove("open");
+    const trigger = el.querySelector(".custom-select-trigger");
+    const menu = el.querySelector(".custom-select-menu");
+    if (trigger) trigger.setAttribute("aria-expanded", "false");
+    if (menu) menu.classList.add("hidden");
   });
 }
 
-function syncMatchModeButtons() {
-  const showToggle = selectedUsers.size > 1;
-  userMatchToggle.classList.toggle("hidden", !showToggle);
-  userMatchToggle.querySelectorAll(".match-btn").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.mode === userMatchMode);
+function setupCustomSelect(dropdownEl, options, currentValue, onSelect) {
+  const trigger = dropdownEl.querySelector(".custom-select-trigger");
+  const valueEl = dropdownEl.querySelector(".custom-select-value");
+  const menu = dropdownEl.querySelector(".custom-select-menu");
+
+  const activeOpt = options.find((o) => o.value === currentValue) || options[0];
+  valueEl.textContent = activeOpt ? activeOpt.label : "";
+
+  menu.innerHTML = "";
+  const fragment = document.createDocumentFragment();
+
+  options.forEach((opt) => {
+    const isSelected = opt.value === (activeOpt ? activeOpt.value : "");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `custom-select-option${isSelected ? " selected" : ""}`;
+    btn.setAttribute("role", "option");
+    btn.setAttribute("aria-selected", String(isSelected));
+
+    const labelSpan = document.createElement("span");
+    labelSpan.textContent = opt.label;
+    btn.appendChild(labelSpan);
+
+    if (isSelected) {
+      const check = document.createElement("span");
+      check.className = "custom-select-check";
+      check.textContent = "✓";
+      btn.appendChild(check);
+    }
+
+    btn.addEventListener("click", () => {
+      closeAllDropdowns();
+      onSelect(opt.value);
+    });
+
+    fragment.appendChild(btn);
   });
+
+  menu.appendChild(fragment);
+
+  if (!dropdownEl.dataset.bound) {
+    dropdownEl.dataset.bound = "true";
+    trigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = !dropdownEl.classList.contains("open");
+      closeAllDropdowns(willOpen ? dropdownEl : null);
+      dropdownEl.classList.toggle("open", willOpen);
+      trigger.setAttribute("aria-expanded", String(willOpen));
+      menu.classList.toggle("hidden", !willOpen);
+    });
+  }
 }
 
-/* --- GESTIONE POP-UP MODALE AGGIORNAMENTO --- */
+/* --- GESTIONE BOTTOM NAV & PANNELLI --- */
+
+function syncBottomNavActiveState() {
+  const filtersOpen = !filtersSheet.classList.contains("hidden");
+  const usersOpen = !usersSheet.classList.contains("hidden");
+  const searchOpen = !searchDrawer.classList.contains("hidden");
+
+  navCatalogBtn.classList.toggle("active", !filtersOpen && !usersOpen && !searchOpen);
+  navSearchBtn.classList.toggle("active", searchOpen && !filtersOpen && !usersOpen);
+  navFiltersBtn.classList.toggle("active", filtersOpen);
+  navUsersBtn.classList.toggle("active", usersOpen);
+
+  const hasSearch = searchInput.value.trim().length > 0;
+  const hasFilters = activeFilter !== "all" || activeGenre !== "all" || activeSort !== "default";
+  const hasUserFilter = activeUsersData.length > 1 && selectedUsers.size < activeUsersData.length;
+
+  searchBadgeDot.classList.toggle("hidden", !hasSearch);
+  filtersBadgeDot.classList.toggle("hidden", !hasFilters);
+  usersBadgeDot.classList.toggle("hidden", !hasUserFilter);
+}
+
+function closeAllSheets() {
+  closeAllDropdowns();
+  filtersSheet.classList.add("hidden");
+  usersSheet.classList.add("hidden");
+  showUsersFilterHint("");
+  showUsersModalError("");
+  syncBottomNavActiveState();
+}
+
+function openFiltersSheet() {
+  if (isUpdating) return;
+  closeAllSheets();
+  filtersSheet.classList.remove("hidden");
+  syncBottomNavActiveState();
+}
+
+function switchUsersSubtab(panelName) {
+  activeUsersSubtab = panelName === "manage" ? "manage" : "filter";
+  usersSubtabs.querySelectorAll(".sheet-subtab").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.panel === activeUsersSubtab);
+  });
+  usersFilterPanel.classList.toggle("hidden", activeUsersSubtab !== "filter");
+  usersManagePanel.classList.toggle("hidden", activeUsersSubtab !== "manage");
+}
+
+function openUsersSheet(initialSubtab = "filter") {
+  if (isUpdating) return;
+  closeAllSheets();
+
+  draftSelectedUsers = new Set(selectedUsers);
+  ensureAtLeastOneUser(draftSelectedUsers);
+  draftMatchMode = userMatchMode;
+  draftExtraUsers = [...getCurrentSavedExtraUsers()];
+
+  activeSocialTab = "all";
+  socialSearchInput.value = "";
+  manualUserInput.value = "";
+  showUsersFilterHint("");
+  showUsersModalError("");
+
+  socialTabs.querySelectorAll(".segmented-btn").forEach((t) => {
+    t.classList.toggle("active", t.dataset.rel === "all");
+  });
+
+  if (!isLocalMode() && !loadGithubToken()) {
+    usersTokenInput.value = "";
+    usersTokenBox.classList.remove("hidden");
+  } else {
+    usersTokenBox.classList.add("hidden");
+  }
+
+  renderUsersFilterBar();
+  renderTrackedUsersDraft();
+  renderSocialPickerList();
+  switchUsersSubtab(initialSubtab);
+
+  usersSheet.classList.remove("hidden");
+  syncBottomNavActiveState();
+}
+
+function toggleSearchDrawer(forceState = null) {
+  closeAllSheets();
+  const shouldOpen = forceState !== null ? forceState : searchDrawer.classList.contains("hidden");
+  searchDrawer.classList.toggle("hidden", !shouldOpen);
+  syncBottomNavActiveState();
+  if (shouldOpen) {
+    searchInput.focus();
+  } else {
+    searchInput.blur();
+  }
+}
+
+/* --- MODALE AGGIORNAMENTO --- */
 
 function showInlineError(message) {
-  if (!message) {
-    modalInlineError.textContent = "";
-    modalInlineError.classList.add("hidden");
-    return;
-  }
-  modalInlineError.textContent = message;
-  modalInlineError.classList.remove("hidden");
+  modalInlineError.textContent = message || "";
+  modalInlineError.classList.toggle("hidden", !message);
+}
+
+function showUsersFilterHint(message) {
+  usersFilterHint.textContent = message || "";
+  usersFilterHint.classList.toggle("hidden", !message);
 }
 
 function showUsersModalError(message) {
-  if (!message) {
-    usersModalError.textContent = "";
-    usersModalError.classList.add("hidden");
-    return;
-  }
-  usersModalError.textContent = message;
-  usersModalError.classList.remove("hidden");
+  usersModalError.textContent = message || "";
+  usersModalError.classList.toggle("hidden", !message);
 }
 
 function prepareConfirmView() {
@@ -228,14 +595,14 @@ function prepareConfirmView() {
 
   if (isLocalMode()) {
     modalConfirmDesc.textContent =
-      "Verranno sincronizzate le watchlist selezionate da Letterboxd e ricontrollate le disponibilità streaming in Italia.";
+      "Verranno sincronizzate le watchlist da Letterboxd e verificate le disponibilità streaming in Italia.";
     githubTokenBox.classList.add("hidden");
     githubTokenSaved.classList.add("hidden");
     return;
   }
 
   modalConfirmDesc.textContent =
-    "Verrà avviato l'aggiornamento su GitHub Actions e il sito si aggiornerà automaticamente al termine (circa 1–2 minuti).";
+    "Avvia l'aggiornamento su GitHub Actions: i nuovi dati compariranno automaticamente al termine (1–2 minuti).";
 
   const savedToken = loadGithubToken();
   if (savedToken) {
@@ -249,7 +616,7 @@ function prepareConfirmView() {
 }
 
 function openModal(mode, options = {}) {
-  document.body.classList.add("modal-open");
+  closeAllSheets();
   if (appShell) appShell.inert = true;
 
   updateModal.classList.remove("hidden");
@@ -261,20 +628,13 @@ function openModal(mode, options = {}) {
   if (mode === "confirm") {
     prepareConfirmView();
     updateConfirmView.classList.remove("hidden");
-    if (!githubTokenBox.classList.contains("hidden")) {
-      githubTokenInput.focus();
-    } else {
-      updateConfirmBtn.focus();
-    }
   } else if (mode === "progress") {
     updateProgressView.classList.remove("hidden");
-    if (options.text) {
-      updateProgressText.textContent = options.text;
-    }
+    if (options.text) updateProgressText.textContent = options.text;
   } else if (mode === "feedback") {
     updateFeedbackView.classList.remove("hidden");
     updateFeedbackTitle.textContent = options.title || "Watchlist aggiornata";
-    updateFeedbackText.textContent = options.text || "Tutti i dati della pagina sono stati ricaricati.";
+    updateFeedbackText.textContent = options.text || "Tutti i dati sono stati ricaricati.";
 
     if (options.isError) {
       updateModalCard.classList.add("modal-error");
@@ -284,35 +644,28 @@ function openModal(mode, options = {}) {
       updateFeedbackIcon.className = "modal-icon modal-icon-accent";
       updateFeedbackIcon.textContent = "✓";
     }
-    updateFeedbackClose.focus();
   }
 }
 
 function closeModal() {
   if (isUpdating) return;
   updateModal.classList.add("hidden");
-  updateModalCard.classList.remove("modal-error");
   showInlineError("");
-  document.body.classList.remove("modal-open");
   if (appShell) appShell.inert = false;
-  updateBtn.focus();
 }
 
 function setUpdatingUi(running, lineText = "") {
   isUpdating = running;
-  updateBtn.disabled = running;
-  manageUsersBtn.disabled = running;
-  updateBtn.classList.toggle("is-loading", running);
-  const label = updateBtn.querySelector("span");
-  if (label) {
-    label.textContent = running ? "Aggiorno..." : "Aggiorna";
-  }
+  navUpdateBtn.disabled = running;
+  navUsersBtn.disabled = running;
+  navUpdateBtn.classList.toggle("is-loading", running);
+  updateNavLabel.textContent = running ? "Aggiorno..." : "Aggiorna";
   if (running) {
     openModal("progress", { text: lineText || "Aggiornamento in corso..." });
   }
 }
 
-/* --- MENÙ GESTIONE UTENTI (FOLLOWER / FOLLOWING) --- */
+/* --- GESTIONE UTENTI (BOZZA FINO A SALVA) --- */
 
 function getCurrentSavedExtraUsers() {
   return activeUsersData
@@ -326,41 +679,6 @@ function hasDraftUsersChanged() {
   if (current.length !== draftExtraUsers.length) return true;
   const setA = new Set(current);
   return draftExtraUsers.some((u) => !setA.has(u));
-}
-
-function openUsersModal() {
-  if (isUpdating) return;
-  draftExtraUsers = [...getCurrentSavedExtraUsers()];
-  activeSocialTab = "all";
-  socialSearchInput.value = "";
-  manualUserInput.value = "";
-  showUsersModalError("");
-
-  socialTabs.querySelectorAll(".social-tab").forEach((t) => {
-    t.classList.toggle("active", t.dataset.rel === "all");
-  });
-
-  if (!isLocalMode() && !loadGithubToken()) {
-    usersTokenInput.value = "";
-    usersTokenBox.classList.remove("hidden");
-  } else {
-    usersTokenBox.classList.add("hidden");
-  }
-
-  renderTrackedUsersDraft();
-  renderSocialPickerList();
-
-  document.body.classList.add("modal-open");
-  if (appShell) appShell.inert = true;
-  usersModal.classList.remove("hidden");
-  manualUserInput.focus();
-}
-
-function closeUsersModal() {
-  usersModal.classList.add("hidden");
-  showUsersModalError("");
-  document.body.classList.remove("modal-open");
-  if (appShell) appShell.inert = false;
 }
 
 function addDraftUser(rawUsername) {
@@ -411,10 +729,6 @@ function renderTrackedUsersDraft() {
     pill.append(label, btn);
     trackedUsersList.appendChild(pill);
   });
-
-  usersSaveBtn.textContent = hasDraftUsersChanged()
-    ? "Salva e aggiorna watchlist"
-    : "Chiudi senza modifiche";
 }
 
 function renderSocialPickerList() {
@@ -424,13 +738,12 @@ function renderSocialPickerList() {
     const note = document.createElement("div");
     note.className = "social-empty-note";
     note.textContent =
-      "Elenco follower/following non ancora sincronizzato. Puoi già aggiungere qualsiasi @username manualmente qui sopra oppure avviare un aggiornamento per importare i tuoi contatti da Letterboxd.";
+      "Contatti non ancora sincronizzati. Puoi comunque aggiungere qualsiasi username manualmente qui sopra.";
     socialUsersList.appendChild(note);
     return;
   }
 
   const q = socialSearchInput.value.trim().toLowerCase();
-
   const filtered = socialConnections.filter((person) => {
     if (activeSocialTab === "following" && !person.is_following) return false;
     if (activeSocialTab === "followers" && !person.is_follower) return false;
@@ -443,7 +756,7 @@ function renderSocialPickerList() {
   if (!filtered.length) {
     const empty = document.createElement("div");
     empty.className = "social-empty-note";
-    empty.textContent = "Nessun profilo trovato per questo filtro.";
+    empty.textContent = "Nessun contatto trovato.";
     socialUsersList.appendChild(empty);
     return;
   }
@@ -500,14 +813,59 @@ function renderSocialPickerList() {
   socialUsersList.appendChild(fragment);
 }
 
-async function saveUsersAndTriggerSync() {
-  if (!hasDraftUsersChanged()) {
-    closeUsersModal();
-    return;
+async function saveUsersSheetChanges() {
+  ensureAtLeastOneUser(draftSelectedUsers);
+  const extraUsersChanged = hasDraftUsersChanged();
+
+  if (extraUsersChanged && !isLocalMode()) {
+    let token = loadGithubToken();
+    if (!token) {
+      const typed = usersTokenInput.value.trim();
+      if (!typed) {
+        switchUsersSubtab("manage");
+        usersTokenBox.classList.remove("hidden");
+        showUsersModalError("Inserisci il tuo token GitHub per salvare e sincronizzare la lista utenti.");
+        usersTokenInput.focus();
+        return;
+      }
+      token = typed;
+      saveGithubToken(token);
+    }
   }
 
-  draftExtraUsers.forEach((u) => selectedUsers.add(u));
+  selectedUsers = new Set(draftSelectedUsers);
+  if (extraUsersChanged) {
+    const allowedAfterSave = new Set([ownerUsername, ...draftExtraUsers].filter(Boolean));
+    const previousExtra = new Set(getCurrentSavedExtraUsers());
+
+    draftExtraUsers.forEach((u) => {
+      if (!previousExtra.has(u)) {
+        selectedUsers.add(u);
+      }
+    });
+
+    for (const u of Array.from(selectedUsers)) {
+      if (!allowedAfterSave.has(u)) {
+        selectedUsers.delete(u);
+      }
+    }
+
+    if (selectedUsers.size === 0 && ownerUsername) {
+      selectedUsers.add(ownerUsername);
+    }
+  } else {
+    ensureAtLeastOneUser(selectedUsers);
+  }
+
+  userMatchMode = draftMatchMode;
   saveSelectedUsers();
+  saveMatchMode(userMatchMode);
+  refreshDynamicFiltersAndList();
+
+  if (!extraUsersChanged) {
+    closeAllSheets();
+    return;
+  }
 
   if (isLocalMode()) {
     try {
@@ -516,32 +874,18 @@ async function saveUsersAndTriggerSync() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ extra_users: draftExtraUsers })
       });
-      if (!resp.ok) {
-        throw new Error(`HTTP ${resp.status}`);
-      }
-      closeUsersModal();
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      closeAllSheets();
       await triggerLocalUpdate();
     } catch (err) {
+      switchUsersSubtab("manage");
       showUsersModalError(`Impossibile salvare la lista utenti in locale (${err.message}).`);
     }
     return;
   }
 
-  let token = loadGithubToken();
-  if (!token) {
-    const typed = usersTokenInput.value.trim();
-    if (!typed) {
-      usersTokenBox.classList.remove("hidden");
-      showUsersModalError("Inserisci il tuo token GitHub per salvare e sincronizzare la lista utenti.");
-      usersTokenInput.focus();
-      return;
-    }
-    token = typed;
-    saveGithubToken(token);
-  }
-
   const extraCopy = [...draftExtraUsers];
-  closeUsersModal();
+  closeAllSheets();
   await triggerGithubUpdate({
     update_users_list: "true",
     extra_users: extraCopy.join(",")
@@ -561,7 +905,7 @@ async function checkInitialUpdateStatus() {
       startPollingLocalStatus();
     }
   } catch {
-    // Server statico senza /api/status
+    // Server statico
   }
 }
 
@@ -574,16 +918,13 @@ function startPollingLocalStatus() {
       const status = await resp.json();
 
       if (status.running) {
-        if (status.last_line) {
-          updateProgressText.textContent = status.last_line;
-        }
+        if (status.last_line) updateProgressText.textContent = status.last_line;
         return;
       }
 
       clearInterval(pollTimer);
       pollTimer = null;
       setUpdatingUi(false);
-
       await loadData();
 
       if (status.last_exit_code === 0) {
@@ -594,8 +935,8 @@ function startPollingLocalStatus() {
         });
       } else {
         openModal("feedback", {
-          title: "Aggiornamento terminato con errore",
-          text: status.last_line || "Controlla il pannello segnalazioni o la finestra del server.",
+          title: "Aggiornamento con errore",
+          text: status.last_line || "Controlla il pannello avvisi o il server locale.",
           isError: true
         });
       }
@@ -604,8 +945,8 @@ function startPollingLocalStatus() {
       pollTimer = null;
       setUpdatingUi(false);
       openModal("feedback", {
-        title: "Connessione al server persa",
-        text: `Impossibile verificare lo stato dell'aggiornamento (${err.message}).`,
+        title: "Connessione persa",
+        text: `Impossibile verificare lo stato (${err.message}).`,
         isError: true
       });
     }
@@ -616,34 +957,21 @@ async function triggerLocalUpdate() {
   setUpdatingUi(true, "Avvio dello script di aggiornamento...");
   try {
     const resp = await fetch("/api/update", { method: "POST" });
-    if (resp.status === 404 || resp.status === 405 || resp.status === 501) {
-      setUpdatingUi(false);
-      openModal("feedback", {
-        title: "Aggiornamento diretto non attivo",
-        text: "Chiudi la vecchia finestra e riavvia la webapp con avvia_webapp.bat (che usa src/server.py).",
-        isError: true
-      });
-      return;
-    }
-    if (!resp.ok) {
-      throw new Error(`HTTP ${resp.status}`);
-    }
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     const result = await resp.json();
-    if (result.last_line) {
-      updateProgressText.textContent = result.last_line;
-    }
+    if (result.last_line) updateProgressText.textContent = result.last_line;
     startPollingLocalStatus();
   } catch (err) {
     setUpdatingUi(false);
     openModal("feedback", {
-      title: "Impossibile avviare l'aggiornamento",
-      text: `Assicurati che avvia_webapp.bat sia aperto (${err.message}).`,
+      title: "Impossibile aggiornare",
+      text: `Assicurati che il server locale sia avviato (${err.message}).`,
       isError: true
     });
   }
 }
 
-/* --- AGGIORNAMENTO ONLINE (GITHUB ACTIONS + GITHUB PAGES) --- */
+/* --- AGGIORNAMENTO ONLINE (GITHUB ACTIONS) --- */
 
 function githubHeaders(token) {
   return {
@@ -679,7 +1007,7 @@ async function fetchActiveStepName(token, runId) {
 }
 
 async function waitForPagesPublish(previousUpdatedAt) {
-  updateProgressText.textContent = "Script completato! Attendo la pubblicazione su GitHub Pages...";
+  updateProgressText.textContent = "Script completato! Attendo la pubblicazione...";
   const dataUrl = isCapacitorApp() ? REMOTE_DATA_URL : "./data.json";
 
   for (let attempt = 0; attempt < 30; attempt++) {
@@ -717,7 +1045,6 @@ async function triggerGithubUpdate(workflowInputs = null) {
     githubTokenBox.classList.remove("hidden");
     githubTokenSaved.classList.add("hidden");
     showInlineError("Inserisci il tuo token GitHub per avviare l'aggiornamento.");
-    githubTokenInput.focus();
     return;
   }
 
@@ -732,17 +1059,12 @@ async function triggerGithubUpdate(workflowInputs = null) {
     const previousRunId = existingRuns && existingRuns.length > 0 ? existingRuns[0].id : 0;
 
     const dispatchBody = { ref: branch };
-    if (workflowInputs) {
-      dispatchBody.inputs = workflowInputs;
-    }
+    if (workflowInputs) dispatchBody.inputs = workflowInputs;
 
     const dispatchUrl = `https://api.github.com/repos/${owner}/${repo}/actions/workflows/${encodeURIComponent(workflow)}/dispatches`;
     const dispatchResp = await fetch(dispatchUrl, {
       method: "POST",
-      headers: {
-        ...githubHeaders(token),
-        "Content-Type": "application/json"
-      },
+      headers: { ...githubHeaders(token), "Content-Type": "application/json" },
       body: JSON.stringify(dispatchBody)
     });
 
@@ -750,8 +1072,8 @@ async function triggerGithubUpdate(workflowInputs = null) {
       saveGithubToken("");
       setUpdatingUi(false);
       openModal("feedback", {
-        title: "Token GitHub non valido o scaduto",
-        text: "Il token salvato è stato rimosso. Riapri 'Aggiorna' e inserisci un Fine-grained token valido.",
+        title: "Token non valido o scaduto",
+        text: "Il token salvato è stato rimosso. Riapri 'Aggiorna' e inserisci un nuovo token.",
         isError: true
       });
       return;
@@ -760,28 +1082,18 @@ async function triggerGithubUpdate(workflowInputs = null) {
     if (dispatchResp.status === 403) {
       setUpdatingUi(false);
       openModal("feedback", {
-        title: "Permessi insufficienti sul token",
-        text: "Verifica su GitHub che il token abbia il permesso 'Actions: Read and write' sul repository letterTracker.",
-        isError: true
-      });
-      return;
-    }
-
-    if (dispatchResp.status === 422) {
-      setUpdatingUi(false);
-      openModal("feedback", {
-        title: "Workflow YAML da aggiornare",
-        text: "Assicurati di aver caricato su GitHub il nuovo file .github/workflows/update_watchlist.yaml con gli input extra_users.",
+        title: "Permessi insufficienti",
+        text: "Verifica su GitHub che il token abbia 'Actions: Read and write' su letterTracker.",
         isError: true
       });
       return;
     }
 
     if (!dispatchResp.ok) {
-      throw new Error(`GitHub ha risposto HTTP ${dispatchResp.status}`);
+      throw new Error(`GitHub HTTP ${dispatchResp.status}`);
     }
 
-    updateProgressText.textContent = "Richiesta accettata: in attesa dell'avvio su GitHub Actions...";
+    updateProgressText.textContent = "Richiesta inviata, attendo l'avvio...";
     let targetRun = null;
 
     for (let i = 0; i < 20; i++) {
@@ -799,8 +1111,8 @@ async function triggerGithubUpdate(workflowInputs = null) {
     if (!targetRun) {
       setUpdatingUi(false);
       openModal("feedback", {
-        title: "Workflow avviato in background",
-        text: "L'aggiornamento è stato richiesto ma sta impiegando più tempo del previsto ad avviarsi. Ricarica la pagina tra 1–2 minuti.",
+        title: "Avviato in background",
+        text: "L'aggiornamento è in coda su GitHub Actions. Riapri l'app tra 1–2 minuti.",
         isError: false
       });
       return;
@@ -813,14 +1125,12 @@ async function triggerGithubUpdate(workflowInputs = null) {
       const resp = await fetch(runUrl, { headers: githubHeaders(token), cache: "no-store" });
       if (resp.ok) {
         finalRun = await resp.json();
-        if (finalRun.status === "completed") {
-          break;
-        }
+        if (finalRun.status === "completed") break;
         if (finalRun.status === "in_progress") {
           const stepName = await fetchActiveStepName(token, targetRun.id);
           updateProgressText.textContent = stepName
             ? `In esecuzione: ${stepName}...`
-            : "Aggiornamento watchlist in corso su GitHub...";
+            : "Aggiornamento watchlist in corso...";
         } else {
           updateProgressText.textContent = "Workflow in coda su GitHub Actions...";
         }
@@ -831,8 +1141,8 @@ async function triggerGithubUpdate(workflowInputs = null) {
     if (finalRun.status !== "completed") {
       setUpdatingUi(false);
       openModal("feedback", {
-        title: "Aggiornamento ancora in corso",
-        text: "Il workflow sta impiegando più del solito su GitHub Actions. Ricarica la pagina tra un paio di minuti.",
+        title: "Ancora in esecuzione",
+        text: "Il workflow sta impiegando più del solito. Riprova tra qualche minuto.",
         isError: false
       });
       return;
@@ -841,8 +1151,8 @@ async function triggerGithubUpdate(workflowInputs = null) {
     if (finalRun.conclusion !== "success") {
       setUpdatingUi(false);
       openModal("feedback", {
-        title: "Workflow terminato con errore",
-        text: `Esito GitHub Actions: ${finalRun.conclusion || "errore"}. Controlla i log nella scheda Actions del repository.`,
+        title: "Errore su GitHub Actions",
+        text: `Esito: ${finalRun.conclusion || "errore"}. Controlla i log nella scheda Actions.`,
         isError: true
       });
       return;
@@ -852,30 +1162,24 @@ async function triggerGithubUpdate(workflowInputs = null) {
     setUpdatingUi(false);
     await loadData();
 
-    if (published) {
-      openModal("feedback", {
-        title: "Watchlist aggiornata",
-        text: "Tutti i nuovi dati sono stati pubblicati e ricaricati automaticamente.",
-        isError: false
-      });
-    } else {
-      openModal("feedback", {
-        title: "Aggiornamento completato su GitHub",
-        text: "Lo script è terminato con successo; GitHub Pages potrebbe impiegare ancora qualche secondo a propagare i dati.",
-        isError: false
-      });
-    }
+    openModal("feedback", {
+      title: published ? "Watchlist aggiornata" : "Completato su GitHub",
+      text: published
+        ? "Tutti i nuovi dati sono stati caricati automaticamente."
+        : "Lo script è terminato: i dati appariranno entro pochi secondi.",
+      isError: false
+    });
   } catch (err) {
     setUpdatingUi(false);
     openModal("feedback", {
-      title: "Errore durante l'aggiornamento",
+      title: "Errore di connessione",
       text: `Impossibile comunicare con GitHub (${err.message}).`,
       isError: true
     });
   }
 }
 
-/* --- CARICAMENTO, FILTRO UTENTI E RENDER DATI --- */
+/* --- CARICAMENTO DATI E FILTRI --- */
 
 function initUsersFromData(data) {
   ownerUsername = normalizeUsername(data.username);
@@ -912,62 +1216,67 @@ function initUsersFromData(data) {
   if (selectedUsers.size === 0) {
     activeUsersData.forEach((u) => selectedUsers.add(u.username));
   }
+  ensureAtLeastOneUser(selectedUsers);
   saveSelectedUsers();
+
+  draftSelectedUsers = new Set(selectedUsers);
+  draftMatchMode = userMatchMode;
+}
+
+function syncViewButtons() {
+  viewToggle.querySelectorAll(".segmented-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.view === activeView);
+  });
+}
+
+function syncMatchModeButtons() {
+  const showToggle = draftSelectedUsers.size > 1;
+  userMatchSection.classList.toggle("hidden", !showToggle);
+  userMatchToggle.querySelectorAll(".segmented-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.mode === draftMatchMode);
+  });
 }
 
 function renderUsersFilterBar() {
+  ensureAtLeastOneUser(draftSelectedUsers);
   usersFilterBar.innerHTML = "";
 
   if (activeUsersData.length > 1) {
-    const allSelected = selectedUsers.size === activeUsersData.length;
+    const allSelected = draftSelectedUsers.size === activeUsersData.length;
     const allBtn = document.createElement("button");
     allBtn.type = "button";
-    allBtn.className = `user-chip${allSelected ? " active" : ""}`;
+    allBtn.className = `chip-btn${allSelected ? " active" : ""}`;
     allBtn.textContent = "Tutti";
-    allBtn.title = "Seleziona tutte le watchlist attive";
     allBtn.addEventListener("click", () => {
-      activeUsersData.forEach((u) => selectedUsers.add(u.username));
-      saveSelectedUsers();
+      activeUsersData.forEach((u) => draftSelectedUsers.add(u.username));
+      showUsersFilterHint("");
       renderUsersFilterBar();
-      syncMatchModeButtons();
-      refreshDynamicFiltersAndList();
     });
     usersFilterBar.appendChild(allBtn);
   }
 
   activeUsersData.forEach((user) => {
-    const isSelected = selectedUsers.has(user.username);
+    const isSelected = draftSelectedUsers.has(user.username);
     const chip = document.createElement("button");
     chip.type = "button";
-    chip.className = `user-chip${isSelected ? " active" : ""}`;
-    chip.title = user.is_owner
-      ? `La tua watchlist (@${user.username})`
-      : `Watchlist di @${user.username} (clicca per attivare/disattivare)`;
-
-    const nameSpan = document.createElement("span");
-    nameSpan.textContent = user.is_owner ? `Tu (@${user.username})` : `@${user.username}`;
-
-    const countSpan = document.createElement("span");
-    countSpan.className = "user-chip-count";
-    countSpan.textContent = `(${user.count})`;
-
-    chip.append(nameSpan, countSpan);
+    chip.className = `chip-btn${isSelected ? " active" : ""}`;
+    chip.textContent = user.is_owner
+      ? `Tu (@${user.username}) · ${user.count}`
+      : `@${user.username} · ${user.count}`;
 
     chip.addEventListener("click", () => {
-      if (selectedUsers.has(user.username)) {
-        if (selectedUsers.size > 1) {
-          selectedUsers.delete(user.username);
-        } else if (activeUsersData.length > 1) {
-          selectedUsers.clear();
-          selectedUsers.add(activeUsersData[0].username);
+      if (draftSelectedUsers.has(user.username)) {
+        if (draftSelectedUsers.size <= 1) {
+          showUsersFilterHint("Deve rimanere selezionato almeno un utente.");
+          return;
         }
+        draftSelectedUsers.delete(user.username);
+        showUsersFilterHint("");
       } else {
-        selectedUsers.add(user.username);
+        draftSelectedUsers.add(user.username);
+        showUsersFilterHint("");
       }
-      saveSelectedUsers();
       renderUsersFilterBar();
-      syncMatchModeButtons();
-      refreshDynamicFiltersAndList();
     });
 
     usersFilterBar.appendChild(chip);
@@ -984,6 +1293,7 @@ function getItemUsers(item) {
 }
 
 function getItemsForSelectedUsers() {
+  ensureAtLeastOneUser(selectedUsers);
   if (selectedUsers.size === 0) return allItems;
   const selectedArr = Array.from(selectedUsers);
 
@@ -1005,43 +1315,36 @@ function refreshDynamicFiltersAndList() {
 async function fetchWatchlistData() {
   if (!isCapacitorApp()) {
     const response = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
-    if (!response.ok) {
-      throw new Error(`Impossibile leggere data.json (HTTP ${response.status})`);
-    }
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return await response.json();
   }
 
   try {
     const response = await fetch(`${REMOTE_DATA_URL}?t=${Date.now()}`, { cache: "no-store" });
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     try {
       localStorage.setItem(STORAGE_CACHED_DATA_KEY, JSON.stringify(data));
     } catch {
-      // Ignora quota localStorage
+      // Ignora
     }
     return data;
   } catch (remoteErr) {
     try {
       const cachedRaw = localStorage.getItem(STORAGE_CACHED_DATA_KEY);
-      if (cachedRaw) {
-        return JSON.parse(cachedRaw);
-      }
+      if (cachedRaw) return JSON.parse(cachedRaw);
     } catch {
       // Ignora
     }
     const localResp = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
-    if (localResp.ok) {
-      return await localResp.json();
-    }
+    if (localResp.ok) return await localResp.json();
     throw new Error(`Impossibile scaricare i dati (${remoteErr.message})`);
   }
 }
 
 async function loadData() {
   syncViewButtons();
+  renderSortDropdown();
   try {
     const data = await fetchWatchlistData();
     currentUpdatedAt = data.updated_at || null;
@@ -1052,22 +1355,18 @@ async function loadData() {
     renderUsersFilterBar();
     refreshDynamicFiltersAndList();
   } catch (err) {
-    setBadge("error", "Errore di caricamento");
-    metaInfo.textContent = "Impossibile caricare i dati.";
-    renderErrors([
-      {
-        code: "LOAD_ERROR",
-        stage: "webapp",
-        message: `${err.message}.`
-      }
-    ]);
+    setStatusDot("error");
+    metaInfo.textContent = "Errore di caricamento dati";
+    renderErrors([{ code: "LOAD_ERROR", stage: "app", message: err.message }]);
     renderCollection(moviesContainer, [], "Nessun film da mostrare.");
     renderCollection(seriesContainer, [], "Nessuna serie TV da mostrare.");
+    renderCollection(expiringContainer, [], "Nessun titolo in scadenza.");
+    renderCollection(allContainer, [], "Nessun titolo da mostrare.");
   }
 }
 
 function renderHeader(data) {
-  const user = data.username || "non impostato";
+  const user = data.username || "utente";
   const dateText = data.updated_at
     ? new Date(data.updated_at).toLocaleString("it-IT", {
         day: "2-digit",
@@ -1078,24 +1377,21 @@ function renderHeader(data) {
     : "mai aggiornato";
 
   const extraCount = Math.max(0, activeUsersData.length - 1);
-  const extraLabel = extraCount > 0 ? ` (+${extraCount} profili)` : "";
-  const sourceLabel = data.source === "csv_fallback" ? " · Sorgente: CSV fallback" : "";
-  metaInfo.textContent = `@${user}${extraLabel} · Aggiornato ${dateText}${sourceLabel}`;
+  const extraLabel = extraCount > 0 ? ` +${extraCount}` : "";
+  metaInfo.textContent = `@${user}${extraLabel} · Aggiornato ${dateText}`;
 
   const hasErrors = Array.isArray(data.errors) && data.errors.length > 0;
   if (data.status === "error") {
-    setBadge("error", "Errore");
+    setStatusDot("error");
   } else if (data.status === "warning" || hasErrors) {
-    setBadge("warning", "Avvisi rilevati");
+    setStatusDot("warning");
   } else {
-    setBadge("ok", "Aggiornato");
+    setStatusDot("ok");
   }
 }
 
-function setBadge(type, label) {
-  statusBadge.className = `status-pill status-${type}`;
-  const textEl = statusBadge.querySelector(".status-text");
-  if (textEl) textEl.textContent = label;
+function setStatusDot(type) {
+  statusDot.className = `status-dot status-${type}`;
 }
 
 function renderErrors(errors) {
@@ -1148,18 +1444,7 @@ function getExpiringSummary(item) {
       })
     : null;
 
-  const details = expPlatforms.map((p) => {
-    if (typeof p.expires_on === "number" && p.expires_on > 0) {
-      const d = new Date(p.expires_on * 1000).toLocaleDateString("it-IT");
-      return `${p.name} (scade il ${d})`;
-    }
-    return `${p.name} (in scadenza)`;
-  });
-
-  return {
-    shortDate,
-    tooltip: `In scadenza su ${details.join(", ")}`
-  };
+  return { shortDate };
 }
 
 function hasGenre(item, genre) {
@@ -1196,23 +1481,21 @@ function updateFilterCounts(baseItems) {
     unavailable: baseItems.filter((m) => !m.platforms || m.platforms.length === 0).length
   };
 
-  const labels = {
-    all: "Tutti",
-    available: "Disponibili",
-    expiring: "In scadenza",
-    netflix: "Netflix",
-    prime: "Prime Video",
-    disney: "Disney+",
-    unavailable: "Non disponibili"
-  };
-
-  filterBar.querySelectorAll(".filter-btn").forEach((btn) => {
+  filterBar.querySelectorAll(".chip-btn").forEach((btn) => {
     const key = btn.dataset.filter;
-    btn.textContent = `${labels[key]} (${counts[key] ?? 0})`;
+    btn.textContent = `${PLATFORM_LABELS[key]} (${counts[key] ?? 0})`;
   });
 }
 
-function populateGenreFilter(itemsForGenres) {
+function renderSortDropdown() {
+  setupCustomSelect(sortDropdownEl, SORT_OPTIONS, activeSort, (val) => {
+    activeSort = val;
+    renderSortDropdown();
+    applyFilters(getItemsForSelectedUsers(), { refreshGenres: false });
+  });
+}
+
+function populateGenreDropdown(itemsForGenres) {
   const genreCounts = new Map();
   itemsForGenres.forEach((item) => {
     if (!Array.isArray(item.genres)) return;
@@ -1221,41 +1504,35 @@ function populateGenreFilter(itemsForGenres) {
     });
   });
 
+  if (activeGenre !== "all" && !genreCounts.has(activeGenre)) {
+    activeGenre = "all";
+  }
+
   const sortedGenres = Array.from(genreCounts.keys()).sort((a, b) =>
     a.localeCompare(b, "it", { sensitivity: "base" })
   );
 
-  genreFilter.innerHTML = "";
-  const defaultOpt = document.createElement("option");
-  defaultOpt.value = "all";
-  defaultOpt.textContent = "Tutti i generi";
-  genreFilter.appendChild(defaultOpt);
+  const options = [
+    { value: "all", label: "Tutti i generi" },
+    ...sortedGenres.map((g) => ({ value: g, label: `${g} (${genreCounts.get(g)})` }))
+  ];
 
-  sortedGenres.forEach((genre) => {
-    const opt = document.createElement("option");
-    opt.value = genre;
-    opt.textContent = `${genre} (${genreCounts.get(genre)})`;
-    genreFilter.appendChild(opt);
+  setupCustomSelect(genreDropdownEl, options, activeGenre, (val) => {
+    activeGenre = val;
+    populateGenreDropdown(itemsForGenres);
+    applyFilters(getItemsForSelectedUsers(), { refreshGenres: false });
   });
-
-  genreFilter.value = genreCounts.has(activeGenre) ? activeGenre : "all";
-  activeGenre = genreFilter.value;
 }
 
 function sortItems(items) {
-  if (activeSort === "default") {
-    return items;
-  }
-
+  if (activeSort === "default") return items;
   const sorted = [...items];
 
   if (activeSort === "alpha-asc" || activeSort === "alpha-desc") {
     const dir = activeSort === "alpha-asc" ? 1 : -1;
-    sorted.sort((a, b) => {
-      const titleA = (a.title || "").trim();
-      const titleB = (b.title || "").trim();
-      return dir * titleA.localeCompare(titleB, "it", { sensitivity: "base" });
-    });
+    sorted.sort((a, b) =>
+      dir * (a.title || "").trim().localeCompare((b.title || "").trim(), "it", { sensitivity: "base" })
+    );
     return sorted;
   }
 
@@ -1288,6 +1565,127 @@ function sortItems(items) {
   return sorted;
 }
 
+function renderActiveFiltersStrip() {
+  activeFiltersStrip.innerHTML = "";
+  const pills = [];
+
+  const q = searchInput.value.trim();
+  if (q) {
+    pills.push({
+      label: `"${q}"`,
+      clear: () => {
+        searchInput.value = "";
+        applyFilters();
+      }
+    });
+  }
+
+  if (activeFilter !== "all") {
+    pills.push({
+      label: PLATFORM_LABELS[activeFilter] || activeFilter,
+      clear: () => {
+        activeFilter = "all";
+        filterBar.querySelectorAll(".chip-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.filter === "all");
+        });
+        applyFilters();
+      }
+    });
+  }
+
+  if (activeGenre !== "all") {
+    pills.push({
+      label: activeGenre,
+      clear: () => {
+        activeGenre = "all";
+        applyFilters();
+      }
+    });
+  }
+
+  if (activeSort !== "default") {
+    const sortObj = SORT_OPTIONS.find((s) => s.value === activeSort);
+    pills.push({
+      label: sortObj ? sortObj.label : activeSort,
+      clear: () => {
+        activeSort = "default";
+        renderSortDropdown();
+        applyFilters(getItemsForSelectedUsers(), { refreshGenres: false });
+      }
+    });
+  }
+
+  if (activeUsersData.length > 1 && selectedUsers.size < activeUsersData.length) {
+    const names = Array.from(selectedUsers).map((u) => (u === ownerUsername ? "Tu" : `@${u}`));
+    const modeTag = selectedUsers.size > 1 && userMatchMode === "intersection" ? " (in comune)" : "";
+    pills.push({
+      label: `${names.join(", ")}${modeTag}`,
+      clear: () => {
+        activeUsersData.forEach((u) => selectedUsers.add(u.username));
+        ensureAtLeastOneUser(selectedUsers);
+        draftSelectedUsers = new Set(selectedUsers);
+        saveSelectedUsers();
+        renderUsersFilterBar();
+        refreshDynamicFiltersAndList();
+      }
+    });
+  }
+
+  if (!pills.length) {
+    activeFiltersStrip.classList.add("hidden");
+    syncBottomNavActiveState();
+    return;
+  }
+
+  pills.forEach((p) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "active-pill";
+    btn.innerHTML = `<span>${escapeHtml(p.label)}</span><span>×</span>`;
+    btn.addEventListener("click", p.clear);
+    activeFiltersStrip.appendChild(btn);
+  });
+
+  if (pills.length > 1) {
+    const resetAll = document.createElement("button");
+    resetAll.type = "button";
+    resetAll.className = "active-pill active-pill-reset";
+    resetAll.textContent = "Azzera tutto";
+    resetAll.addEventListener("click", resetAllFilters);
+    activeFiltersStrip.appendChild(resetAll);
+  }
+
+  activeFiltersStrip.classList.remove("hidden");
+  syncBottomNavActiveState();
+}
+
+function escapeHtml(text) {
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function resetAllFilters() {
+  activeFilter = "all";
+  activeGenre = "all";
+  activeSort = "default";
+  searchInput.value = "";
+  filterBar.querySelectorAll(".chip-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.filter === "all");
+  });
+  renderSortDropdown();
+  if (activeUsersData.length > 0) {
+    activeUsersData.forEach((u) => selectedUsers.add(u.username));
+    ensureAtLeastOneUser(selectedUsers);
+    draftSelectedUsers = new Set(selectedUsers);
+    saveSelectedUsers();
+    renderUsersFilterBar();
+  }
+  refreshDynamicFiltersAndList();
+}
+
 function applyFilters(baseItems = getItemsForSelectedUsers(), options = {}) {
   const { refreshGenres = true } = options;
   const query = searchInput.value.trim().toLowerCase();
@@ -1298,54 +1696,48 @@ function applyFilters(baseItems = getItemsForSelectedUsers(), options = {}) {
   );
 
   if (refreshGenres) {
-    populateGenreFilter(preGenreItems);
+    populateGenreDropdown(preGenreItems);
   }
 
   const filtered = preGenreItems.filter((item) => {
-    if (activeGenre !== "all" && !hasGenre(item, activeGenre)) {
-      return false;
-    }
+    if (activeGenre !== "all" && !hasGenre(item, activeGenre)) return false;
     return true;
   });
 
-  const totalMovies = baseItems.filter((item) => !isTvSeries(item)).length;
-  const totalSeries = baseItems.filter((item) => isTvSeries(item)).length;
+  const filteredAll = sortItems(filtered);
+  const filteredMovies = filteredAll.filter((item) => !isTvSeries(item));
+  const filteredSeries = filteredAll.filter((item) => isTvSeries(item));
+  const filteredExpiring = filteredAll.filter((item) => isExpiring(item));
 
-  const filteredMovies = sortItems(filtered.filter((item) => !isTvSeries(item)));
-  const filteredSeries = sortItems(filtered.filter((item) => isTvSeries(item)));
+  const totalExpiringAny = baseItems.filter((item) => isExpiring(item)).length;
+  expiringTabDot.classList.toggle("hidden", totalExpiringAny === 0);
 
-  counter.textContent = `${filtered.length} di ${baseItems.length} titoli`;
-  moviesCount.textContent = `${filteredMovies.length} di ${totalMovies}`;
-  seriesCount.textContent = `${filteredSeries.length} di ${totalSeries}`;
+  tabCountMovies.textContent = String(filteredMovies.length);
+  tabCountSeries.textContent = String(filteredSeries.length);
+  tabCountAll.textContent = String(filteredAll.length);
+  counter.textContent = `${filteredAll.length} di ${baseItems.length} titoli`;
 
   const emptyCommonHint =
     selectedUsers.size > 1 && userMatchMode === "intersection"
-      ? "Nessun titolo in comune trovato per i profili e i filtri selezionati."
+      ? "Nessun titolo in comune per i profili e i filtri selezionati."
       : null;
 
-  renderCollection(
-    moviesContainer,
-    filteredMovies,
-    emptyCommonHint || (totalMovies === 0 ? "Nessun film in watchlist." : "Nessun film corrisponde ai filtri selezionati.")
-  );
-  renderCollection(
-    seriesContainer,
-    filteredSeries,
-    emptyCommonHint || (totalSeries === 0 ? "Nessuna serie TV in watchlist." : "Nessuna serie TV corrisponde ai filtri selezionati.")
-  );
+  renderCollection(moviesContainer, filteredMovies, emptyCommonHint || "Nessun film trovato.");
+  renderCollection(seriesContainer, filteredSeries, emptyCommonHint || "Nessuna serie TV trovata.");
+  renderCollection(expiringContainer, filteredExpiring, "Nessun titolo in scadenza al momento.");
+  renderCollection(allContainer, filteredAll, emptyCommonHint || "Nessun titolo trovato.");
+
+  renderActiveFiltersStrip();
 }
 
-function formatRuntime(minutes, compactOnly = false) {
-  if (typeof minutes !== "number" || minutes <= 0) {
-    return "—";
-  }
-  if (minutes < 60) {
-    return `${minutes}m`;
-  }
+/* --- RENDER SCHEDE --- */
+
+function formatRuntime(minutes) {
+  if (typeof minutes !== "number" || minutes <= 0) return "—";
+  if (minutes < 60) return `${minutes}m`;
   const h = Math.floor(minutes / 60);
   const m = minutes % 60;
-  const compact = m > 0 ? `${h}h ${m}m` : `${h}h`;
-  return compactOnly ? compact : `${compact} (${minutes} min)`;
+  return m > 0 ? `${h}h ${m}m` : `${h}h`;
 }
 
 function buildUsersBadgesRow(item) {
@@ -1382,7 +1774,7 @@ function buildPosterElement(item, includeOverlays = false) {
     const img = document.createElement("img");
     img.className = "poster-img";
     img.src = item.poster_url;
-    img.alt = `Locandina di ${item.title || "titolo"}`;
+    img.alt = item.title || "Locandina";
     img.loading = "lazy";
     img.decoding = "async";
     img.addEventListener("error", () => {
@@ -1405,20 +1797,14 @@ function buildPosterElement(item, includeOverlays = false) {
       if (expSummary) {
         const expBadge = document.createElement("div");
         expBadge.className = "poster-expiring-overlay";
-        expBadge.textContent = "In scadenza";
-        expBadge.title = expSummary.tooltip;
+        expBadge.textContent = expSummary.shortDate || "Scade";
         overlays.appendChild(expBadge);
       }
 
       if (hasRating) {
         const badge = document.createElement("div");
         badge.className = "poster-rating-overlay";
-        const star = document.createElement("span");
-        star.className = "rating-star";
-        star.textContent = "★";
-        const val = document.createElement("span");
-        val.textContent = item.rating.toFixed(1);
-        badge.append(star, val);
+        badge.innerHTML = `<span class="rating-star">★</span><span>${item.rating.toFixed(1)}</span>`;
         overlays.appendChild(badge);
       }
 
@@ -1442,19 +1828,11 @@ function appendPlatforms(container, item, compact = false) {
         el.rel = "noopener noreferrer";
       }
 
-      if (p.source === "motn_only") {
-        el.title = "Recuperato da Streaming Availability (non ancora segnalato su TMDB)";
-      } else if (p.verified) {
-        el.title = "Doppia verifica (TMDB + Streaming Availability)";
-      } else {
-        el.title = "Solo TMDB";
-      }
-
       const nameSpan = document.createElement("span");
       nameSpan.textContent = compact && p.id === "prime" ? "Prime" : p.name;
       el.appendChild(nameSpan);
 
-      if (p.verified) {
+      if (p.verified && !compact) {
         const tick = document.createElement("span");
         tick.className = "platform-tag";
         tick.textContent = "✓";
@@ -1464,12 +1842,9 @@ function appendPlatforms(container, item, compact = false) {
       if (p.expires_soon && !compact) {
         const exp = document.createElement("span");
         exp.className = "expiring-tag";
-        if (p.expires_on) {
-          const d = new Date(p.expires_on * 1000).toLocaleDateString("it-IT");
-          exp.textContent = `scade ${d}`;
-        } else {
-          exp.textContent = "in scadenza";
-        }
+        exp.textContent = p.expires_on
+          ? new Date(p.expires_on * 1000).toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit" })
+          : "scade";
         el.appendChild(exp);
       }
 
@@ -1487,16 +1862,9 @@ function appendPlatforms(container, item, compact = false) {
 function attachCardClick(el, url) {
   if (!url) return;
   el.classList.add("clickable");
-  el.tabIndex = 0;
   el.addEventListener("click", (event) => {
     if (event.target.closest("a")) return;
-    if (window.getSelection && window.getSelection().toString().length > 0) return;
     window.open(url, "_blank", "noopener,noreferrer");
-  });
-  el.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" && !event.target.closest("a")) {
-      window.open(url, "_blank", "noopener,noreferrer");
-    }
   });
 }
 
@@ -1506,7 +1874,6 @@ function buildListCard(item) {
   attachCardClick(card, item.letterboxd_url);
 
   const poster = buildPosterElement(item, false);
-
   const main = document.createElement("div");
   main.className = "card-main";
 
@@ -1529,10 +1896,7 @@ function buildListCard(item) {
   if (expSummary) {
     const banner = document.createElement("span");
     banner.className = "expiring-banner";
-    banner.textContent = expSummary.shortDate
-      ? `In scadenza · ${expSummary.shortDate}`
-      : "In scadenza";
-    banner.title = expSummary.tooltip;
+    banner.textContent = expSummary.shortDate ? `Scade ${expSummary.shortDate}` : "In scadenza";
     titleRow.appendChild(banner);
   }
 
@@ -1542,16 +1906,7 @@ function buildListCard(item) {
   const ratingItem = document.createElement("span");
   ratingItem.className = "meta-item";
   if (typeof item.rating === "number" && item.rating > 0) {
-    const star = document.createElement("span");
-    star.className = "rating-star";
-    star.textContent = "★";
-    const val = document.createElement("span");
-    val.className = "rating-value";
-    val.textContent = item.rating.toFixed(1);
-    ratingItem.title = item.vote_count
-      ? `Media Letterboxd: ${item.rating.toFixed(2)}/5 (${item.vote_count.toLocaleString("it-IT")} voti)`
-      : `Media Letterboxd: ${item.rating.toFixed(2)}/5`;
-    ratingItem.append(star, val);
+    ratingItem.innerHTML = `<span class="rating-star">★</span><span class="rating-value">${item.rating.toFixed(1)}</span>`;
   } else {
     ratingItem.classList.add("meta-item-muted");
     ratingItem.textContent = "—";
@@ -1560,7 +1915,7 @@ function buildListCard(item) {
 
   const runtimeItem = document.createElement("span");
   runtimeItem.className = "meta-item meta-item-muted";
-  runtimeItem.textContent = formatRuntime(item.runtime_minutes, false);
+  runtimeItem.textContent = formatRuntime(item.runtime_minutes);
   metaRow.appendChild(runtimeItem);
 
   main.append(titleRow, metaRow);
@@ -1568,7 +1923,7 @@ function buildListCard(item) {
   if (Array.isArray(item.genres) && item.genres.length > 0) {
     const genresWrap = document.createElement("div");
     genresWrap.className = "genre-chips";
-    item.genres.forEach((g) => {
+    item.genres.slice(0, 3).forEach((g) => {
       const chip = document.createElement("span");
       chip.className = "genre-chip";
       chip.textContent = g;
@@ -1578,15 +1933,14 @@ function buildListCard(item) {
   }
 
   const usersRow = buildUsersBadgesRow(item);
-  if (usersRow) {
-    main.appendChild(usersRow);
-  }
+  if (usersRow) main.appendChild(usersRow);
 
   const platformsWrap = document.createElement("div");
   platformsWrap.className = "card-platforms";
   appendPlatforms(platformsWrap, item, false);
+  main.appendChild(platformsWrap);
 
-  card.append(poster, main, platformsWrap);
+  card.append(poster, main);
   return card;
 }
 
@@ -1596,7 +1950,6 @@ function buildGridCard(item) {
   attachCardClick(card, item.letterboxd_url);
 
   const poster = buildPosterElement(item, true);
-
   const body = document.createElement("div");
   body.className = "poster-card-body";
 
@@ -1606,37 +1959,18 @@ function buildGridCard(item) {
 
   const subParts = [];
   if (item.year) subParts.push(String(item.year));
-  const dur = formatRuntime(item.runtime_minutes, true);
+  const dur = formatRuntime(item.runtime_minutes);
   if (dur !== "—") subParts.push(dur);
-  if (!(typeof item.rating === "number" && item.rating > 0)) {
-    subParts.push("Voto —");
-  }
 
   const sub = document.createElement("div");
   sub.className = "poster-card-sub";
   sub.textContent = subParts.join(" · ") || "—";
 
-  body.append(title, sub);
-
-  if (Array.isArray(item.genres) && item.genres.length > 0) {
-    const genres = document.createElement("div");
-    genres.className = "poster-card-genres";
-    const genresText = item.genres.join(" · ");
-    genres.textContent = genresText;
-    genres.title = genresText;
-    body.appendChild(genres);
-  }
-
-  const usersRow = buildUsersBadgesRow(item);
-  if (usersRow) {
-    body.appendChild(usersRow);
-  }
-
   const platformsWrap = document.createElement("div");
   platformsWrap.className = "poster-card-platforms";
   appendPlatforms(platformsWrap, item, true);
 
-  body.appendChild(platformsWrap);
+  body.append(title, sub, platformsWrap);
   card.append(poster, body);
   return card;
 }
@@ -1662,45 +1996,133 @@ function renderCollection(container, items, emptyMessage) {
 
 /* --- EVENTI --- */
 
-manageUsersBtn.addEventListener("click", openUsersModal);
-addUserInlineBtn.addEventListener("click", openUsersModal);
-usersModalCloseX.addEventListener("click", closeUsersModal);
-usersCancelBtn.addEventListener("click", closeUsersModal);
-usersSaveBtn.addEventListener("click", saveUsersAndTriggerSync);
+topTabs.addEventListener("click", (e) => {
+  const btn = e.target.closest(".tab-btn");
+  if (!btn) return;
+  setActiveTab(parseInt(btn.dataset.tab, 10));
+});
 
-manualUserForm.addEventListener("submit", (event) => {
-  event.preventDefault();
+window.addEventListener("resize", updateTabIndicator);
+
+bottomNav.addEventListener("click", (e) => {
+  const btn = e.target.closest(".bottom-nav-btn");
+  if (!btn) return;
+  const action = btn.dataset.action;
+
+  if (action === "catalog") {
+    const hadOverlay =
+      !filtersSheet.classList.contains("hidden") ||
+      !usersSheet.classList.contains("hidden") ||
+      !searchDrawer.classList.contains("hidden");
+    closeAllSheets();
+    searchDrawer.classList.add("hidden");
+    syncBottomNavActiveState();
+    if (!hadOverlay && tabPanes[activeTabIndex]) {
+      tabPanes[activeTabIndex].scrollTo({ top: 0, behavior: "smooth" });
+    }
+  } else if (action === "search") {
+    toggleSearchDrawer();
+  } else if (action === "update") {
+    if (!isUpdating) openModal("confirm");
+  } else if (action === "filters") {
+    if (filtersSheet.classList.contains("hidden")) {
+      openFiltersSheet();
+    } else {
+      closeAllSheets();
+    }
+  } else if (action === "users") {
+    if (usersSheet.classList.contains("hidden")) {
+      openUsersSheet("filter");
+    } else {
+      closeAllSheets();
+    }
+  }
+});
+
+searchInput.addEventListener("input", () => applyFilters());
+searchClear.addEventListener("click", () => {
+  searchInput.value = "";
+  applyFilters();
+  searchInput.focus();
+});
+searchCloseBtn.addEventListener("click", () => toggleSearchDrawer(false));
+
+filtersSheetClose.addEventListener("click", closeAllSheets);
+filtersApplyBtn.addEventListener("click", closeAllSheets);
+filtersResetBtn.addEventListener("click", () => {
+  activeFilter = "all";
+  activeGenre = "all";
+  activeSort = "default";
+  filterBar.querySelectorAll(".chip-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.filter === "all");
+  });
+  renderSortDropdown();
+  applyFilters();
+});
+
+filtersSheet.addEventListener("click", (e) => {
+  if (e.target === filtersSheet) closeAllSheets();
+  if (!e.target.closest(".custom-select")) closeAllDropdowns();
+});
+
+usersSheet.addEventListener("click", (e) => {
+  if (e.target === usersSheet) closeAllSheets();
+});
+
+usersSheetClose.addEventListener("click", closeAllSheets);
+usersCancelBtn.addEventListener("click", closeAllSheets);
+usersSaveBtn.addEventListener("click", saveUsersSheetChanges);
+
+usersSubtabs.addEventListener("click", (e) => {
+  const btn = e.target.closest(".sheet-subtab");
+  if (!btn) return;
+  switchUsersSubtab(btn.dataset.panel);
+});
+
+manualUserForm.addEventListener("submit", (e) => {
+  e.preventDefault();
   const val = manualUserInput.value.trim();
   if (!val) return;
   addDraftUser(val);
   manualUserInput.value = "";
-  manualUserInput.focus();
 });
 
-socialTabs.addEventListener("click", (event) => {
-  const tab = event.target.closest(".social-tab");
-  if (!tab) return;
-  activeSocialTab = tab.dataset.rel;
-  socialTabs.querySelectorAll(".social-tab").forEach((t) => {
-    t.classList.toggle("active", t === tab);
+socialTabs.addEventListener("click", (e) => {
+  const btn = e.target.closest(".segmented-btn");
+  if (!btn) return;
+  activeSocialTab = btn.dataset.rel;
+  socialTabs.querySelectorAll(".segmented-btn").forEach((b) => {
+    b.classList.toggle("active", b === btn);
   });
   renderSocialPickerList();
 });
 
 socialSearchInput.addEventListener("input", renderSocialPickerList);
 
-userMatchToggle.addEventListener("click", (event) => {
-  const btn = event.target.closest(".match-btn");
+userMatchToggle.addEventListener("click", (e) => {
+  const btn = e.target.closest(".segmented-btn");
   if (!btn) return;
-  userMatchMode = btn.dataset.mode === "intersection" ? "intersection" : "union";
-  saveMatchMode(userMatchMode);
+  draftMatchMode = btn.dataset.mode === "intersection" ? "intersection" : "union";
   syncMatchModeButtons();
-  refreshDynamicFiltersAndList();
 });
 
-updateBtn.addEventListener("click", () => {
-  if (isUpdating) return;
-  openModal("confirm");
+filterBar.addEventListener("click", (e) => {
+  const btn = e.target.closest(".chip-btn");
+  if (!btn) return;
+  activeFilter = btn.dataset.filter;
+  filterBar.querySelectorAll(".chip-btn").forEach((b) => {
+    b.classList.toggle("active", b === btn);
+  });
+  applyFilters();
+});
+
+viewToggle.addEventListener("click", (e) => {
+  const btn = e.target.closest(".segmented-btn");
+  if (!btn) return;
+  activeView = btn.dataset.view;
+  saveView(activeView);
+  syncViewButtons();
+  applyFilters(getItemsForSelectedUsers(), { refreshGenres: false });
 });
 
 updateCancelBtn.addEventListener("click", closeModal);
@@ -1714,9 +2136,9 @@ githubTokenChange.addEventListener("click", () => {
   githubTokenInput.focus();
 });
 
-githubTokenInput.addEventListener("keydown", (event) => {
-  if (event.key === "Enter") {
-    event.preventDefault();
+githubTokenInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
     updateConfirmBtn.click();
   }
 });
@@ -1729,55 +2151,18 @@ updateConfirmBtn.addEventListener("click", () => {
   }
 });
 
-filterBar.addEventListener("click", (event) => {
-  const btn = event.target.closest(".filter-btn");
-  if (!btn) return;
-  activeFilter = btn.dataset.filter;
-  filterBar.querySelectorAll(".filter-btn").forEach((b) => {
-    b.classList.toggle("active", b === btn);
-  });
-  applyFilters();
-});
+/* --- AVVIO --- */
 
-sortBar.addEventListener("click", (event) => {
-  const btn = event.target.closest(".sort-btn");
-  if (!btn) return;
-  activeSort = btn.dataset.sort;
-  sortBar.querySelectorAll(".sort-btn").forEach((b) => {
-    b.classList.toggle("active", b === btn);
-  });
-  applyFilters(getItemsForSelectedUsers(), { refreshGenres: false });
-});
-
-viewToggle.addEventListener("click", (event) => {
-  const btn = event.target.closest(".view-btn");
-  if (!btn) return;
-  activeView = btn.dataset.view;
-  saveView(activeView);
-  syncViewButtons();
-  applyFilters(getItemsForSelectedUsers(), { refreshGenres: false });
-});
-
-genreFilter.addEventListener("change", (event) => {
-  activeGenre = event.target.value;
-  applyFilters(getItemsForSelectedUsers(), { refreshGenres: false });
-});
-
-searchInput.addEventListener("input", () => applyFilters());
-
-searchClear.addEventListener("click", () => {
-  searchInput.value = "";
-  applyFilters();
-  searchInput.focus();
-});
-
+initTabSwipe();
+setActiveTab(activeTabIndex, { animate: false });
+requestScreenWakeLock();
 loadData();
 checkInitialUpdateStatus();
 
 if ("serviceWorker" in navigator && !isCapacitorApp()) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js").catch(() => {
-      // Ignora errori se aperto da file:// senza server
+      // Ignora
     });
   });
 }
