@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T18:44:45+00:00",
+  "updated_at": "2026-12-07T18:46:01+00:00",
   "full_sync_at": "2026-12-07T18:06:39+00:00",
   "sync_mode": "targeted",
   "username": "Daniele_28",
@@ -8,7 +8,7 @@
       "username": "daniele_28",
       "display_name": "Daniele_28",
       "is_owner": true,
-      "count": 140
+      "count": 141
     },
     {
       "username": "chri__",
@@ -47,6 +47,27 @@
   "status": "ok",
   "errors": [],
   "movies": [
+    {
+      "slug": "crime-novel",
+      "title": "Crime Novel",
+      "year": 2005,
+      "runtime_minutes": 152,
+      "tmdb_id": 14375,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/crime-novel/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/jd06ZOSBpjfKEthqli5O2urO0nm.jpg",
+      "rating": 3.6,
+      "vote_count": 7383,
+      "users": [
+        "daniele_28"
+      ],
+      "genres": [
+        "Crime",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true
+    },
     {
       "slug": "rocky",
       "title": "Rocky",

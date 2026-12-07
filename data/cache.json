@@ -1978,5 +1978,18 @@
     "letterboxd_url": "https://letterboxd.com/film/rocky/",
     "details_fetched": true,
     "rating_fetched": true
+  },
+  "crime-novel": {
+    "title": "Crime Novel",
+    "year": 2005,
+    "runtime_minutes": 152,
+    "tmdb_id": 14375,
+    "tmdb_type": "movie",
+    "letterboxd_rating": 3.6,
+    "letterboxd_vote_count": 7383,
+    "letterboxd_poster": "https://a.ltrbxd.com/resized/film-poster/4/3/1/4/1/43141-romanzo-criminale-0-600-0-900-crop.jpg?v=8238ce617a",
+    "letterboxd_url": "https://letterboxd.com/film/crime-novel/",
+    "details_fetched": true,
+    "rating_fetched": true
   }
 }
