@@ -194,8 +194,24 @@ function isCapacitorApp() {
 
 function getCapacitorHttpPlugin() {
   if (!isCapacitorApp()) return null;
-  const plugin = window.Capacitor?.Plugins?.CapacitorHttp;
-  return plugin && typeof plugin.get === "function" ? plugin : null;
+  const cap = window.Capacitor;
+  if (typeof cap.isPluginAvailable === "function" && !cap.isPluginAvailable("CapacitorHttp")) {
+    return null;
+  }
+  const plugin = cap.Plugins?.CapacitorHttp;
+  return plugin && (typeof plugin.get === "function" || typeof plugin.request === "function")
+    ? plugin
+    : null;
+}
+
+function getLetterboxdBrowserPlugin() {
+  if (!isCapacitorApp()) return null;
+  const plugin = window.Capacitor?.Plugins?.LetterboxdBrowser;
+  return plugin && typeof plugin.fetchHtml === "function" ? plugin : null;
+}
+
+function hasNativeLetterboxdAccess() {
+  return Boolean(getLetterboxdBrowserPlugin() || getCapacitorHttpPlugin());
 }
 
 function isLocalMode() {
@@ -340,38 +356,102 @@ function ensureAtLeastOneUser(targetSet) {
   }
 }
 
-/* --- HTTP NATIVO ANDROID (BYPASS CORS PER LETTERBOXD) --- */
+/* --- HTTP NATIVO ANDROID (BYPASS CORS E CLOUDFLARE PER LETTERBOXD) --- */
 
-async function nativeHttpGet(url) {
-  const httpPlugin = getCapacitorHttpPlugin();
-  if (!httpPlugin) {
-    return { ok: false, status: 0, text: "" };
+async function nativeBrowserGet(url, options = {}) {
+  const browserPlugin = getLetterboxdBrowserPlugin();
+  if (!browserPlugin) {
+    return { ok: false, status: 0, blocked: false, text: "", error: "browser_plugin_non_disponibile" };
   }
   try {
-    const response = await httpPlugin.get({
+    const res = await browserPlugin.fetchHtml({
       url,
-      headers: {
-        "User-Agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36",
-        Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        "Accept-Language": "it-IT,it;q=0.9,en-US;q=0.8,en;q=0.7"
-      },
-      connectTimeout: 10000,
-      readTimeout: 12000
+      waitSelector: options.waitSelector || "",
+      timeoutMs: options.timeoutMs || 12000
     });
-    const text = typeof response.data === "string" ? response.data : "";
-    const isBlocked =
-      response.status === 403 ||
-      response.status === 503 ||
-      /Just a moment|cf-browser-verification|challenge-platform/i.test(text);
+    const text = typeof res?.html === "string" ? res.html : "";
+    const status = Number(res?.status) || 0;
+    const blocked = Boolean(res?.blocked);
     return {
-      ok: response.status >= 200 && response.status < 300 && !isBlocked,
-      status: response.status || 0,
-      blocked: isBlocked,
-      text
+      ok: Boolean(res?.ok) && !blocked && text.length > 0,
+      status,
+      blocked,
+      text,
+      error: res?.error || ""
     };
-  } catch {
-    return { ok: false, status: 0, blocked: false, text: "" };
+  } catch (err) {
+    return { ok: false, status: 0, blocked: false, text: "", error: err?.message || "errore_browser" };
   }
+}
+
+async function nativeHttpGet(url, extraHeaders = {}, options = {}) {
+  if (options.preferBrowser && getLetterboxdBrowserPlugin()) {
+    return await nativeBrowserGet(url, options);
+  }
+
+  const httpPlugin = getCapacitorHttpPlugin();
+  let httpResult = { ok: false, status: 0, blocked: false, text: "", error: "plugin_non_disponibile" };
+
+  if (httpPlugin) {
+    try {
+      const reqOptions = {
+        url,
+        responseType: "text",
+        headers: {
+          "User-Agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36",
+          Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+          "Accept-Language": "it-IT,it;q=0.9,en-US;q=0.8,en;q=0.7",
+          ...extraHeaders
+        },
+        connectTimeout: 10000,
+        readTimeout: 12000
+      };
+      const response =
+        typeof httpPlugin.get === "function"
+          ? await httpPlugin.get(reqOptions)
+          : await httpPlugin.request({ ...reqOptions, method: "GET" });
+
+      const text =
+        typeof response.data === "string"
+          ? response.data
+          : response.data != null
+            ? String(response.data)
+            : "";
+      const status = Number(response.status) || 0;
+      const isBlocked =
+        status === 403 ||
+        status === 429 ||
+        status === 503 ||
+        /Just a moment|cf-browser-verification|challenge-platform|Attention Required/i.test(text);
+      httpResult = {
+        ok: status >= 200 && status < 300 && !isBlocked,
+        status,
+        blocked: isBlocked,
+        text,
+        error: ""
+      };
+    } catch (err) {
+      httpResult = {
+        ok: false,
+        status: 0,
+        blocked: false,
+        text: "",
+        error: err?.message || "errore_rete"
+      };
+    }
+  }
+
+  if (httpResult.ok) return httpResult;
+
+  // Fallback automatico tramite WebView Chromium invisibile se Cloudflare blocca CapacitorHttp
+  if (getLetterboxdBrowserPlugin()) {
+    const browserRes = await nativeBrowserGet(url, options);
+    if (browserRes.ok || !httpResult.status) {
+      return browserRes;
+    }
+  }
+
+  return httpResult;
 }
 
 /* --- SCHERMO SEMPRE ATTIVO --- */
@@ -572,8 +652,17 @@ function setupCustomSelect(dropdownEl, options, currentValue, onSelect) {
 /* --- SUGGERIMENTO AUTOMATICO UTENTI ESISTENTI (LETTERBOXD) --- */
 
 function hideUserSuggestions() {
+  if (!userSuggestionsMenu) return;
   userSuggestionsMenu.classList.add("hidden");
   userSuggestionsMenu.innerHTML = "";
+}
+
+function scrollUserAutocompleteIntoView() {
+  const wrap = manualUserInput?.closest(".user-autocomplete-wrap");
+  if (!wrap) return;
+  requestAnimationFrame(() => {
+    wrap.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 }
 
 function parseLetterboxdMemberSearchHtml(html) {
@@ -581,46 +670,86 @@ function parseLetterboxdMemberSearchHtml(html) {
   const results = [];
   const seen = new Set();
 
-  const anchors = doc.querySelectorAll(
-    "li.search-result a.name, .person-summary a.name, .table-person a.name, h3.title-3 a"
-  );
-
-  anchors.forEach((a) => {
-    const href = a.getAttribute("href") || "";
-    const match = href.match(/^\/([a-zA-Z0-9_-]+)\/?$/);
+  const tryAddAnchor = (a) => {
+    if (a.closest("header, footer, nav, .site-nav, .pagination, .search-filter, aside")) return;
+    const rawHref = (a.getAttribute("href") || "").trim();
+    const cleanPath = rawHref.replace(/^https?:\/\/(?:www\.)?letterboxd\.com/i, "");
+    const match = cleanPath.match(/^\/([a-zA-Z0-9_-]{2,30})\/?$/);
     if (!match) return;
+
     const uname = normalizeUsername(match[1]);
     if (!uname || LETTERBOXD_RESERVED_SLUGS.has(uname) || seen.has(uname)) return;
+
+    const container = a.closest("li, .person-summary, .table-person, tr, article");
+    const nameEl = container?.querySelector("a.name, .title-2 a, .title-3 a, h3 a, h2 a");
+    const imgAlt = container?.querySelector("img")?.getAttribute("alt") || "";
+    const displayName = (nameEl?.textContent || a.textContent || imgAlt || uname).trim() || uname;
+
     seen.add(uname);
-    const displayName = (a.textContent || "").trim() || uname;
     results.push({ username: uname, display_name: displayName, source: "letterboxd" });
-  });
+  };
+
+  const primaryAnchors = doc.querySelectorAll(
+    "ul.results li a.name, ul.results li .title-2 a, ul.results li .title-3 a, " +
+    ".search-result a.name, .person-summary a.name, .person-summary a.avatar, " +
+    ".table-person a.name, .member-summary a"
+  );
+  primaryAnchors.forEach(tryAddAnchor);
+
+  if (results.length === 0) {
+    const fallbackAnchors = doc.querySelectorAll(
+      "ul.results a[href], .search-results a[href], section.section a[href]"
+    );
+    fallbackAnchors.forEach(tryAddAnchor);
+  }
 
   return results.slice(0, 8);
 }
 
 async function checkExactLetterboxdProfile(username) {
   const norm = normalizeUsername(username);
-  if (!norm || !/^[a-z0-9_-]{2,}$/.test(norm) || LETTERBOXD_RESERVED_SLUGS.has(norm)) {
+  if (!norm || !/^[a-z0-9_-]{2,30}$/.test(norm) || LETTERBOXD_RESERVED_SLUGS.has(norm)) {
     return null;
   }
+
+  // Tentativo 1: pagina profilo standard (con fallback automatico WebView)
   const resp = await nativeHttpGet(`https://letterboxd.com/${encodeURIComponent(norm)}/`);
-  if (!resp.ok || !resp.text) return null;
+  if (resp.ok && resp.text) {
+    const doc = new DOMParser().parseFromString(resp.text, "text/html");
+    if (!/Page not found|404/i.test(doc.title || "")) {
+      const ogTitle = doc.querySelector('meta[property="og:title"]')?.getAttribute("content") || "";
+      const h1Text = doc.querySelector("h1.title-1, .profile-name-wrap h1, .person-display-name")?.textContent || "";
+      const rawTitle = (h1Text || ogTitle)
+        .replace(/’s profile.*$/i, "")
+        .replace(/'s profile.*$/i, "")
+        .trim();
+      return {
+        username: norm,
+        display_name: rawTitle || norm,
+        source: "letterboxd"
+      };
+    }
+  }
 
-  const doc = new DOMParser().parseFromString(resp.text, "text/html");
-  const ogTitle = doc.querySelector('meta[property="og:title"]')?.getAttribute("content") || "";
-  const h1Text = doc.querySelector("h1.title-1, .profile-name-wrap h1")?.textContent || "";
-  const rawTitle = (h1Text || ogTitle).replace(/’s profile.*$/i, "").replace(/'s profile.*$/i, "").trim();
+  // Tentativo 2 (fallback anti-Cloudflare): feed RSS pubblico del profilo
+  const rssResp = await nativeHttpGet(`https://letterboxd.com/${encodeURIComponent(norm)}/rss/`, {
+    Accept: "application/rss+xml, application/xml, text/xml, */*"
+  });
+  if (rssResp.ok && rssResp.text && /<rss[\s>]/i.test(rssResp.text)) {
+    const titleMatch = rssResp.text.match(/<title>(?:<!\[CDATA\[)?\s*Letterboxd\s*[-–—]\s*([^<\]]+)/i);
+    const displayName = titleMatch ? titleMatch[1].trim() : norm;
+    return {
+      username: norm,
+      display_name: displayName || norm,
+      source: "letterboxd"
+    };
+  }
 
-  if (/Page not found|404/i.test(doc.title || "")) return null;
-  return {
-    username: norm,
-    display_name: rawTitle || norm,
-    source: "letterboxd"
-  };
+  return null;
 }
 
 function renderUserSuggestions(items, statusMessage = "") {
+  if (!userSuggestionsMenu) return;
   userSuggestionsMenu.innerHTML = "";
 
   if (statusMessage && items.length === 0) {
@@ -629,6 +758,7 @@ function renderUserSuggestions(items, statusMessage = "") {
     statusEl.textContent = statusMessage;
     userSuggestionsMenu.appendChild(statusEl);
     userSuggestionsMenu.classList.remove("hidden");
+    scrollUserAutocompleteIntoView();
     return;
   }
 
@@ -686,6 +816,7 @@ function renderUserSuggestions(items, statusMessage = "") {
 
   userSuggestionsMenu.appendChild(fragment);
   userSuggestionsMenu.classList.remove("hidden");
+  scrollUserAutocompleteIntoView();
 }
 
 function handleManualUserInputChange() {
@@ -700,7 +831,6 @@ function handleManualUserInputChange() {
     return;
   }
 
-  // 1. Suggerimenti istantanei dai contatti locali già sincronizzati
   const localMatches = socialConnections
     .filter((p) => {
       const u = (p.username || "").toLowerCase();
@@ -714,22 +844,28 @@ function handleManualUserInputChange() {
       source: "local"
     }));
 
-  const canSearchLive = Boolean(getCapacitorHttpPlugin()) && raw.length >= 3;
+  const hasNative = hasNativeLetterboxdAccess();
+  const canSearchLive = hasNative && raw.length >= 3;
 
   if (canSearchLive) {
     renderUserSuggestions(localMatches, "Ricerca profili su Letterboxd...");
     userSearchTimer = setTimeout(async () => {
       const encoded = encodeURIComponent(raw);
-      let resp = await nativeHttpGet(`https://letterboxd.com/s/search/members/${encoded}/`);
-      if (!resp.ok) {
-        resp = await nativeHttpGet(`https://letterboxd.com/search/members/${encoded}/`);
-      }
+
+      const resp = await nativeHttpGet(
+        `https://letterboxd.com/search/members/${encoded}/`,
+        { Referer: "https://letterboxd.com/" },
+        {
+          preferBrowser: true,
+          waitSelector: "ul.results li, .person-summary, .table-person, .search-results-empty, p.empty-text",
+          timeoutMs: 12000
+        }
+      );
       if (currentSeq !== userSearchSeq) return;
 
       let liveResults = resp.ok ? parseLetterboxdMemberSearchHtml(resp.text) : [];
 
-      // Se l'utente sta scrivendo uno username esatto, verifica direttamente anche quel profilo
-      if (!liveResults.some((r) => r.username === q) && /^[a-z0-9_-]{3,}$/.test(q)) {
+      if (!liveResults.some((r) => r.username === q) && /^[a-z0-9_-]{3,30}$/.test(q)) {
         const exact = await checkExactLetterboxdProfile(q);
         if (currentSeq !== userSearchSeq) return;
         if (exact) {
@@ -747,10 +883,30 @@ function handleManualUserInputChange() {
 
       if (merged.length > 0) {
         renderUserSuggestions(merged.slice(0, 8), "");
+      } else if (resp.blocked) {
+        renderUserSuggestions(
+          [],
+          `Ricerca bloccata da Letterboxd (HTTP ${resp.status || 403}). Digita lo username esatto e premi Aggiungi.`
+        );
+      } else if (!resp.ok && resp.status > 0) {
+        renderUserSuggestions(
+          [],
+          `Letterboxd ha risposto HTTP ${resp.status}. Puoi comunque usare Aggiungi.`
+        );
+      } else if (!resp.ok && resp.error) {
+        renderUserSuggestions(
+          [],
+          `Errore richiesta (${resp.error}). Puoi comunque usare Aggiungi.`
+        );
       } else {
         renderUserSuggestions([], "Nessun profilo Letterboxd trovato.");
       }
-    }, 450);
+    }, 600);
+  } else if (!hasNative && raw.length >= 3) {
+    renderUserSuggestions(
+      localMatches,
+      "Suggerimenti live disponibili sull'app Android. Qui digita lo username e premi Aggiungi."
+    );
   } else {
     renderUserSuggestions(localMatches, "");
   }
@@ -824,7 +980,14 @@ async function fetchLiveWatchlistForUser(username) {
   let isComplete = true;
 
   while (nextUrl && pageCount < 10) {
-    const resp = await nativeHttpGet(nextUrl);
+    const resp = await nativeHttpGet(
+      nextUrl,
+      {},
+      {
+        waitSelector: "[data-item-slug], [data-film-slug], .poster-list, .empty-text",
+        timeoutMs: 12000
+      }
+    );
     if (!resp.ok || !resp.text) {
       if (pageCount === 0) {
         return { ok: false, isComplete: false, films: [] };
@@ -856,7 +1019,7 @@ async function fetchLiveWatchlistForUser(username) {
 }
 
 async function syncLiveWatchlistOnOpen() {
-  if (!getCapacitorHttpPlugin() || activeUsersData.length === 0) {
+  if (!hasNativeLetterboxdAccess() || activeUsersData.length === 0) {
     return { added: 0, removed: 0 };
   }
 

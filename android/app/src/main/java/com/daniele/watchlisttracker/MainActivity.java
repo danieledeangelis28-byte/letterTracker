@@ -9,6 +9,7 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
+import android.webkit.WebView;
 import android.widget.FrameLayout;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.graphics.Insets;
@@ -20,6 +21,7 @@ import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
 
+    private static final int APP_BG_COLOR = Color.parseColor("#14181C");
     private static final int STATUS_BAR_COLOR = Color.parseColor("#000000");
     private static final int NAV_BAR_COLOR = Color.parseColor("#445565");
 
@@ -28,9 +30,27 @@ public class MainActivity extends BridgeActivity {
         if (AppCompatDelegate.getDefaultNightMode() != AppCompatDelegate.MODE_NIGHT_YES) {
             AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
         }
+        registerPlugin(LetterboxdBrowserPlugin.class);
         super.onCreate(savedInstanceState);
+
+        Window window = getWindow();
+        if (window != null) {
+            // Mantiene lo schermo attivo mentre Watchlistd è aperta in primo piano
+            window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        }
+
+        configureWebView();
         setupSystemBarBackgrounds();
         scheduleLightSystemBarIcons();
+    }
+
+    private void configureWebView() {
+        if (getBridge() != null && getBridge().getWebView() != null) {
+            WebView webView = getBridge().getWebView();
+            webView.setVerticalScrollBarEnabled(false);
+            webView.setHorizontalScrollBarEnabled(false);
+            webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        }
     }
 
     @Override
@@ -121,7 +141,7 @@ public class MainActivity extends BridgeActivity {
         if (content == null || content.getChildCount() == 0) return;
 
         View appRoot = content.getChildAt(0);
-        content.setBackgroundColor(NAV_BAR_COLOR);
+        content.setBackgroundColor(APP_BG_COLOR);
 
         View statusBarBg = new View(this);
         statusBarBg.setBackgroundColor(STATUS_BAR_COLOR);
@@ -132,9 +152,20 @@ public class MainActivity extends BridgeActivity {
         );
         content.addView(statusBarBg, statusParams);
 
+        View navBarBg = new View(this);
+        navBarBg.setBackgroundColor(NAV_BAR_COLOR);
+        FrameLayout.LayoutParams navParams = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                0,
+                Gravity.BOTTOM
+        );
+        content.addView(navBarBg, navParams);
+
         ViewCompat.setOnApplyWindowInsetsListener(content, (v, windowInsets) -> {
             Insets sysBars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
             Insets ime = windowInsets.getInsets(WindowInsetsCompat.Type.ime());
+            boolean imeVisible =
+                    windowInsets.isVisible(WindowInsetsCompat.Type.ime()) || ime.bottom > 0;
 
             ViewGroup.LayoutParams sbLp = statusBarBg.getLayoutParams();
             if (sbLp.height != sysBars.top) {
@@ -142,22 +173,36 @@ public class MainActivity extends BridgeActivity {
                 statusBarBg.setLayoutParams(sbLp);
             }
 
+            int bottomBarHeight = imeVisible ? 0 : sysBars.bottom;
+            ViewGroup.LayoutParams nbLp = navBarBg.getLayoutParams();
+            if (nbLp.height != bottomBarHeight) {
+                nbLp.height = bottomBarHeight;
+                navBarBg.setLayoutParams(nbLp);
+            }
+
             if (appRoot.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
                 ViewGroup.MarginLayoutParams rootLp =
                         (ViewGroup.MarginLayoutParams) appRoot.getLayoutParams();
-                int bottomMargin = Math.max(sysBars.bottom, ime.bottom);
                 if (rootLp.leftMargin != sysBars.left ||
                         rootLp.topMargin != sysBars.top ||
                         rootLp.rightMargin != sysBars.right ||
-                        rootLp.bottomMargin != bottomMargin) {
-                    rootLp.setMargins(sysBars.left, sysBars.top, sysBars.right, bottomMargin);
+                        rootLp.bottomMargin != bottomBarHeight) {
+                    rootLp.setMargins(sysBars.left, sysBars.top, sysBars.right, bottomMargin(bottomBarHeight));
                     appRoot.setLayoutParams(rootLp);
                 }
+            }
+
+            if (!imeVisible) {
+                v.post(this::forceLightSystemBarIcons);
             }
 
             return WindowInsetsCompat.CONSUMED;
         });
 
         ViewCompat.requestApplyInsets(content);
+    }
+
+    private int bottomMargin(int height) {
+        return Math.max(0, height);
     }
 }
