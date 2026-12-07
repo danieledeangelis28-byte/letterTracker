@@ -3005,11 +3005,25 @@ function buildGridCard(item) {
   sub.className = "poster-card-sub";
   sub.textContent = subParts.join(" · ") || "—";
 
+  body.append(title, sub);
+
+  if (Array.isArray(item.genres) && item.genres.length > 0) {
+    const genresWrap = document.createElement("div");
+    genresWrap.className = "poster-card-genres";
+    item.genres.slice(0, 3).forEach((g) => {
+      const chip = document.createElement("span");
+      chip.className = "genre-chip";
+      chip.textContent = g;
+      genresWrap.appendChild(chip);
+    });
+    body.appendChild(genresWrap);
+  }
+
   const platformsWrap = document.createElement("div");
   platformsWrap.className = "poster-card-platforms";
   appendPlatforms(platformsWrap, item, true);
 
-  body.append(title, sub, platformsWrap);
+  body.appendChild(platformsWrap);
   card.append(poster, body);
   return card;
 }
