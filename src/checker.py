@@ -334,8 +334,68 @@ def build_tmdb_only_platforms(service_ids, tmdb_link):
     ]
 
 
-def check_streaming_availability(movies, errors):
+def check_streaming_availability(
+    movies,
+    errors,
+    sync_mode="full",
+    target_slugs=None,
+    existing_movies_by_slug=None,
+):
     if not movies:
+        return movies
+
+    is_targeted = sync_mode == "targeted"
+    target_set = {s.strip().lower() for s in (target_slugs or []) if s and s.strip()}
+    existing_map = existing_movies_by_slug or {}
+
+    indices_to_check = []
+    reused_count = 0
+
+    for idx, movie in enumerate(movies):
+        slug = (movie.get("slug") or "").strip().lower()
+        prev = existing_map.get(slug)
+
+        if is_targeted and prev and slug not in target_set and prev.get("checked") and prev.get("poster_url"):
+            movie["checked"] = True
+            movie["genres"] = prev.get("genres") or []
+            movie["poster_url"] = prev.get("poster_url")
+            movie["platforms"] = prev.get("platforms") or []
+            if not movie.get("runtime_minutes") and prev.get("runtime_minutes"):
+                movie["runtime_minutes"] = prev.get("runtime_minutes")
+            if not movie.get("tmdb_id") and prev.get("tmdb_id"):
+                movie["tmdb_id"] = prev.get("tmdb_id")
+                movie["tmdb_type"] = prev.get("tmdb_type") or movie.get("tmdb_type")
+            if not movie.get("rating") and prev.get("rating"):
+                movie["rating"] = prev.get("rating")
+                movie["vote_count"] = prev.get("vote_count") or 0
+            reused_count += 1
+        else:
+            indices_to_check.append(idx)
+
+    streaming_cache = load_json_dict(config.STREAMING_CACHE_FILE)
+    streaming_cache_dirty = False
+
+    if is_targeted and not indices_to_check:
+        active_cache_keys = {
+            f"{(m.get('tmdb_type') or 'movie')}/{m['tmdb_id']}"
+            for m in movies
+            if m.get("tmdb_id")
+        }
+        if active_cache_keys:
+            stale_keys = [
+                k for k in list(streaming_cache.keys())
+                if k != "_meta" and k not in active_cache_keys
+            ]
+            if stale_keys:
+                for k in stale_keys:
+                    del streaming_cache[k]
+                save_json_dict(config.STREAMING_CACHE_FILE, streaming_cache)
+                print(f"Rimossi dalla cache streaming {len(stale_keys)} titoli non più in watchlist.")
+
+        print(
+            f"Modalità mirata: nessuna nuova ricerca sulle piattaforme "
+            f"({reused_count} titoli invariati riutilizzati)."
+        )
         return movies
 
     if not config.TMDB_API_KEY:
@@ -349,9 +409,7 @@ def check_streaming_availability(movies, errors):
         return movies
 
     session = requests.Session()
-    streaming_cache = load_json_dict(config.STREAMING_CACHE_FILE)
     scraper_cache = load_json_dict(config.CACHE_FILE)
-    streaming_cache_dirty = False
     scraper_cache_dirty = False
 
     now_utc = datetime.now(timezone.utc)
@@ -364,13 +422,18 @@ def check_streaming_availability(movies, errors):
     if not motn_enabled:
         print("Nota: MOTN_API_KEY non impostata. Eseguo la verifica con la sola API TMDB.")
 
-    print(f"Fase 1/2 — Scansione TMDB Italia (streaming, generi e locandine) su {len(movies)} titoli...")
+    mode_label = "mirata" if is_targeted else "completa"
+    print(
+        f"Fase 1/2 — Scansione TMDB Italia ({mode_label}) su {len(indices_to_check)} titoli "
+        f"(riutilizzati da cache: {reused_count})..."
+    )
 
     tmdb_info = {}
     unresolved_titles = []
     tmdb_hits = 0
 
-    for idx, movie in enumerate(movies, start=1):
+    for progress_i, movie_idx in enumerate(indices_to_check, start=1):
+        movie = movies[movie_idx]
         title = movie.get("title", "Senza titolo")
         tmdb_id = movie.get("tmdb_id")
         tmdb_type = movie.get("tmdb_type") or "movie"
@@ -408,7 +471,8 @@ def check_streaming_availability(movies, errors):
 
         movie["checked"] = True
         movie["genres"] = tmdb_result["genres"]
-        movie["poster_url"] = tmdb_result["poster_url"]
+        if tmdb_result["poster_url"]:
+            movie["poster_url"] = tmdb_result["poster_url"]
         if not movie.get("runtime_minutes") and tmdb_result["runtime"]:
             movie["runtime_minutes"] = tmdb_result["runtime"]
 
@@ -417,7 +481,7 @@ def check_streaming_availability(movies, errors):
         if service_ids:
             tmdb_hits += 1
 
-        tmdb_info[idx - 1] = {
+        tmdb_info[movie_idx] = {
             "tmdb_id": tmdb_id,
             "tmdb_type": tmdb_type,
             "cache_key": f"{tmdb_type}/{tmdb_id}",
@@ -425,8 +489,8 @@ def check_streaming_availability(movies, errors):
             "tmdb_link": tmdb_link,
         }
 
-        if idx % 35 == 0 or idx == len(movies):
-            print(f"  TMDB avanzamento: {idx}/{len(movies)}")
+        if progress_i % 35 == 0 or progress_i == len(indices_to_check):
+            print(f"  TMDB avanzamento: {progress_i}/{len(indices_to_check)}")
 
         time.sleep(config.TMDB_DELAY_SECONDS)
 
@@ -472,6 +536,15 @@ def check_streaming_availability(movies, errors):
 
         if not motn_enabled:
             movie["platforms"] = build_tmdb_only_platforms(service_ids, tmdb_link) if service_ids else []
+            continue
+
+        if is_targeted:
+            if service_ids and is_hit_cache_fresh(cached, service_ids, now_utc):
+                movie["platforms"] = cached.get("platforms") or []
+            elif not service_ids and is_miss_cache_fresh(cached, now_utc):
+                movie["platforms"] = []
+            else:
+                priority_1_queue.append((movie_idx, info))
             continue
 
         cached_has_platforms = bool(cached and cached.get("platforms"))
@@ -630,7 +703,7 @@ def check_streaming_availability(movies, errors):
 
     used_24h = config.MOTN_MAX_DAILY_CALLS - remaining_budget
     print(
-        f"Verifica completata: {tmdb_hits} candidati TMDB | "
+        f"Verifica completata ({mode_label}): {tmdb_hits} candidati TMDB | "
         f"MOTN priorità: {motn_p1_calls} | MOTN rotazione: {motn_rotation_calls} | "
         f"Falsi negativi recuperati: {recovered_false_negatives} | "
         f"Budget MOTN 24h usato: {used_24h}/{config.MOTN_MAX_DAILY_CALLS}"

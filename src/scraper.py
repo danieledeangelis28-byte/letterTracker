@@ -89,27 +89,32 @@ def apply_env_users_override_if_requested():
     print(f"Lista utenti extra aggiornata da remoto: {state['extra_users']}")
 
 
-def load_previous_movies_for_user(username):
+def load_previous_webapp_data():
     if not config.OUTPUT_JSON_FILE.exists():
-        return []
+        return {}
     try:
         data = json.loads(config.OUTPUT_JSON_FILE.read_text(encoding="utf-8"))
-        prev_movies = data.get("movies") or []
-        recovered = []
-        for m in prev_movies:
-            users = [normalize_username(u) for u in (m.get("users") or [])]
-            if username in users and m.get("slug"):
-                recovered.append(
-                    {
-                        "slug": m["slug"],
-                        "title": m.get("title") or m["slug"],
-                        "year": m.get("year"),
-                        "letterboxd_url": m.get("letterboxd_url") or f"https://letterboxd.com/film/{m['slug']}/",
-                    }
-                )
-        return recovered
+        return data if isinstance(data, dict) else {}
     except Exception:
-        return []
+        return {}
+
+
+def load_previous_movies_for_user(username, prev_data=None):
+    data = prev_data if isinstance(prev_data, dict) else load_previous_webapp_data()
+    prev_movies = data.get("movies") or []
+    recovered = []
+    for m in prev_movies:
+        users = [normalize_username(u) for u in (m.get("users") or [])]
+        if username in users and m.get("slug"):
+            recovered.append(
+                {
+                    "slug": m["slug"],
+                    "title": m.get("title") or m["slug"],
+                    "year": m.get("year"),
+                    "letterboxd_url": m.get("letterboxd_url") or f"https://letterboxd.com/film/{m['slug']}/",
+                }
+            )
+    return recovered
 
 
 def load_cache(errors):
@@ -163,10 +168,14 @@ def extract_slug_from_url(url):
     if not url:
         return ""
     match = re.search(r"/film/([^/?#]+)", url)
-    return match.group(1).strip() if match else ""
+    return match.group(1).strip().lower() if match else ""
 
 
-def extract_letterboxd_rating(soup):
+def extract_letterboxd_rating_and_poster(soup):
+    rating_val = None
+    rating_count = 0
+    poster_url = None
+
     for script in soup.find_all("script", type="application/ld+json"):
         raw_ld = script.string or script.get_text() or ""
         cleaned_ld = re.sub(
@@ -185,32 +194,40 @@ def extract_letterboxd_rating(soup):
         for entry in entries:
             if not isinstance(entry, dict):
                 continue
-            agg = entry.get("aggregateRating")
-            if isinstance(agg, dict) and agg.get("ratingValue") is not None:
-                try:
-                    rating_val = round(float(agg["ratingValue"]), 2)
-                except (TypeError, ValueError):
-                    continue
-                if 0 < rating_val <= 5:
-                    raw_count = agg.get("ratingCount")
+
+            if not poster_url:
+                img_val = entry.get("image")
+                if isinstance(img_val, str) and img_val.startswith("https://"):
+                    poster_url = img_val
+
+            if rating_val is None:
+                agg = entry.get("aggregateRating")
+                if isinstance(agg, dict) and agg.get("ratingValue") is not None:
                     try:
-                        rating_count = int(raw_count) if raw_count is not None else 0
+                        val = round(float(agg["ratingValue"]), 2)
                     except (TypeError, ValueError):
-                        rating_count = 0
-                    return rating_val, rating_count
+                        val = None
+                    if val is not None and 0 < val <= 5:
+                        rating_val = val
+                        raw_count = agg.get("ratingCount")
+                        try:
+                            rating_count = int(raw_count) if raw_count is not None else 0
+                        except (TypeError, ValueError):
+                            rating_count = 0
 
-    meta_rating = soup.find("meta", attrs={"name": "twitter:data2"})
-    if meta_rating and meta_rating.get("content"):
-        m_val = re.search(r"(\d+(?:\.\d+)?)\s*out of\s*5", meta_rating["content"], re.IGNORECASE)
-        if m_val:
-            try:
-                rating_val = round(float(m_val.group(1)), 2)
-                if 0 < rating_val <= 5:
-                    return rating_val, 0
-            except ValueError:
-                pass
+    if rating_val is None:
+        meta_rating = soup.find("meta", attrs={"name": "twitter:data2"})
+        if meta_rating and meta_rating.get("content"):
+            m_val = re.search(r"(\d+(?:\.\d+)?)\s*out of\s*5", meta_rating["content"], re.IGNORECASE)
+            if m_val:
+                try:
+                    val = round(float(m_val.group(1)), 2)
+                    if 0 < val <= 5:
+                        rating_val = val
+                except ValueError:
+                    pass
 
-    return None, 0
+    return rating_val, rating_count, poster_url
 
 
 def parse_social_html(html, owner_norm):
@@ -347,6 +364,7 @@ def parse_watchlist_html(html):
             or el.get("data-film-slug")
             or extract_slug_from_url(link)
         )
+        slug = slug.strip().lower() if slug else ""
         if not slug or slug in seen_slugs:
             continue
 
@@ -575,7 +593,7 @@ def fetch_film_details(session, url):
             tmdb_type = m_tmdb.group(1)
             tmdb_id = int(m_tmdb.group(2))
 
-    lb_rating, lb_vote_count = extract_letterboxd_rating(soup)
+    lb_rating, lb_vote_count, lb_poster = extract_letterboxd_rating_and_poster(soup)
 
     return (
         {
@@ -586,6 +604,7 @@ def fetch_film_details(session, url):
             "tmdb_type": tmdb_type,
             "letterboxd_rating": lb_rating,
             "letterboxd_vote_count": lb_vote_count,
+            "letterboxd_poster": lb_poster,
             "letterboxd_url": resp.url,
             "details_fetched": True,
             "rating_fetched": True,
@@ -594,8 +613,9 @@ def fetch_film_details(session, url):
     )
 
 
-def get_watchlist_with_details():
+def get_watchlist_with_details(sync_mode="full", target_slugs=None, removed_slugs=None):
     errors = []
+    is_targeted = sync_mode == "targeted"
     owner_norm = normalize_username(config.LETTERBOXD_USERNAME)
 
     if not owner_norm or owner_norm == "il_tuo_username":
@@ -606,18 +626,39 @@ def get_watchlist_with_details():
                 "Imposta il tuo vero username Letterboxd nel file .env (variabile LETTERBOXD_USERNAME).",
             )
         )
-        return {"source": "nessuna", "movies": [], "users": [], "social": [], "errors": errors}
+        return {
+            "source": "nessuna",
+            "movies": [],
+            "users": [],
+            "social": [],
+            "errors": errors,
+            "existing_movies_by_slug": {},
+            "effective_target_slugs": [],
+            "previous_full_sync_at": None,
+        }
 
     apply_env_users_override_if_requested()
     users_state = load_tracked_users_state()
     extra_users = [u for u in users_state["extra_users"] if u != owner_norm]
     active_usernames = [owner_norm] + extra_users
 
+    prev_data = load_previous_webapp_data()
+    previous_full_sync_at = prev_data.get("full_sync_at") or prev_data.get("updated_at")
+    existing_movies_by_slug = {
+        m["slug"].strip().lower(): m
+        for m in (prev_data.get("movies") or [])
+        if m.get("slug")
+    }
+
     session = requests.Session()
     session.headers.update(config.HTTP_HEADERS)
 
-    social_list = sync_owner_social_connections(session, owner_norm, users_state.get("cached_social"))
-    save_tracked_users_state(extra_users, cached_social=social_list)
+    if is_targeted:
+        social_list = users_state.get("cached_social") or []
+    else:
+        social_list = sync_owner_social_connections(session, owner_norm, users_state.get("cached_social"))
+        save_tracked_users_state(extra_users, cached_social=social_list)
+
     social_display_map = {item["username"]: item.get("display_name") or item["username"] for item in social_list}
 
     cache = load_cache(errors)
@@ -627,6 +668,9 @@ def get_watchlist_with_details():
     ordered_slugs = []
     user_counts = {u: 0 for u in active_usernames}
 
+    target_slugs_clean = [s.strip().lower() for s in (target_slugs or []) if s and s.strip()]
+    removed_slugs_set = {s.strip().lower() for s in (removed_slugs or []) if s and s.strip()}
+
     for idx_u, uname in enumerate(active_usernames):
         if idx_u > 0:
             time.sleep(config.REQUEST_DELAY_SECONDS)
@@ -635,15 +679,30 @@ def get_watchlist_with_details():
 
         if user_movies is None:
             if uname == owner_norm:
-                csv_movies = load_watchlist_from_csv(errors)
+                csv_movies = load_watchlist_from_csv(errors) if not is_targeted else []
                 if csv_movies:
                     source = "csv_fallback"
                     user_movies = csv_movies
                     print(f"Usato fallback CSV per @{owner_norm} con {len(user_movies)} film.")
                 else:
-                    user_movies = load_previous_movies_for_user(uname)
+                    user_movies = load_previous_movies_for_user(uname, prev_data)
+                    if is_targeted:
+                        user_movies = [m for m in user_movies if m["slug"] not in removed_slugs_set]
+                        present = {m["slug"] for m in user_movies}
+                        for new_slug in reversed(target_slugs_clean):
+                            if new_slug not in present:
+                                user_movies.insert(
+                                    0,
+                                    {
+                                        "slug": new_slug,
+                                        "title": new_slug.replace("-", " ").title(),
+                                        "year": None,
+                                        "letterboxd_url": f"https://letterboxd.com/film/{new_slug}/",
+                                    },
+                                )
+                                present.add(new_slug)
             else:
-                user_movies = load_previous_movies_for_user(uname)
+                user_movies = load_previous_movies_for_user(uname, prev_data)
                 if user_movies:
                     print(f"Recuperati {len(user_movies)} titoli precedenti in cache per @{uname}.")
 
@@ -679,11 +738,26 @@ def get_watchlist_with_details():
             "users": users_summary,
             "social": social_list,
             "errors": errors,
+            "existing_movies_by_slug": existing_movies_by_slug,
+            "effective_target_slugs": [],
+            "previous_full_sync_at": previous_full_sync_at,
         }
+
+    # Identifica i soli titoli nuovi o incompleti da verificare in modalità mirata
+    effective_target_set = set()
+    active_slugs = {m["slug"] for m in raw_movies}
+    for s in target_slugs_clean:
+        if s in active_slugs:
+            effective_target_set.add(s)
+
+    for m in raw_movies:
+        slug = m["slug"]
+        prev = existing_movies_by_slug.get(slug)
+        if not prev or not prev.get("checked") or not prev.get("poster_url"):
+            effective_target_set.add(slug)
 
     cache_updated = False
     if raw_movies:
-        active_slugs = {m["slug"] for m in raw_movies}
         stale_slugs = [slug for slug in list(cache.keys()) if slug not in active_slugs]
         if stale_slugs:
             for slug in stale_slugs:
@@ -692,8 +766,8 @@ def get_watchlist_with_details():
             print(f"Rimossi dalla cache {len(stale_slugs)} titoli non più presenti in alcuna watchlist.")
 
     print(
-        f"Trovati {len(raw_movies)} titoli unici su {len(active_usernames)} watchlist. "
-        "Controllo dettagli, durata e voto Letterboxd..."
+        f"Trovati {len(raw_movies)} titoli unici su {len(active_usernames)} watchlist "
+        f"(nuovi/da completare: {len(effective_target_set)})."
     )
 
     enriched_movies = []
@@ -702,9 +776,22 @@ def get_watchlist_with_details():
     for index, movie in enumerate(raw_movies, start=1):
         slug = movie["slug"]
         cached = cache.get(slug)
+        prev = existing_movies_by_slug.get(slug)
 
         if cached and cached.get("details_fetched") and cached.get("rating_fetched"):
             details = cached
+        elif is_targeted and prev and slug not in effective_target_set:
+            details = {
+                "title": prev.get("title"),
+                "year": prev.get("year"),
+                "runtime_minutes": prev.get("runtime_minutes"),
+                "tmdb_id": prev.get("tmdb_id"),
+                "tmdb_type": prev.get("tmdb_type"),
+                "letterboxd_rating": prev.get("rating"),
+                "letterboxd_vote_count": prev.get("vote_count") or 0,
+                "letterboxd_poster": prev.get("poster_url"),
+                "letterboxd_url": prev.get("letterboxd_url"),
+            }
         elif consecutive_blocks >= 3:
             details = cached or {}
         else:
@@ -747,6 +834,7 @@ def get_watchlist_with_details():
                 "tmdb_id": details.get("tmdb_id"),
                 "tmdb_type": details.get("tmdb_type"),
                 "letterboxd_url": details.get("letterboxd_url") or movie["letterboxd_url"],
+                "poster_url": details.get("letterboxd_poster") or (prev.get("poster_url") if prev else None),
                 "rating": details.get("letterboxd_rating"),
                 "vote_count": details.get("letterboxd_vote_count") or 0,
                 "users": movie["users"],
@@ -764,4 +852,7 @@ def get_watchlist_with_details():
         "users": users_summary,
         "social": social_list,
         "errors": errors,
+        "existing_movies_by_slug": existing_movies_by_slug,
+        "effective_target_slugs": sorted(effective_target_set),
+        "previous_full_sync_at": previous_full_sync_at,
     }

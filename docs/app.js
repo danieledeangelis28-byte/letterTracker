@@ -15,6 +15,7 @@ const STORAGE_MATCH_MODE_KEY = "watchlist_match_mode";
 const STORAGE_ACTIVE_TAB_KEY = "watchlist_active_tab";
 const STORAGE_LAST_DAILY_SYNC_DATE_KEY = "watchlist_last_daily_sync_date";
 const STORAGE_LAST_BG_SYNC_TS_KEY = "watchlist_last_bg_sync_ts";
+const STORAGE_LOCAL_REMOVALS_KEY = "watchlist_local_removals";
 
 const LETTERBOXD_RESERVED_SLUGS = new Set([
   "film", "films", "list", "lists", "members", "member", "journal", "search",
@@ -145,6 +146,9 @@ const updateFeedbackClose = document.getElementById("update-feedback-close");
 /* --- STATO APPLICAZIONE --- */
 
 let currentRawData = null;
+let baseHeaderMetaText = "";
+let headerMetaRevertTimer = null;
+let bannerAutoHideTimer = null;
 let baselineItemsSnapshot = [];
 let allItems = [];
 let ownerUsername = "";
@@ -165,9 +169,12 @@ let activeSort = "default";
 let activeGenre = "all";
 let activeView = loadSavedView();
 let currentUpdatedAt = null;
+let currentFullSyncAt = null;
 let pollTimer = null;
 let isUpdating = false;
 let isBackgroundSyncing = false;
+let isLiveSyncing = false;
+let lastLiveSyncFinishedAt = 0;
 let pendingFreshData = null;
 let wakeLockSentinel = null;
 
@@ -236,8 +243,13 @@ function extractFilmSlug(url) {
   return match ? match[1].toLowerCase() : "";
 }
 
+function getItemSlug(item) {
+  const explicit = String(item?.slug || "").trim().toLowerCase();
+  return explicit || extractFilmSlug(item?.letterboxd_url);
+}
+
 function getItemKey(item) {
-  const slug = extractFilmSlug(item.letterboxd_url);
+  const slug = getItemSlug(item);
   if (slug) return `slug:${slug}`;
   return `title:${String(item.title || "").trim().toLowerCase()}:${item.year || ""}`;
 }
@@ -248,6 +260,18 @@ function escapeHtml(text) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function setHeaderStatusText(shortText = "", revertAfterMs = 0) {
+  clearTimeout(headerMetaRevertTimer);
+  metaInfo.textContent = shortText || baseHeaderMetaText;
+  if (shortText && revertAfterMs > 0) {
+    headerMetaRevertTimer = setTimeout(() => {
+      if (!isBackgroundSyncing && !isLiveSyncing) {
+        metaInfo.textContent = baseHeaderMetaText;
+      }
+    }, revertAfterMs);
+  }
 }
 
 function loadSavedView() {
@@ -340,6 +364,36 @@ function saveGithubToken(token) {
   }
 }
 
+function loadLocalRemovals(updatedAt) {
+  if (!updatedAt) return {};
+  try {
+    const raw = localStorage.getItem(STORAGE_LOCAL_REMOVALS_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    if (parsed && parsed.updated_at === updatedAt && parsed.byUser) {
+      return parsed.byUser;
+    }
+  } catch {
+    // Ignora
+  }
+  return {};
+}
+
+function saveLocalRemovals(updatedAt, byUser) {
+  try {
+    if (!updatedAt || !byUser || Object.keys(byUser).length === 0) {
+      localStorage.removeItem(STORAGE_LOCAL_REMOVALS_KEY);
+      return;
+    }
+    localStorage.setItem(
+      STORAGE_LOCAL_REMOVALS_KEY,
+      JSON.stringify({ updated_at: updatedAt, byUser })
+    );
+  } catch {
+    // Ignora
+  }
+}
+
 function ensureAtLeastOneUser(targetSet) {
   const validUsers = activeUsersData.map((u) => u.username).filter(Boolean);
   for (const u of Array.from(targetSet)) {
@@ -367,7 +421,7 @@ async function nativeBrowserGet(url, options = {}) {
     const res = await browserPlugin.fetchHtml({
       url,
       waitSelector: options.waitSelector || "",
-      timeoutMs: options.timeoutMs || 12000
+      timeoutMs: options.timeoutMs || 14000
     });
     const text = typeof res?.html === "string" ? res.html : "";
     const status = Number(res?.status) || 0;
@@ -443,7 +497,6 @@ async function nativeHttpGet(url, extraHeaders = {}, options = {}) {
 
   if (httpResult.ok) return httpResult;
 
-  // Fallback automatico tramite WebView Chromium invisibile se Cloudflare blocca CapacitorHttp
   if (getLetterboxdBrowserPlugin()) {
     const browserRes = await nativeBrowserGet(url, options);
     if (browserRes.ok || !httpResult.status) {
@@ -454,7 +507,7 @@ async function nativeHttpGet(url, extraHeaders = {}, options = {}) {
   return httpResult;
 }
 
-/* --- SCHERMO SEMPRE ATTIVO --- */
+/* --- SCHERMO SEMPRE ATTIVO & RIATTIVAZIONE LIVE AL RIENTRO --- */
 
 async function requestScreenWakeLock() {
   if (!("wakeLock" in navigator)) return;
@@ -468,10 +521,23 @@ async function requestScreenWakeLock() {
   }
 }
 
+async function handleAppBecameActive() {
+  requestScreenWakeLock();
+  if (isUpdating || isLiveSyncing || isBackgroundSyncing || !currentRawData) return;
+  if (Date.now() - lastLiveSyncFinishedAt < 6000) return;
+
+  const scanResult = await fastScanWatchlistAndSync();
+  maybeRunBackgroundSync(scanResult);
+}
+
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") {
-    requestScreenWakeLock();
+    handleAppBecameActive();
   }
+});
+
+document.addEventListener("resume", () => {
+  handleAppBecameActive();
 });
 
 /* --- NAVIGAZIONE TAB + SWIPE --- */
@@ -712,8 +778,11 @@ async function checkExactLetterboxdProfile(username) {
     return null;
   }
 
-  // Tentativo 1: pagina profilo standard (con fallback automatico WebView)
-  const resp = await nativeHttpGet(`https://letterboxd.com/${encodeURIComponent(norm)}/`);
+  const resp = await nativeHttpGet(
+    `https://letterboxd.com/${encodeURIComponent(norm)}/`,
+    {},
+    { preferBrowser: true, waitSelector: "h1, .profile-name-wrap, .person-display-name", timeoutMs: 10000 }
+  );
   if (resp.ok && resp.text) {
     const doc = new DOMParser().parseFromString(resp.text, "text/html");
     if (!/Page not found|404/i.test(doc.title || "")) {
@@ -731,7 +800,6 @@ async function checkExactLetterboxdProfile(username) {
     }
   }
 
-  // Tentativo 2 (fallback anti-Cloudflare): feed RSS pubblico del profilo
   const rssResp = await nativeHttpGet(`https://letterboxd.com/${encodeURIComponent(norm)}/rss/`, {
     Accept: "application/rss+xml, application/xml, text/xml, */*"
   });
@@ -912,201 +980,134 @@ function handleManualUserInputChange() {
   }
 }
 
-/* --- SINCRONIZZAZIONE LIVE WATCHLIST AD OGNI ACCESSO (ANDROID) --- */
+/* --- SCANSIONE VELOCE WATCHLIST + RIMOZIONE IMMEDIATA + SCRAPING MIRATO --- */
 
-function parseLetterboxdWatchlistPage(html) {
-  const doc = new DOMParser().parseFromString(html, "text/html");
-  const films = [];
-  const seen = new Set();
-
-  const nodes = doc.querySelectorAll("[data-item-slug], [data-film-slug]");
-  nodes.forEach((node) => {
-    const slug = (
-      node.getAttribute("data-item-slug") ||
-      node.getAttribute("data-film-slug") ||
-      ""
-    )
-      .trim()
-      .toLowerCase();
-    if (!slug || seen.has(slug)) return;
-    seen.add(slug);
-
-    const img = node.querySelector("img");
-    let rawTitle = (
-      node.getAttribute("data-item-name") ||
-      node.getAttribute("data-film-name") ||
-      img?.getAttribute("alt") ||
-      ""
-    ).trim();
-
-    let year = null;
-    const yearMatch = rawTitle.match(/\s*\((\d{4})\)\s*$/);
-    if (yearMatch) {
-      year = parseInt(yearMatch[1], 10);
-      rawTitle = rawTitle.replace(/\s*\(\d{4}\)\s*$/, "").trim();
-    }
-
-    if (!rawTitle) {
-      rawTitle = slug
-        .split("-")
-        .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : ""))
-        .join(" ");
-    }
-
-    const rawSrc = img?.getAttribute("src") || "";
-    const posterUrl =
-      rawSrc.startsWith("https://") && !rawSrc.includes("empty-poster") ? rawSrc : null;
-
-    films.push({
-      slug,
-      title: rawTitle,
-      year,
-      letterboxd_url: `https://letterboxd.com/film/${slug}/`,
-      poster_url: posterUrl
-    });
-  });
-
-  const nextAnchor = doc.querySelector("a.next");
-  const nextHref = nextAnchor ? nextAnchor.getAttribute("href") : null;
-
-  return { films, nextHref };
-}
-
-async function fetchLiveWatchlistForUser(username) {
-  const allFilms = [];
-  const seenSlugs = new Set();
-  let nextUrl = `https://letterboxd.com/${encodeURIComponent(username)}/watchlist/`;
-  let pageCount = 0;
-  let isComplete = true;
-
-  while (nextUrl && pageCount < 10) {
-    const resp = await nativeHttpGet(
-      nextUrl,
-      {},
-      {
-        waitSelector: "[data-item-slug], [data-film-slug], .poster-list, .empty-text",
-        timeoutMs: 12000
-      }
-    );
-    if (!resp.ok || !resp.text) {
-      if (pageCount === 0) {
-        return { ok: false, isComplete: false, films: [] };
-      }
-      isComplete = false;
-      break;
-    }
-
-    const { films, nextHref } = parseLetterboxdWatchlistPage(resp.text);
-    films.forEach((f) => {
-      if (!seenSlugs.has(f.slug)) {
-        seenSlugs.add(f.slug);
-        allFilms.push(f);
-      }
-    });
-
-    pageCount += 1;
-    if (nextHref) {
-      nextUrl = nextHref.startsWith("http")
-        ? nextHref
-        : `https://letterboxd.com${nextHref.startsWith("/") ? "" : "/"}${nextHref}`;
-    } else {
-      nextUrl = null;
-    }
+async function fastScanWatchlistAndSync() {
+  const emptyResult = { addedSlugs: [], removedSlugs: [], userLinkChanged: false };
+  const browserPlugin = getLetterboxdBrowserPlugin();
+  if (
+    isLiveSyncing ||
+    !browserPlugin ||
+    typeof browserPlugin.scanWatchlists !== "function" ||
+    activeUsersData.length === 0
+  ) {
+    return emptyResult;
   }
 
-  if (nextUrl) isComplete = false;
-  return { ok: true, isComplete, films: allFilms };
-}
+  isLiveSyncing = true;
+  setHeaderStatusText("Controllo...");
 
-async function syncLiveWatchlistOnOpen() {
-  if (!hasNativeLetterboxdAccess() || activeUsersData.length === 0) {
-    return { added: 0, removed: 0 };
-  }
+  const addedSlugsSet = new Set();
+  const removedSlugsSet = new Set();
+  let removedLocallyCount = 0;
+  let userLinkChanged = false;
 
-  let addedCount = 0;
-  let removedCount = 0;
-  const usersToCheck = activeUsersData.slice(0, 5);
+  try {
+    const usernames = activeUsersData.slice(0, 5).map((u) => u.username);
+    const scanRes = await browserPlugin.scanWatchlists({ usernames, timeoutMs: 18000 });
+    const resultsMap = scanRes?.results || {};
 
-  const bySlug = new Map();
-  allItems.forEach((item) => {
-    const slug = extractFilmSlug(item.letterboxd_url);
-    if (slug) bySlug.set(slug, item);
-  });
+    const bySlug = new Map();
+    allItems.forEach((item) => {
+      const s = getItemSlug(item);
+      if (s) bySlug.set(s, item);
+    });
 
-  for (const userObj of usersToCheck) {
-    const uname = userObj.username;
-    const result = await fetchLiveWatchlistForUser(uname);
-    if (!result.ok) continue;
+    const localRemovals = loadLocalRemovals(currentUpdatedAt);
+    let removalsChanged = false;
 
-    const liveSlugSet = new Set(result.films.map((f) => f.slug));
+    for (const uname of usernames) {
+      const userRes = resultsMap[uname];
+      if (!userRes || !userRes.ok || !Array.isArray(userRes.slugs)) continue;
 
-    // Aggiungi nuovi titoli trovati live (anche se solo pagina 1)
-    for (let i = result.films.length - 1; i >= 0; i--) {
-      const f = result.films[i];
-      const existing = bySlug.get(f.slug);
-      if (existing) {
-        const usersList = getItemUsers(existing);
-        if (!usersList.includes(uname)) {
-          existing.users = [...usersList, uname];
-          addedCount += 1;
-        }
-      } else {
-        const newItem = {
-          title: f.title,
-          year: f.year,
-          letterboxd_url: f.letterboxd_url,
-          poster_url: f.poster_url,
-          rating: null,
-          runtime_minutes: null,
-          genres: [],
-          platforms: [],
-          checked: false,
-          tmdb_type: "movie",
-          users: [uname]
-        };
-        allItems.unshift(newItem);
-        bySlug.set(f.slug, newItem);
-        addedCount += 1;
-      }
-    }
+      const liveSlugSet = new Set(
+        userRes.slugs.map((s) => String(s || "").trim().toLowerCase()).filter(Boolean)
+      );
 
-    // Rimuovi titoli eliminati solo se siamo riusciti a leggere tutte le pagine
-    if (result.isComplete) {
-      for (let i = allItems.length - 1; i >= 0; i--) {
-        const item = allItems[i];
-        const slug = extractFilmSlug(item.letterboxd_url);
-        if (!slug) continue;
-        const usersList = getItemUsers(item);
-        if (usersList.includes(uname) && !liveSlugSet.has(slug)) {
-          const remaining = usersList.filter((u) => u !== uname);
-          if (remaining.length === 0) {
-            allItems.splice(i, 1);
-            bySlug.delete(slug);
-          } else {
-            item.users = remaining;
+      // 1. Verifica aggiunte: NON inserire titoli incompleti finché non ci sono tutte le info e la locandina
+      liveSlugSet.forEach((slug) => {
+        const existing = bySlug.get(slug);
+        if (existing) {
+          const usersList = getItemUsers(existing);
+          if (!usersList.includes(uname)) {
+            if (existing.checked && existing.poster_url) {
+              existing.users = [...usersList, uname];
+              userLinkChanged = true;
+            } else {
+              addedSlugsSet.add(slug);
+            }
           }
-          removedCount += 1;
+        } else {
+          addedSlugsSet.add(slug);
+        }
+      });
+
+      // 2. Rimozione immediata dei titoli tolti (solo se la scansione di tutte le pagine è completa)
+      if (userRes.complete) {
+        for (let i = allItems.length - 1; i >= 0; i--) {
+          const item = allItems[i];
+          const slug = getItemSlug(item);
+          if (!slug) continue;
+          const usersList = getItemUsers(item);
+          if (usersList.includes(uname) && !liveSlugSet.has(slug)) {
+            const remaining = usersList.filter((u) => u !== uname);
+            if (remaining.length === 0) {
+              allItems.splice(i, 1);
+              bySlug.delete(slug);
+            } else {
+              item.users = remaining;
+            }
+            removedSlugsSet.add(slug);
+            removedLocallyCount += 1;
+
+            if (!Array.isArray(localRemovals[uname])) localRemovals[uname] = [];
+            if (!localRemovals[uname].includes(slug)) {
+              localRemovals[uname].push(slug);
+              removalsChanged = true;
+            }
+          }
         }
       }
     }
-  }
 
-  if (addedCount > 0 || removedCount > 0) {
-    activeUsersData.forEach((u) => {
-      u.count = allItems.filter((item) => getItemUsers(item).includes(u.username)).length;
-    });
-    renderUsersFilterBar();
-    refreshDynamicFiltersAndList();
-    if (currentRawData) {
-      const baseMeta = metaInfo.textContent.replace(/\s*·\s*Live.*$/, "");
-      metaInfo.textContent = `${baseMeta} · Live (+${addedCount}/-${removedCount})`;
+    if (removalsChanged) {
+      saveLocalRemovals(currentUpdatedAt, localRemovals);
     }
+
+    if (removedLocallyCount > 0 || userLinkChanged) {
+      activeUsersData.forEach((u) => {
+        u.count = allItems.filter((item) => getItemUsers(item).includes(u.username)).length;
+      });
+      renderUsersFilterBar();
+      refreshDynamicFiltersAndList();
+    }
+
+    const addedCount = addedSlugsSet.size;
+    if (addedCount > 0) {
+      setHeaderStatusText(`+${addedCount} ${addedCount === 1 ? "nuovo" : "nuovi"} · Sync...`);
+    } else if (removedLocallyCount > 0) {
+      setHeaderStatusText(
+        `-${removedLocallyCount} ${removedLocallyCount === 1 ? "rimosso" : "rimossi"}`,
+        3500
+      );
+    } else {
+      setHeaderStatusText("");
+    }
+  } catch {
+    setHeaderStatusText("");
+  } finally {
+    isLiveSyncing = false;
+    lastLiveSyncFinishedAt = Date.now();
   }
 
-  return { added: addedCount, removed: removedCount };
+  return {
+    addedSlugs: Array.from(addedSlugsSet),
+    removedSlugs: Array.from(removedSlugsSet),
+    userLinkChanged
+  };
 }
 
-/* --- CONFRONTO VARIAZIONI E AVVISO BACKGROUND --- */
+/* --- CONFRONTO VARIAZIONI E BANNER BACKGROUND --- */
 
 function computeDataDiff(oldItems, newItems) {
   const oldMap = new Map();
@@ -1163,23 +1164,47 @@ function computeDataDiff(oldItems, newItems) {
   if (newExpiring > 0) parts.push(`${newExpiring} in scadenza`);
 
   return {
+    addedTitles,
+    removedTitles,
     hasChanges: parts.length > 0,
-    summary: parts.length > 0 ? parts.join(" · ") : "Nessuna variazione rilevata"
+    summary: parts.length > 0 ? parts.join(" · ") : "Nessuna variazione"
   };
 }
 
-function showBackgroundReloadBanner(freshData) {
+function showAutoReloadedToast(diffSummary) {
+  clearTimeout(bannerAutoHideTimer);
+  pendingFreshData = null;
+  bgSyncTitle.textContent = "Watchlist aggiornata";
+  bgSyncDetail.textContent = diffSummary || "Nuovi titoli aggiunti";
+  bgSyncReloadBtn.classList.add("hidden");
+  bgSyncBanner.classList.remove("hidden");
+  bannerAutoHideTimer = setTimeout(() => {
+    hideBackgroundReloadBanner();
+  }, 4500);
+}
+
+function showBackgroundReloadBanner(freshData, diff) {
+  clearTimeout(bannerAutoHideTimer);
   pendingFreshData = freshData;
-  const diff = computeDataDiff(baselineItemsSnapshot, freshData.movies || []);
-  bgSyncTitle.textContent = diff.hasChanges
-    ? "Aggiornamento completato · Novità disponibili"
-    : "Aggiornamento giornaliero completato";
+  bgSyncTitle.textContent = "Aggiornamento pronto";
   bgSyncDetail.textContent = diff.summary;
+  bgSyncReloadBtn.classList.remove("hidden");
   bgSyncBanner.classList.remove("hidden");
 }
 
 function hideBackgroundReloadBanner() {
+  clearTimeout(bannerAutoHideTimer);
   bgSyncBanner.classList.add("hidden");
+}
+
+function applyFreshDataAndSaveCache(freshData) {
+  saveLocalRemovals(null, null);
+  try {
+    localStorage.setItem(STORAGE_CACHED_DATA_KEY, JSON.stringify(freshData));
+  } catch {
+    // Ignora
+  }
+  applyLoadedData(freshData);
 }
 
 function applyPendingFreshData() {
@@ -1190,14 +1215,7 @@ function applyPendingFreshData() {
   const fresh = pendingFreshData;
   pendingFreshData = null;
   hideBackgroundReloadBanner();
-
-  try {
-    localStorage.setItem(STORAGE_CACHED_DATA_KEY, JSON.stringify(fresh));
-  } catch {
-    // Ignora
-  }
-
-  applyLoadedData(fresh);
+  applyFreshDataAndSaveCache(fresh);
 }
 
 /* --- GESTIONE BOTTOM NAV & PANNELLI --- */
@@ -1327,7 +1345,7 @@ function prepareConfirmView() {
   }
 
   modalConfirmDesc.textContent =
-    "Avvia l'aggiornamento su GitHub Actions: i nuovi dati compariranno automaticamente al termine (1–2 minuti).";
+    "Avvia la verifica completa su GitHub Actions: i nuovi dati compariranno automaticamente al termine (1–2 minuti).";
 
   const savedToken = loadGithubToken();
   if (savedToken) {
@@ -1390,11 +1408,16 @@ function setUpdatingUi(running, lineText = "") {
   }
 }
 
-function setBackgroundSyncUi(running) {
+function setBackgroundSyncUi(running, headerShortText = "") {
   isBackgroundSyncing = running;
   navUpdateBtn.classList.toggle("is-loading", running || isUpdating);
   if (!isUpdating) {
     updateNavLabel.textContent = running ? "Sync..." : "Aggiorna";
+  }
+  if (running && headerShortText) {
+    setHeaderStatusText(headerShortText);
+  } else if (!running && !isLiveSyncing) {
+    setHeaderStatusText("");
   }
 }
 
@@ -1620,6 +1643,7 @@ async function saveUsersSheetChanges() {
   const extraCopy = [...draftExtraUsers];
   closeAllSheets();
   await triggerGithubUpdate({
+    sync_mode: "full",
     update_users_list: "true",
     extra_users: extraCopy.join(",")
   });
@@ -1704,7 +1728,7 @@ async function triggerLocalUpdate() {
   }
 }
 
-/* --- AGGIORNAMENTO ONLINE (GITHUB ACTIONS: MANUALE E BACKGROUND) --- */
+/* --- AGGIORNAMENTO ONLINE (GITHUB ACTIONS: MIRATO E GIORNALIERO) --- */
 
 function githubHeaders(token) {
   return {
@@ -1744,7 +1768,7 @@ async function waitForPagesPublishAndFetch(previousUpdatedAt, onStatus = null) {
   const dataUrl = isCapacitorApp() ? REMOTE_DATA_URL : "./data.json";
 
   for (let attempt = 0; attempt < 30; attempt++) {
-    await sleep(4000);
+    await sleep(3500);
     try {
       const resp = await fetch(`${dataUrl}?t=${Date.now()}`, { cache: "no-store" });
       if (!resp.ok) continue;
@@ -1759,7 +1783,15 @@ async function waitForPagesPublishAndFetch(previousUpdatedAt, onStatus = null) {
   return null;
 }
 
-async function triggerBackgroundGithubSync() {
+async function triggerBackgroundGithubSync(options = {}) {
+  const {
+    mode = "full",
+    targetSlugs = [],
+    removedSlugs = [],
+    autoReloadOnComplete = false,
+    silentNoBanner = false
+  } = options;
+
   if (isLocalMode() || isUpdating || isBackgroundSyncing) return;
   const token = loadGithubToken();
   if (!token) return;
@@ -1767,9 +1799,18 @@ async function triggerBackgroundGithubSync() {
   const previousUpdatedAt = currentUpdatedAt;
   const { owner, repo, workflow, branch } = GITHUB_CONFIG;
 
-  setBackgroundSyncUi(true);
+  const headerText =
+    targetSlugs.length > 0
+      ? `+${targetSlugs.length} ${targetSlugs.length === 1 ? "nuovo" : "nuovi"} · Sync...`
+      : mode === "full"
+        ? "Sync giornaliero..."
+        : "";
+
+  setBackgroundSyncUi(true, headerText);
   try {
-    localStorage.setItem(STORAGE_LAST_DAILY_SYNC_DATE_KEY, getLocalDateKey());
+    if (mode === "full") {
+      localStorage.setItem(STORAGE_LAST_DAILY_SYNC_DATE_KEY, getLocalDateKey());
+    }
     localStorage.setItem(STORAGE_LAST_BG_SYNC_TS_KEY, String(Date.now()));
   } catch {
     // Ignora
@@ -1789,7 +1830,14 @@ async function triggerBackgroundGithubSync() {
       const dispatchResp = await fetch(dispatchUrl, {
         method: "POST",
         headers: { ...githubHeaders(token), "Content-Type": "application/json" },
-        body: JSON.stringify({ ref: branch })
+        body: JSON.stringify({
+          ref: branch,
+          inputs: {
+            sync_mode: mode,
+            target_slugs: targetSlugs.join(","),
+            removed_slugs: removedSlugs.join(",")
+          }
+        })
       });
 
       if (!dispatchResp.ok) {
@@ -1798,7 +1846,7 @@ async function triggerBackgroundGithubSync() {
       }
 
       for (let i = 0; i < 20; i++) {
-        await sleep(3000);
+        await sleep(2500);
         const runs = await fetchLatestDispatchRun(token);
         if (runs) {
           const found = runs.find((r) => r.id > previousRunId);
@@ -1824,7 +1872,7 @@ async function triggerBackgroundGithubSync() {
         finalRun = await resp.json();
         if (finalRun.status === "completed") break;
       }
-      await sleep(5000);
+      await sleep(4000);
     }
 
     if (finalRun.status !== "completed" || finalRun.conclusion !== "success") {
@@ -1835,37 +1883,79 @@ async function triggerBackgroundGithubSync() {
     const freshData = await waitForPagesPublishAndFetch(previousUpdatedAt);
     setBackgroundSyncUi(false);
 
-    if (freshData) {
-      showBackgroundReloadBanner(freshData);
+    if (!freshData) return;
+
+    const diff = computeDataDiff(baselineItemsSnapshot, freshData.movies || []);
+
+    if (autoReloadOnComplete || diff.addedTitles > 0) {
+      applyFreshDataAndSaveCache(freshData);
+      if (!silentNoBanner && diff.hasChanges) {
+        showAutoReloadedToast(diff.summary);
+      }
+    } else if (silentNoBanner) {
+      applyFreshDataAndSaveCache(freshData);
+    } else if (diff.hasChanges) {
+      showBackgroundReloadBanner(freshData, diff);
+    } else {
+      applyFreshDataAndSaveCache(freshData);
     }
   } catch {
     setBackgroundSyncUi(false);
   }
 }
 
-function maybeRunDailyBackgroundSync(liveSyncResult = { added: 0, removed: 0 }) {
+function maybeRunBackgroundSync(scanResult = { addedSlugs: [], removedSlugs: [], userLinkChanged: false }) {
   if (isLocalMode() || isUpdating || isBackgroundSyncing) return;
   if (!loadGithubToken()) return;
 
   const todayKey = getLocalDateKey();
-  const dataDateKey = currentUpdatedAt ? getLocalDateKey(new Date(currentUpdatedAt)) : "";
+  const fullSyncDateKey = currentFullSyncAt ? getLocalDateKey(new Date(currentFullSyncAt)) : "";
 
-  let lastTriggeredDate = "";
+  let lastDailyDate = "";
   let lastBgTs = 0;
   try {
-    lastTriggeredDate = localStorage.getItem(STORAGE_LAST_DAILY_SYNC_DATE_KEY) || "";
+    lastDailyDate = localStorage.getItem(STORAGE_LAST_DAILY_SYNC_DATE_KEY) || "";
     lastBgTs = parseInt(localStorage.getItem(STORAGE_LAST_BG_SYNC_TS_KEY) || "0", 10) || 0;
   } catch {
     // Ignora
   }
 
-  const needsDailyStreamingSync = dataDateKey !== todayKey && lastTriggeredDate !== todayKey;
-  const hasLiveWatchlistDelta =
-    (liveSyncResult.added > 0 || liveSyncResult.removed > 0) &&
-    Date.now() - lastBgTs > 10 * 60 * 1000;
+  const addedSlugs = Array.isArray(scanResult.addedSlugs) ? scanResult.addedSlugs : [];
+  const removedSlugs = Array.isArray(scanResult.removedSlugs) ? scanResult.removedSlugs : [];
+  const hasAdded = addedSlugs.length > 0;
+  const hasRemoved = removedSlugs.length > 0;
+  const needsDailyFullSync = fullSyncDateKey !== todayKey && lastDailyDate !== todayKey;
 
-  if (needsDailyStreamingSync || hasLiveWatchlistDelta) {
-    triggerBackgroundGithubSync();
+  if (needsDailyFullSync) {
+    triggerBackgroundGithubSync({
+      mode: "full",
+      targetSlugs: addedSlugs,
+      removedSlugs,
+      autoReloadOnComplete: hasAdded
+    });
+    return;
+  }
+
+  if (hasAdded) {
+    if (Date.now() - lastBgTs < 45 * 1000) return;
+    triggerBackgroundGithubSync({
+      mode: "targeted",
+      targetSlugs: addedSlugs,
+      removedSlugs,
+      autoReloadOnComplete: true
+    });
+    return;
+  }
+
+  if (hasRemoved || scanResult.userLinkChanged) {
+    if (Date.now() - lastBgTs < 45 * 1000) return;
+    triggerBackgroundGithubSync({
+      mode: "targeted",
+      targetSlugs: [],
+      removedSlugs,
+      autoReloadOnComplete: false,
+      silentNoBanner: true
+    });
   }
 }
 
@@ -1902,8 +1992,10 @@ async function triggerGithubUpdate(workflowInputs = null) {
     const existingRuns = await fetchLatestDispatchRun(token);
     const previousRunId = existingRuns && existingRuns.length > 0 ? existingRuns[0].id : 0;
 
-    const dispatchBody = { ref: branch };
-    if (workflowInputs) dispatchBody.inputs = workflowInputs;
+    const dispatchBody = {
+      ref: branch,
+      inputs: workflowInputs || { sync_mode: "full" }
+    };
 
     const dispatchUrl = `https://api.github.com/repos/${owner}/${repo}/actions/workflows/${encodeURIComponent(workflow)}/dispatches`;
     const dispatchResp = await fetch(dispatchUrl, {
@@ -2009,13 +2101,12 @@ async function triggerGithubUpdate(workflowInputs = null) {
 
     if (freshData) {
       try {
-        localStorage.setItem(STORAGE_CACHED_DATA_KEY, JSON.stringify(freshData));
         localStorage.setItem(STORAGE_LAST_DAILY_SYNC_DATE_KEY, getLocalDateKey());
       } catch {
         // Ignora
       }
       const diff = computeDataDiff(baselineItemsSnapshot, freshData.movies || []);
-      applyLoadedData(freshData);
+      applyFreshDataAndSaveCache(freshData);
       openModal("feedback", {
         title: "Watchlist aggiornata",
         text: diff.hasChanges
@@ -2204,22 +2295,51 @@ async function fetchWatchlistData() {
   }
 }
 
+function applyLocalRemovalsToItems(items, updatedAt) {
+  const byUser = loadLocalRemovals(updatedAt);
+  const removedUsers = Object.keys(byUser);
+  if (removedUsers.length === 0) return items;
+
+  const result = [];
+  items.forEach((item) => {
+    const slug = getItemSlug(item);
+    let users = getItemUsers(item);
+    if (slug && users.length > 0) {
+      users = users.filter((u) => !(Array.isArray(byUser[u]) && byUser[u].includes(slug)));
+      if (users.length === 0) return;
+      result.push({ ...item, users });
+    } else {
+      result.push(item);
+    }
+  });
+  return result;
+}
+
 function applyLoadedData(data) {
   currentRawData = data;
   currentUpdatedAt = data.updated_at || null;
-  const movies = Array.isArray(data.movies) ? data.movies : [];
-  baselineItemsSnapshot = movies.map((m) => ({
+  currentFullSyncAt = data.full_sync_at || data.updated_at || null;
+
+  const rawMovies = Array.isArray(data.movies) ? data.movies : [];
+  baselineItemsSnapshot = rawMovies.map((m) => ({
     ...m,
     platforms: Array.isArray(m.platforms) ? m.platforms.map((p) => ({ ...p })) : [],
     users: Array.isArray(m.users) ? [...m.users] : []
   }));
-  allItems = movies.map((m) => ({
+
+  initUsersFromData(data);
+
+  const cloned = rawMovies.map((m) => ({
     ...m,
     platforms: Array.isArray(m.platforms) ? [...m.platforms] : [],
     users: Array.isArray(m.users) ? [...m.users] : []
   }));
+  allItems = applyLocalRemovalsToItems(cloned, currentUpdatedAt);
 
-  initUsersFromData(data);
+  activeUsersData.forEach((u) => {
+    u.count = allItems.filter((item) => getItemUsers(item).includes(u.username)).length;
+  });
+
   renderHeader(data);
   renderErrors(data.errors || []);
   renderUsersFilterBar();
@@ -2235,12 +2355,13 @@ async function loadData(options = {}) {
     applyLoadedData(data);
 
     if (runAutoSync) {
-      const liveResult = await syncLiveWatchlistOnOpen();
-      maybeRunDailyBackgroundSync(liveResult);
+      const scanResult = await fastScanWatchlistAndSync();
+      maybeRunBackgroundSync(scanResult);
     }
   } catch (err) {
     setStatusDot("error");
-    metaInfo.textContent = "Errore di caricamento dati";
+    baseHeaderMetaText = "Errore caricamento";
+    metaInfo.textContent = baseHeaderMetaText;
     renderErrors([{ code: "LOAD_ERROR", stage: "app", message: err.message }]);
     renderCollection(moviesContainer, [], "Nessun film da mostrare.");
     renderCollection(seriesContainer, [], "Nessuna serie TV da mostrare.");
@@ -2249,20 +2370,24 @@ async function loadData(options = {}) {
   }
 }
 
-function renderHeader(data) {
-  const user = data.username || "utente";
-  const dateText = data.updated_at
-    ? new Date(data.updated_at).toLocaleString("it-IT", {
-        day: "2-digit",
-        month: "short",
-        hour: "2-digit",
-        minute: "2-digit"
-      })
-    : "mai aggiornato";
+function formatCompactUpdateTime(isoString) {
+  if (!isoString) return "Mai aggiornato";
+  const dt = new Date(isoString);
+  if (Number.isNaN(dt.getTime())) return "Mai aggiornato";
 
-  const extraCount = Math.max(0, activeUsersData.length - 1);
-  const extraLabel = extraCount > 0 ? ` +${extraCount}` : "";
-  metaInfo.textContent = `@${user}${extraLabel} · Aggiornato ${dateText}`;
+  const timeStr = dt.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+  if (getLocalDateKey(dt) === getLocalDateKey()) {
+    return `Aggiornato ${timeStr}`;
+  }
+  const dayStr = dt.toLocaleDateString("it-IT", { day: "2-digit", month: "short" });
+  return `Aggiornato ${dayStr}, ${timeStr}`;
+}
+
+function renderHeader(data) {
+  baseHeaderMetaText = formatCompactUpdateTime(data.updated_at);
+  if (!isLiveSyncing && !isBackgroundSyncing) {
+    metaInfo.textContent = baseHeaderMetaText;
+  }
 
   const hasErrors = Array.isArray(data.errors) && data.errors.length > 0;
   if (data.status === "error") {
@@ -2504,7 +2629,6 @@ function renderActiveFiltersStrip() {
     });
   }
 
-  // Utenti nella barra alta: impossibile rimuovere l'ultimo utente rimasto
   const hasUserFilter = activeUsersData.length > 1 && selectedUsers.size < activeUsersData.length;
   if (hasUserFilter) {
     const selectedArr = Array.from(selectedUsers);
@@ -2945,7 +3069,7 @@ bottomNav.addEventListener("click", (e) => {
     if (isBackgroundSyncing) {
       openModal("feedback", {
         title: "Sincronizzazione già attiva",
-        text: "L'aggiornamento giornaliero è già in esecuzione in background. Riceverai un avviso appena pronto.",
+        text: "L'aggiornamento è già in esecuzione in background. I dati si ricaricheranno appena pronti.",
         isError: false
       });
       return;
@@ -3042,7 +3166,7 @@ filterBar.addEventListener("click", (e) => {
   if (!btn) return;
   activeFilter = btn.dataset.filter;
   filterBar.querySelectorAll(".chip-btn").forEach((b) => {
-    b.classList.toggle("active", b === btn);
+    b.classList.toggle("active", b.dataset.filter === btn.dataset.filter);
   });
   applyFilters();
 });
