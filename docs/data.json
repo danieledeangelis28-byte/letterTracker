@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T18:46:01+00:00",
+  "updated_at": "2026-12-07T18:47:36+00:00",
   "full_sync_at": "2026-12-07T18:06:39+00:00",
   "sync_mode": "targeted",
   "username": "Daniele_28",
@@ -8,7 +8,7 @@
       "username": "daniele_28",
       "display_name": "Daniele_28",
       "is_owner": true,
-      "count": 141
+      "count": 142
     },
     {
       "username": "chri__",
@@ -47,6 +47,36 @@
   "status": "ok",
   "errors": [],
   "movies": [
+    {
+      "slug": "rocky-ii",
+      "title": "Rocky II",
+      "year": 1979,
+      "runtime_minutes": 119,
+      "tmdb_id": 1367,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/rocky-ii/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/vJKa9utvX1kNDCDKYdMDSzCOyX5.jpg",
+      "rating": 3.85,
+      "vote_count": 435211,
+      "users": [
+        "daniele_28"
+      ],
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://www.themoviedb.org/movie/1367-rocky-ii/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true
+    },
     {
       "slug": "crime-novel",
       "title": "Crime Novel",
