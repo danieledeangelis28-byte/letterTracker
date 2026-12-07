@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T20:12:09+00:00",
+  "updated_at": "2026-12-07T15:37:31+00:00",
   "username": "Daniele_28",
   "users": [
     {
@@ -111,6 +111,7 @@
           "name": "Prime Video",
           "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.ab11653b-2cf7-46dd-bb37-fbf199a3a5ab",
           "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -227,8 +228,9 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.030bd4c8-654d-4727-a49b-e910b6a8095f",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.3378a0c9-1d58-4261-953a-d389f7226a68",
           "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -520,6 +522,7 @@
           "name": "Prime Video",
           "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.ad406905-63fc-4592-81ad-e9f97da4aa2b",
           "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -675,6 +678,7 @@
           "name": "Prime Video",
           "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.4eb84eac-0052-de32-885d-28b1841b9970",
           "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -748,6 +752,7 @@
           "name": "Prime Video",
           "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.8694a84a-d04f-414a-b865-dc148ff3d751",
           "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -780,6 +785,7 @@
           "name": "Disney+",
           "url": "https://www.disneyplus.com/browse/entity-9dbf4c36-2edb-4f10-9515-91174e86e840",
           "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -829,6 +835,7 @@
           "name": "Prime Video",
           "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.c8b6b788-95ee-1a10-9b93-672cd7835109",
           "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -859,6 +866,7 @@
           "name": "Prime Video",
           "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.28e813fe-44ca-4cd3-b548-5f18b85cb1fa",
           "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -884,16 +892,7 @@
         "Thriller",
         "Dramma"
       ],
-      "platforms": [
-        {
-          "id": "prime",
-          "name": "Prime Video",
-          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.c0bbf790-cef4-93ab-c534-ce368ba03611",
-          "verified": true,
-          "expires_soon": false,
-          "expires_on": null
-        }
-      ],
+      "platforms": [],
       "checked": true,
       "poster_url": "https://image.tmdb.org/t/p/w342/c2e0l4X8Owpcfuy8MTEmVji763s.jpg"
     },
@@ -1074,6 +1073,7 @@
           "name": "Prime Video",
           "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.deb6460c-696b-3be6-94a1-0959ac7dc85c",
           "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -1192,6 +1192,7 @@
           "name": "Prime Video",
           "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.66cccfcb-d0ca-479a-b480-6ea9c7ac0f16",
           "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -1223,6 +1224,7 @@
           "name": "Prime Video",
           "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.0bfcc0a7-95a7-480e-8e15-44fca849c8ba",
           "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -1276,6 +1278,7 @@
           "name": "Disney+",
           "url": "https://www.disneyplus.com/browse/entity-d2bb248e-f448-442c-9063-3bf24723f278",
           "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -1352,6 +1355,7 @@
           "name": "Prime Video",
           "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.c3911f1e-c3da-4d60-ab90-52f6a1f75d3a",
           "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -1382,6 +1386,7 @@
           "name": "Prime Video",
           "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.f83c3e80-4b2d-4774-96bd-dfe2ba2928ce",
           "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -1413,6 +1418,7 @@
           "name": "Prime Video",
           "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.45aeeef1-6b80-44b9-ae1d-db5b463036c9",
           "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -1465,6 +1471,7 @@
           "name": "Prime Video",
           "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.60b83cfe-a8f0-9679-2347-f36207d18fd2",
           "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -1495,6 +1502,7 @@
           "name": "Prime Video",
           "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.de2d9316-f56e-43a6-866f-48ecd3c05f33",
           "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -1526,6 +1534,7 @@
           "name": "Disney+",
           "url": "https://www.disneyplus.com/browse/entity-733df76b-d280-4f96-b13e-3b0c0c345dee",
           "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -1620,6 +1629,7 @@
           "name": "Netflix",
           "url": "https://www.netflix.com/title/81178299",
           "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         },
@@ -1628,6 +1638,7 @@
           "name": "Prime Video",
           "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.cababce2-0acd-c466-6094-43365700b478",
           "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -1742,6 +1753,7 @@
           "name": "Prime Video",
           "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.25d89cab-6718-49a4-a374-6f4fdb80a013",
           "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -1815,6 +1827,7 @@
           "name": "Prime Video",
           "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.52a9f749-0b9d-7f04-251c-cd1a22161352",
           "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -1888,6 +1901,7 @@
           "name": "Prime Video",
           "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.84b72343-e49d-a8c5-7614-f782d51da940",
           "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -1919,6 +1933,7 @@
           "name": "Prime Video",
           "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.4ab860dd-cbb2-7bf0-4044-faaaa83f532e",
           "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -1974,6 +1989,7 @@
           "name": "Disney+",
           "url": "https://www.disneyplus.com/browse/entity-ac6ead04-e7cc-44b1-bfe8-91f4c489c1e2",
           "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -2004,6 +2020,7 @@
           "name": "Disney+",
           "url": "https://www.disneyplus.com/browse/entity-b81b083c-e96e-4fbc-9357-82452b29ca97",
           "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -2079,6 +2096,7 @@
           "name": "Netflix",
           "url": "https://www.netflix.com/title/81444818",
           "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -2152,6 +2170,7 @@
           "name": "Netflix",
           "url": "https://www.netflix.com/title/60010875",
           "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -2202,8 +2221,9 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.c6a9f792-1ba0-5818-6e89-54f8350da6fb",
-          "verified": true,
+          "url": "https://www.themoviedb.org/movie/65754-the-girl-with-the-dragon-tattoo/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
           "expires_soon": false,
           "expires_on": null
         }
@@ -2256,8 +2276,9 @@
         {
           "id": "disney",
           "name": "Disney+",
-          "url": "https://www.disneyplus.com/browse/entity-858f34fa-331d-4708-9950-2eb4b41b4e35",
-          "verified": true,
+          "url": "https://www.themoviedb.org/movie/9595-hot-shots/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
           "expires_soon": false,
           "expires_on": null
         }
@@ -2288,8 +2309,9 @@
         {
           "id": "disney",
           "name": "Disney+",
-          "url": "https://www.disneyplus.com/browse/entity-777fb8fd-e593-42d3-af44-680267ad22ec",
-          "verified": true,
+          "url": "https://www.themoviedb.org/movie/8007-behind-enemy-lines/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
           "expires_soon": false,
           "expires_on": null
         }
@@ -2320,8 +2342,9 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.96b8a66a-3916-1663-2366-f5656807eded",
-          "verified": true,
+          "url": "https://www.themoviedb.org/movie/146198-triple-9/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
           "expires_soon": false,
           "expires_on": null
         }
@@ -2353,8 +2376,9 @@
         {
           "id": "netflix",
           "name": "Netflix",
-          "url": "https://www.netflix.com/title/80017529",
-          "verified": true,
+          "url": "https://www.themoviedb.org/movie/205775-in-the-heart-of-the-sea/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
           "expires_soon": false,
           "expires_on": null
         }
@@ -2429,8 +2453,9 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.de8a34b2-8a60-4aad-88e8-04dc82c6fd8e",
-          "verified": true,
+          "url": "https://www.themoviedb.org/movie/270303-it-follows/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
           "expires_soon": false,
           "expires_on": null
         }
@@ -2480,8 +2505,9 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.8c42addd-cf15-4b9e-abd7-f5a951b1fb45",
-          "verified": true,
+          "url": "https://www.themoviedb.org/movie/1417-el-laberinto-del-fauno/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
           "expires_soon": false,
           "expires_on": null
         }
@@ -2746,8 +2772,9 @@
         {
           "id": "netflix",
           "name": "Netflix",
-          "url": "https://www.netflix.com/title/80223997",
-          "verified": true,
+          "url": "https://www.themoviedb.org/movie/568091-fractured/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
           "expires_soon": false,
           "expires_on": null
         }
@@ -2793,7 +2820,17 @@
       "genres": [
         "Dramma"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://www.themoviedb.org/movie/2567-the-aviator/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
       "checked": true,
       "poster_url": "https://image.tmdb.org/t/p/w342/tYAtvKrWCi9no7cmxNCEPHjtyxt.jpg"
     },
@@ -2819,8 +2856,9 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.68a9f6c8-acc8-f1a4-d982-d44ffb96ca37",
-          "verified": true,
+          "url": "https://www.themoviedb.org/movie/605-the-matrix-revolutions/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
           "expires_soon": false,
           "expires_on": null
         }
@@ -2850,8 +2888,9 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.4d5ec1cc-1322-43d8-95ff-ebc0f57fc3e7",
-          "verified": true,
+          "url": "https://www.themoviedb.org/movie/458305-vivarium/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
           "expires_soon": false,
           "expires_on": null
         }
@@ -2939,7 +2978,17 @@
         "Dramma",
         "Guerra"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://www.themoviedb.org/movie/11778-the-deer-hunter/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
       "checked": true,
       "poster_url": "https://image.tmdb.org/t/p/w342/6RIxtQPweBPEu9y3OBN99mFUfqz.jpg"
     },
@@ -3009,8 +3058,9 @@
         {
           "id": "netflix",
           "name": "Netflix",
-          "url": "https://www.netflix.com/title/81507921",
-          "verified": true,
+          "url": "https://www.themoviedb.org/movie/1062722-frankenstein/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
           "expires_soon": false,
           "expires_on": null
         }
@@ -3124,8 +3174,9 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.11a4b8d8-1668-4e0b-b9cf-92084aa5ebe6",
-          "verified": true,
+          "url": "https://www.themoviedb.org/movie/28-apocalypse-now/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
           "expires_soon": false,
           "expires_on": null
         }
@@ -3155,8 +3206,9 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.e3127a26-c4a9-4dd0-9491-afdae2effd54",
-          "verified": true,
+          "url": "https://www.themoviedb.org/movie/98-gladiator/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
           "expires_soon": false,
           "expires_on": null
         }
@@ -3186,8 +3238,9 @@
         {
           "id": "netflix",
           "name": "Netflix",
-          "url": "https://www.netflix.com/title/26797528",
-          "verified": true,
+          "url": "https://www.themoviedb.org/movie/745-the-sixth-sense/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
           "expires_soon": false,
           "expires_on": null
         }
@@ -3302,8 +3355,9 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.9abc6dc5-df3b-599b-3b6f-2cb5083947cd",
-          "verified": true,
+          "url": "https://www.themoviedb.org/movie/406-la-haine/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
           "expires_soon": false,
           "expires_on": null
         }
