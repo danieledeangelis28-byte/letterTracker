@@ -1978,17 +1978,5 @@
     "letterboxd_url": "https://letterboxd.com/film/rocky/",
     "details_fetched": true,
     "rating_fetched": true
-  },
-  "rocky-ii": {
-    "title": "Rocky II",
-    "year": 1979,
-    "runtime_minutes": 119,
-    "tmdb_id": 1367,
-    "tmdb_type": "movie",
-    "letterboxd_rating": 3.85,
-    "letterboxd_vote_count": 435181,
-    "letterboxd_url": "https://letterboxd.com/film/rocky-ii/",
-    "details_fetched": true,
-    "rating_fetched": true
   }
 }
