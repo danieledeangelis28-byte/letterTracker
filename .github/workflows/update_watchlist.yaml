@@ -3,6 +3,21 @@ name: Aggiorna Watchlist
 on:
   workflow_dispatch:
     inputs:
+      sync_mode:
+        description: "Modalità sincronizzazione (full / targeted)"
+        required: false
+        default: "full"
+        type: string
+      target_slugs:
+        description: "Slug nuovi da verificare in modalità targeted"
+        required: false
+        default: ""
+        type: string
+      removed_slugs:
+        description: "Slug rimossi segnalati dall'app"
+        required: false
+        default: ""
+        type: string
       extra_users:
         description: "Username extra separati da virgola"
         required: false
@@ -39,6 +54,9 @@ jobs:
           LETTERBOXD_USERNAME: ${{ secrets.LETTERBOXD_USERNAME }}
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
           MOTN_API_KEY: ${{ secrets.MOTN_API_KEY }}
+          SYNC_MODE: ${{ github.event.inputs.sync_mode }}
+          TARGET_SLUGS: ${{ github.event.inputs.target_slugs }}
+          REMOVED_SLUGS: ${{ github.event.inputs.removed_slugs }}
           EXTRA_USERS_INPUT: ${{ github.event.inputs.extra_users }}
           UPDATE_USERS_LIST: ${{ github.event.inputs.update_users_list }}
         run: python src/main.py
