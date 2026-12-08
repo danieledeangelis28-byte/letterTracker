@@ -46,17 +46,19 @@
         <div id="tab-indicator" class="tab-indicator" aria-hidden="true"></div>
       </nav>
 
-      <!-- BARRA DI RICERCA A SCOMPARSA -->
-      <div id="search-drawer" class="search-drawer hidden">
-        <div class="search-input-wrap">
-          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input id="search-input" type="search" placeholder="Cerca titolo, anno o genere..." autocomplete="off" />
-          <button id="search-clear" type="button" class="search-clear hidden" aria-label="Svuota ricerca">×</button>
+      <!-- BARRA DI RICERCA A SCOMPARSA FLUIDA -->
+      <div id="search-drawer" class="search-drawer" aria-hidden="true" inert>
+        <div class="search-drawer-inner">
+          <div class="search-input-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="search-input" type="search" placeholder="Cerca titolo, anno o genere..." autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" />
+            <button id="search-clear" type="button" class="search-clear hidden" aria-label="Svuota ricerca">×</button>
+          </div>
+          <button id="search-close-btn" type="button" class="search-close-btn">Chiudi</button>
         </div>
-        <button id="search-close-btn" type="button" class="search-close-btn">Chiudi</button>
       </div>
     </header>
 
@@ -210,27 +212,25 @@
 
         <div class="sheet-section">
           <span class="sheet-label">Genere</span>
-          <div id="genre-dropdown" class="custom-select">
-            <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+          <div id="genre-dropdown" class="custom-select" data-picker-title="Seleziona genere">
+            <button type="button" class="custom-select-trigger" aria-haspopup="dialog" aria-expanded="false">
               <span class="custom-select-value">Tutti i generi</span>
               <svg class="custom-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="6 9 12 15 18 9"></polyline>
               </svg>
             </button>
-            <div class="custom-select-menu hidden" role="listbox"></div>
           </div>
         </div>
 
         <div class="sheet-section">
           <span class="sheet-label">Ordina per</span>
-          <div id="sort-dropdown" class="custom-select">
-            <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+          <div id="sort-dropdown" class="custom-select" data-picker-title="Ordina per">
+            <button type="button" class="custom-select-trigger" aria-haspopup="dialog" aria-expanded="false">
               <span class="custom-select-value">Predefinito</span>
               <svg class="custom-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="6 9 12 15 18 9"></polyline>
               </svg>
             </button>
-            <div class="custom-select-menu hidden" role="listbox"></div>
           </div>
         </div>
       </div>
@@ -288,7 +288,7 @@
             <span class="sheet-label">Aggiungi profilo Letterboxd</span>
             <div class="user-autocomplete-wrap">
               <form id="manual-user-form" class="inline-form">
-                <input id="manual-user-input" type="text" placeholder="es. username_letterboxd" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" />
+                <input id="manual-user-input" type="text" placeholder="es. username_letterboxd" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" />
                 <button type="submit" class="btn-secondary btn-compact">Aggiungi</button>
               </form>
               <div id="user-suggestions-menu" class="user-suggestions-menu hidden" role="listbox"></div>
@@ -302,13 +302,13 @@
               <button type="button" class="segmented-btn" data-rel="following">Seguiti</button>
               <button type="button" class="segmented-btn" data-rel="followers">Follower</button>
             </div>
-            <input id="social-search-input" class="field-input" type="search" placeholder="Filtra contatti..." autocomplete="off" />
+            <input id="social-search-input" class="field-input" type="search" placeholder="Filtra contatti..." autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" />
             <div id="social-users-list" class="social-list"></div>
           </div>
 
           <div id="users-token-box" class="sheet-section hidden">
             <label for="users-token-input" class="sheet-label">Token GitHub (salvato sul dispositivo)</label>
-            <input id="users-token-input" class="field-input" type="password" placeholder="github_pat_..." autocomplete="off" />
+            <input id="users-token-input" class="field-input" type="password" placeholder="github_pat_..." autocomplete="off" enterkeyhint="done" />
           </div>
 
           <p id="users-modal-error" class="inline-error hidden"></p>
@@ -322,6 +322,20 @@
     </div>
   </div>
 
+  <!-- PICKER MODALE DEDICATO (GENERE E ORDINAMENTO SEMPRE 100% VISIBILI) -->
+  <div id="picker-sheet" class="sheet-overlay sheet-overlay-top hidden" role="dialog" aria-modal="true" aria-labelledby="picker-sheet-title">
+    <div class="sheet-card sheet-card-picker">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <div>
+          <h2 id="picker-sheet-title" class="sheet-title">Seleziona</h2>
+        </div>
+        <button id="picker-sheet-close" type="button" class="icon-close-btn" aria-label="Chiudi">×</button>
+      </div>
+      <div id="picker-sheet-list" class="sheet-body picker-list" role="listbox"></div>
+    </div>
+  </div>
+
   <!-- MODALE AGGIORNAMENTO -->
   <div id="update-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="update-modal-title">
     <div id="update-modal-card" class="modal-card">
@@ -332,7 +346,7 @@
 
         <div id="github-token-box" class="token-box hidden">
           <label for="github-token-input" class="sheet-label">Fine-grained Token GitHub</label>
-          <input id="github-token-input" class="field-input" type="password" placeholder="github_pat_..." autocomplete="off" />
+          <input id="github-token-input" class="field-input" type="password" placeholder="github_pat_..." autocomplete="off" enterkeyhint="done" />
         </div>
 
         <div id="github-token-saved" class="token-saved hidden">
