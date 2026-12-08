@@ -187,6 +187,8 @@ def query_tmdb_details_and_providers(session, tmdb_id, tmdb_type, title):
             "genres": [],
             "runtime": None,
             "poster_url": None,
+            "title_it": None,
+            "original_title": None,
         }, None
 
     if resp.status_code != 200:
@@ -197,6 +199,16 @@ def query_tmdb_details_and_providers(session, tmdb_id, tmdb_type, title):
         )
 
     data = resp.json()
+
+    raw_title_it = data.get("title") if media_type == "movie" else data.get("name")
+    title_it = raw_title_it.strip() if isinstance(raw_title_it, str) and raw_title_it.strip() else None
+
+    raw_original_title = data.get("original_title") if media_type == "movie" else data.get("original_name")
+    original_title = (
+        raw_original_title.strip()
+        if isinstance(raw_original_title, str) and raw_original_title.strip()
+        else None
+    )
 
     genres = [g["name"].strip() for g in (data.get("genres") or []) if g.get("name")]
     tmdb_runtime = data.get("runtime") if isinstance(data.get("runtime"), int) and data.get("runtime") > 0 else None
@@ -222,6 +234,8 @@ def query_tmdb_details_and_providers(session, tmdb_id, tmdb_type, title):
         "genres": genres,
         "runtime": tmdb_runtime,
         "poster_url": poster_url,
+        "title_it": title_it,
+        "original_title": original_title,
     }, None
 
 
@@ -360,6 +374,10 @@ def check_streaming_availability(
             movie["genres"] = prev.get("genres") or []
             movie["poster_url"] = prev.get("poster_url")
             movie["platforms"] = prev.get("platforms") or []
+            if prev.get("title_it"):
+                movie["title_it"] = prev.get("title_it")
+            if prev.get("original_title"):
+                movie["original_title"] = prev.get("original_title")
             if not movie.get("runtime_minutes") and prev.get("runtime_minutes"):
                 movie["runtime_minutes"] = prev.get("runtime_minutes")
             if not movie.get("tmdb_id") and prev.get("tmdb_id"):
@@ -473,6 +491,10 @@ def check_streaming_availability(
         movie["genres"] = tmdb_result["genres"]
         if tmdb_result["poster_url"]:
             movie["poster_url"] = tmdb_result["poster_url"]
+        if tmdb_result.get("title_it"):
+            movie["title_it"] = tmdb_result["title_it"]
+        if tmdb_result.get("original_title"):
+            movie["original_title"] = tmdb_result["original_title"]
         if not movie.get("runtime_minutes") and tmdb_result["runtime"]:
             movie["runtime_minutes"] = tmdb_result["runtime"]
 

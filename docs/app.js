@@ -101,6 +101,11 @@ const counter = document.getElementById("counter");
 const genreDropdownEl = document.getElementById("genre-dropdown");
 const sortDropdownEl = document.getElementById("sort-dropdown");
 
+const pickerSheet = document.getElementById("picker-sheet");
+const pickerSheetTitle = document.getElementById("picker-sheet-title");
+const pickerSheetClose = document.getElementById("picker-sheet-close");
+const pickerSheetList = document.getElementById("picker-sheet-list");
+
 const usersSheet = document.getElementById("users-sheet");
 const usersSheetClose = document.getElementById("users-sheet-close");
 const usersSubtabs = document.getElementById("users-subtabs");
@@ -181,6 +186,13 @@ let wakeLockSentinel = null;
 let userSearchTimer = null;
 let userSearchSeq = 0;
 
+const overlayCloseTimers = new WeakMap();
+const pickerConfigs = new WeakMap();
+let activePickerDropdownEl = null;
+
+let maxViewportHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+let wasKeyboardOpen = false;
+
 /* --- UTILITY --- */
 
 function normalizeUsername(raw) {
@@ -260,6 +272,13 @@ function escapeHtml(text) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function blurActiveInput() {
+  const el = document.activeElement;
+  if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA")) {
+    el.blur();
+  }
 }
 
 function setHeaderStatusText(shortText = "", revertAfterMs = 0) {
@@ -410,6 +429,310 @@ function ensureAtLeastOneUser(targetSet) {
   }
 }
 
+/* --- GESTIONE ANIMAZIONI OVERLAY & SWIPE-TO-DISMISS --- */
+
+function isOverlayOpen(el) {
+  return Boolean(el && el.classList.contains("is-open") && !el.classList.contains("hidden"));
+}
+
+function openOverlayAnimated(el) {
+  if (!el) return;
+  const prevTimer = overlayCloseTimers.get(el);
+  if (prevTimer) {
+    clearTimeout(prevTimer);
+    overlayCloseTimers.delete(el);
+  }
+  const card = el.querySelector(".sheet-card, .modal-card");
+  if (card) {
+    card.classList.remove("is-dragging");
+    card.style.transform = "";
+  }
+  el.style.backgroundColor = "";
+  el.classList.remove("hidden");
+  void el.offsetHeight;
+  el.classList.add("is-open");
+}
+
+function closeOverlayAnimated(el, immediate = false) {
+  if (!el || el.classList.contains("hidden")) return;
+  const prevTimer = overlayCloseTimers.get(el);
+  if (prevTimer) {
+    clearTimeout(prevTimer);
+    overlayCloseTimers.delete(el);
+  }
+  const card = el.querySelector(".sheet-card, .modal-card");
+  if (card) {
+    card.classList.remove("is-dragging");
+    card.style.transform = "";
+  }
+  el.style.backgroundColor = "";
+  el.classList.remove("is-open");
+
+  if (immediate) {
+    el.classList.add("hidden");
+    return;
+  }
+
+  const timer = setTimeout(() => {
+    overlayCloseTimers.delete(el);
+    if (!el.classList.contains("is-open")) {
+      el.classList.add("hidden");
+    }
+  }, 260);
+  overlayCloseTimers.set(el, timer);
+}
+
+function attachSheetSwipeToDismiss(overlayEl, onDismiss) {
+  const card = overlayEl?.querySelector(".sheet-card");
+  if (!overlayEl || !card) return;
+
+  let startY = 0;
+  let startX = 0;
+  let startTime = 0;
+  let currentDy = 0;
+  let dragging = false;
+  let canDrag = false;
+
+  const isScrollableAtTop = (target) => {
+    let node = target;
+    while (node && node !== card) {
+      if (node.nodeType === 1) {
+        const style = window.getComputedStyle(node);
+        const overflowY = style.overflowY;
+        if ((overflowY === "auto" || overflowY === "scroll") && node.scrollHeight > node.clientHeight + 2) {
+          if (node.scrollTop > 1) return false;
+        }
+      }
+      node = node.parentElement;
+    }
+    return true;
+  };
+
+  card.addEventListener(
+    "touchstart",
+    (e) => {
+      if (e.touches.length !== 1 || !isOverlayOpen(overlayEl)) return;
+      if (e.target.closest("input, textarea, select")) {
+        canDrag = false;
+        return;
+      }
+      const inChrome = Boolean(e.target.closest(".sheet-handle, .sheet-header, .sheet-subtabs"));
+      canDrag = inChrome || isScrollableAtTop(e.target);
+      startY = e.touches[0].clientY;
+      startX = e.touches[0].clientX;
+      startTime = Date.now();
+      currentDy = 0;
+      dragging = false;
+    },
+    { passive: true }
+  );
+
+  card.addEventListener(
+    "touchmove",
+    (e) => {
+      if (!canDrag || e.touches.length !== 1) return;
+      const dy = e.touches[0].clientY - startY;
+      const dx = e.touches[0].clientX - startX;
+
+      if (!dragging) {
+        if (dy < 8) {
+          if (dy < -8 || Math.abs(dx) > 12) canDrag = false;
+          return;
+        }
+        if (dy > Math.abs(dx) * 1.2) {
+          dragging = true;
+          blurActiveInput();
+          card.classList.add("is-dragging");
+        } else {
+          canDrag = false;
+          return;
+        }
+      }
+
+      if (dragging) {
+        currentDy = Math.max(0, dy);
+        card.style.transform = `translateY(${currentDy}px)`;
+        const progress = Math.min(1, currentDy / Math.max(220, card.offsetHeight || 300));
+        overlayEl.style.backgroundColor = `rgba(0, 0, 0, ${(0.66 * (1 - progress * 0.7)).toFixed(3)})`;
+      }
+    },
+    { passive: true }
+  );
+
+  const endDrag = () => {
+    if (!dragging) {
+      canDrag = false;
+      return;
+    }
+    const elapsed = Math.max(1, Date.now() - startTime);
+    const velocity = currentDy / elapsed;
+    const shouldClose = currentDy > 95 || (currentDy > 42 && velocity > 0.45);
+
+    card.classList.remove("is-dragging");
+    overlayEl.style.backgroundColor = "";
+
+    if (shouldClose) {
+      card.style.transform = "";
+      onDismiss();
+    } else {
+      card.style.transform = "";
+    }
+
+    dragging = false;
+    canDrag = false;
+    currentDy = 0;
+  };
+
+  card.addEventListener("touchend", endDrag, { passive: true });
+  card.addEventListener("touchcancel", endDrag, { passive: true });
+}
+
+/* --- GESTIONE TASTIERA MOBILE (FOCUS, SCROLL E VISUAL VIEWPORT) --- */
+
+function syncKeyboardState() {
+  const activeEl = document.activeElement;
+  const isInputFocused = Boolean(
+    activeEl && (activeEl.tagName === "INPUT" || activeEl.tagName === "TEXTAREA")
+  );
+  const currentH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+
+  if (!isInputFocused && currentH > maxViewportHeight) {
+    maxViewportHeight = currentH;
+  }
+
+  const shrunk = maxViewportHeight - currentH > 110;
+  const keyboardNowOpen = isInputFocused && shrunk;
+
+  document.body.classList.toggle("keyboard-open", keyboardNowOpen);
+
+  if (keyboardNowOpen && activeEl) {
+    const insideSheet = activeEl.closest(".sheet-body");
+    if (insideSheet) {
+      requestAnimationFrame(() => {
+        activeEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    }
+  } else if (wasKeyboardOpen && !shrunk && isInputFocused) {
+    activeEl.blur();
+  }
+
+  wasKeyboardOpen = keyboardNowOpen;
+}
+
+function initKeyboardBehaviors() {
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", syncKeyboardState);
+  }
+  window.addEventListener("resize", syncKeyboardState);
+  window.addEventListener("orientationchange", () => {
+    setTimeout(() => {
+      maxViewportHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      syncKeyboardState();
+    }, 300);
+  });
+
+  document.addEventListener("focusin", (e) => {
+    const target = e.target;
+    if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) {
+      setTimeout(() => {
+        syncKeyboardState();
+        if (target.closest(".sheet-body")) {
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 160);
+    }
+  });
+
+  document.addEventListener("focusout", () => {
+    setTimeout(syncKeyboardState, 80);
+  });
+
+  // Chiude la tastiera appena si inizia a scorrere risultati o contatti
+  let scrollStartY = 0;
+  let scrollTrackActive = false;
+
+  document.addEventListener(
+    "touchstart",
+    (e) => {
+      const activeEl = document.activeElement;
+      if (!activeEl || (activeEl.tagName !== "INPUT" && activeEl.tagName !== "TEXTAREA")) {
+        scrollTrackActive = false;
+        return;
+      }
+      if (e.target.closest("input, textarea, .search-clear")) {
+        scrollTrackActive = false;
+        return;
+      }
+      scrollTrackActive = Boolean(
+        e.target.closest(".tab-pane, .social-list, .user-suggestions-menu, .sheet-body")
+      );
+      scrollStartY = e.touches[0]?.clientY || 0;
+    },
+    { passive: true }
+  );
+
+  document.addEventListener(
+    "touchmove",
+    (e) => {
+      if (!scrollTrackActive) return;
+      const dy = Math.abs((e.touches[0]?.clientY || 0) - scrollStartY);
+      if (dy > 14) {
+        blurActiveInput();
+        scrollTrackActive = false;
+      }
+    },
+    { passive: true }
+  );
+}
+
+/* --- GESTIONE TASTO INDIETRO NATIVO (ANDROID & ESC) --- */
+
+window.handleAppBackNavigation = function () {
+  if (isOverlayOpen(pickerSheet)) {
+    closePickerSheet();
+    return true;
+  }
+
+  if (isOverlayOpen(updateModal)) {
+    if (isUpdating) return true;
+    closeModal();
+    return true;
+  }
+
+  if (isOverlayOpen(usersSheet)) {
+    if (userSuggestionsMenu && !userSuggestionsMenu.classList.contains("hidden")) {
+      hideUserSuggestions();
+      blurActiveInput();
+      return true;
+    }
+    closeAllSheets();
+    return true;
+  }
+
+  if (isOverlayOpen(filtersSheet)) {
+    closeAllSheets();
+    return true;
+  }
+
+  if (isSearchOpen()) {
+    toggleSearchDrawer(false);
+    return true;
+  }
+
+  if (activeTabIndex !== 0) {
+    setActiveTab(0);
+    return true;
+  }
+
+  return false;
+};
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    window.handleAppBackNavigation();
+  }
+});
+
 /* --- HTTP NATIVO ANDROID (BYPASS CORS E CLOUDFLARE PER LETTERBOXD) --- */
 
 async function nativeBrowserGet(url, options = {}) {
@@ -540,15 +863,35 @@ document.addEventListener("resume", () => {
   handleAppBecameActive();
 });
 
-/* --- NAVIGAZIONE TAB + SWIPE --- */
+/* --- NAVIGAZIONE TAB + SWIPE FLUIDO CON INDICATORE 1:1 --- */
 
 function updateTabIndicator() {
   const buttons = topTabs.querySelectorAll(".tab-btn");
   const activeBtn = buttons[activeTabIndex];
   if (!activeBtn) return;
 
+  tabIndicator.classList.remove("is-dragging");
   tabIndicator.style.width = `${activeBtn.offsetWidth}px`;
   tabIndicator.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+}
+
+function updateTabIndicatorForDrag(dx, width) {
+  const buttons = topTabs.querySelectorAll(".tab-btn");
+  const currentBtn = buttons[activeTabIndex];
+  if (!currentBtn || !width) return;
+
+  const ratio = Math.max(-1, Math.min(1, -dx / width));
+  const targetIdx =
+    ratio > 0 ? Math.min(3, activeTabIndex + 1) : Math.max(0, activeTabIndex - 1);
+  const targetBtn = buttons[targetIdx];
+  const t = Math.abs(ratio);
+
+  const left = currentBtn.offsetLeft + (targetBtn.offsetLeft - currentBtn.offsetLeft) * t;
+  const w = currentBtn.offsetWidth + (targetBtn.offsetWidth - currentBtn.offsetWidth) * t;
+
+  tabIndicator.classList.add("is-dragging");
+  tabIndicator.style.width = `${w}px`;
+  tabIndicator.style.transform = `translateX(${left}px)`;
 }
 
 function setActiveTab(index, options = {}) {
@@ -565,21 +908,27 @@ function setActiveTab(index, options = {}) {
 
   if (!animate) {
     tabsTrack.classList.add("is-dragging");
+    tabIndicator.classList.add("is-dragging");
   } else {
     tabsTrack.classList.remove("is-dragging");
+    tabIndicator.classList.remove("is-dragging");
   }
 
   tabsTrack.style.transform = `translateX(-${clamped * 100}%)`;
   updateTabIndicator();
 
   if (!animate) {
-    requestAnimationFrame(() => tabsTrack.classList.remove("is-dragging"));
+    requestAnimationFrame(() => {
+      tabsTrack.classList.remove("is-dragging");
+      tabIndicator.classList.remove("is-dragging");
+    });
   }
 }
 
 function initTabSwipe() {
   let startX = 0;
   let startY = 0;
+  let startTime = 0;
   let currentDx = 0;
   let swipeMode = null;
 
@@ -589,6 +938,7 @@ function initTabSwipe() {
       if (e.touches.length !== 1) return;
       startX = e.touches[0].clientX;
       startY = e.touches[0].clientY;
+      startTime = Date.now();
       currentDx = 0;
       swipeMode = null;
     },
@@ -612,13 +962,14 @@ function initTabSwipe() {
       currentDx = dx;
       let resistedDx = dx;
       if ((activeTabIndex === 0 && dx > 0) || (activeTabIndex === 3 && dx < 0)) {
-        resistedDx = dx * 0.28;
+        resistedDx = dx * 0.25;
       }
 
       const width = tabsViewport.offsetWidth || 1;
       const percentOffset = -activeTabIndex * 100 + (resistedDx / width) * 100;
       tabsTrack.classList.add("is-dragging");
       tabsTrack.style.transform = `translateX(${percentOffset}%)`;
+      updateTabIndicatorForDrag(resistedDx, width);
     },
     { passive: true }
   );
@@ -630,12 +981,17 @@ function initTabSwipe() {
     }
 
     tabsTrack.classList.remove("is-dragging");
+    tabIndicator.classList.remove("is-dragging");
+
     const width = tabsViewport.offsetWidth || 300;
+    const elapsed = Math.max(1, Date.now() - startTime);
+    const velocity = Math.abs(currentDx) / elapsed;
+    const isFlick = Math.abs(currentDx) > 36 && velocity > 0.35;
     const threshold = width * 0.2;
 
-    if (currentDx < -threshold && activeTabIndex < 3) {
+    if ((currentDx < -threshold || (isFlick && currentDx < 0)) && activeTabIndex < 3) {
       setActiveTab(activeTabIndex + 1);
-    } else if (currentDx > threshold && activeTabIndex > 0) {
+    } else if ((currentDx > threshold || (isFlick && currentDx > 0)) && activeTabIndex > 0) {
       setActiveTab(activeTabIndex - 1);
     } else {
       setActiveTab(activeTabIndex);
@@ -649,35 +1005,46 @@ function initTabSwipe() {
   tabsViewport.addEventListener("touchcancel", finishSwipe, { passive: true });
 }
 
-/* --- TENDINE PERSONALIZZATE --- */
+/* --- PICKER MODALE DEDICATO (GENERE E ORDINAMENTO MAI TRONCATI) --- */
 
-function closeAllDropdowns(exceptEl = null) {
-  [genreDropdownEl, sortDropdownEl].forEach((el) => {
-    if (el === exceptEl) return;
-    el.classList.remove("open");
-    const trigger = el.querySelector(".custom-select-trigger");
-    const menu = el.querySelector(".custom-select-menu");
+function closePickerSheet(immediate = false) {
+  if (activePickerDropdownEl) {
+    activePickerDropdownEl.classList.remove("open");
+    const trigger = activePickerDropdownEl.querySelector(".custom-select-trigger");
     if (trigger) trigger.setAttribute("aria-expanded", "false");
-    if (menu) menu.classList.add("hidden");
-  });
+    activePickerDropdownEl = null;
+  }
+  closeOverlayAnimated(pickerSheet, immediate);
 }
 
-function setupCustomSelect(dropdownEl, options, currentValue, onSelect) {
+function openPickerSheetFor(dropdownEl) {
+  const cfg = pickerConfigs.get(dropdownEl);
+  if (!cfg) return;
+
+  blurActiveInput();
+
+  if (activePickerDropdownEl && activePickerDropdownEl !== dropdownEl) {
+    activePickerDropdownEl.classList.remove("open");
+    const prevTrigger = activePickerDropdownEl.querySelector(".custom-select-trigger");
+    if (prevTrigger) prevTrigger.setAttribute("aria-expanded", "false");
+  }
+
+  activePickerDropdownEl = dropdownEl;
+  dropdownEl.classList.add("open");
   const trigger = dropdownEl.querySelector(".custom-select-trigger");
-  const valueEl = dropdownEl.querySelector(".custom-select-value");
-  const menu = dropdownEl.querySelector(".custom-select-menu");
+  if (trigger) trigger.setAttribute("aria-expanded", "true");
 
-  const activeOpt = options.find((o) => o.value === currentValue) || options[0];
-  valueEl.textContent = activeOpt ? activeOpt.label : "";
+  pickerSheetTitle.textContent = cfg.title || "Seleziona";
+  pickerSheetList.innerHTML = "";
 
-  menu.innerHTML = "";
+  let selectedBtn = null;
   const fragment = document.createDocumentFragment();
 
-  options.forEach((opt) => {
-    const isSelected = opt.value === (activeOpt ? activeOpt.value : "");
+  cfg.options.forEach((opt) => {
+    const isSelected = opt.value === cfg.currentValue;
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = `custom-select-option${isSelected ? " selected" : ""}`;
+    btn.className = `picker-option${isSelected ? " selected" : ""}`;
     btn.setAttribute("role", "option");
     btn.setAttribute("aria-selected", String(isSelected));
 
@@ -687,30 +1054,51 @@ function setupCustomSelect(dropdownEl, options, currentValue, onSelect) {
 
     if (isSelected) {
       const check = document.createElement("span");
-      check.className = "custom-select-check";
+      check.className = "picker-option-check";
       check.textContent = "✓";
       btn.appendChild(check);
+      selectedBtn = btn;
     }
 
     btn.addEventListener("click", () => {
-      closeAllDropdowns();
-      onSelect(opt.value);
+      closePickerSheet();
+      cfg.onSelect(opt.value);
     });
 
     fragment.appendChild(btn);
   });
 
-  menu.appendChild(fragment);
+  pickerSheetList.appendChild(fragment);
+  openOverlayAnimated(pickerSheet);
+
+  if (selectedBtn) {
+    requestAnimationFrame(() => {
+      selectedBtn.scrollIntoView({ block: "center", behavior: "instant" });
+    });
+  } else {
+    pickerSheetList.scrollTop = 0;
+  }
+}
+
+function setupCustomSelect(dropdownEl, options, currentValue, onSelect) {
+  const trigger = dropdownEl.querySelector(".custom-select-trigger");
+  const valueEl = dropdownEl.querySelector(".custom-select-value");
+
+  const activeOpt = options.find((o) => o.value === currentValue) || options[0];
+  valueEl.textContent = activeOpt ? activeOpt.label : "";
+
+  pickerConfigs.set(dropdownEl, {
+    title: dropdownEl.dataset.pickerTitle || "Seleziona",
+    options,
+    currentValue: activeOpt ? activeOpt.value : "",
+    onSelect
+  });
 
   if (!dropdownEl.dataset.bound) {
     dropdownEl.dataset.bound = "true";
     trigger.addEventListener("click", (e) => {
       e.stopPropagation();
-      const willOpen = !dropdownEl.classList.contains("open");
-      closeAllDropdowns(willOpen ? dropdownEl : null);
-      dropdownEl.classList.toggle("open", willOpen);
-      trigger.setAttribute("aria-expanded", String(willOpen));
-      menu.classList.toggle("hidden", !willOpen);
+      openPickerSheetFor(dropdownEl);
     });
   }
 }
@@ -869,6 +1257,7 @@ function renderUserSuggestions(items, statusMessage = "") {
         addDraftUser(uname);
         manualUserInput.value = "";
         hideUserSuggestions();
+        blurActiveInput();
       });
     }
 
@@ -1024,7 +1413,6 @@ async function fastScanWatchlistAndSync() {
         userRes.slugs.map((s) => String(s || "").trim().toLowerCase()).filter(Boolean)
       );
 
-      // 1. Verifica aggiunte: NON inserire titoli incompleti finché non ci sono tutte le info e la locandina
       liveSlugSet.forEach((slug) => {
         const existing = bySlug.get(slug);
         if (existing) {
@@ -1042,7 +1430,6 @@ async function fastScanWatchlistAndSync() {
         }
       });
 
-      // 2. Rimozione immediata dei titoli tolti (solo se la scansione di tutte le pagine è completa)
       if (userRes.complete) {
         for (let i = allItems.length - 1; i >= 0; i--) {
           const item = allItems[i];
@@ -1220,10 +1607,14 @@ function applyPendingFreshData() {
 
 /* --- GESTIONE BOTTOM NAV & PANNELLI --- */
 
+function isSearchOpen() {
+  return searchDrawer.classList.contains("is-open");
+}
+
 function syncBottomNavActiveState() {
-  const filtersOpen = !filtersSheet.classList.contains("hidden");
-  const usersOpen = !usersSheet.classList.contains("hidden");
-  const searchOpen = !searchDrawer.classList.contains("hidden");
+  const filtersOpen = isOverlayOpen(filtersSheet);
+  const usersOpen = isOverlayOpen(usersSheet);
+  const searchOpen = isSearchOpen();
 
   navCatalogBtn.classList.toggle("active", !filtersOpen && !usersOpen && !searchOpen);
   navSearchBtn.classList.toggle("active", searchOpen && !filtersOpen && !usersOpen);
@@ -1239,11 +1630,12 @@ function syncBottomNavActiveState() {
   usersBadgeDot.classList.toggle("hidden", !hasUserFilter);
 }
 
-function closeAllSheets() {
-  closeAllDropdowns();
+function closeAllSheets(immediate = false) {
+  blurActiveInput();
+  closePickerSheet(immediate);
   hideUserSuggestions();
-  filtersSheet.classList.add("hidden");
-  usersSheet.classList.add("hidden");
+  closeOverlayAnimated(filtersSheet, immediate);
+  closeOverlayAnimated(usersSheet, immediate);
   showUsersFilterHint("");
   showUsersModalError("");
   syncBottomNavActiveState();
@@ -1251,12 +1643,13 @@ function closeAllSheets() {
 
 function openFiltersSheet() {
   if (isUpdating) return;
-  closeAllSheets();
-  filtersSheet.classList.remove("hidden");
+  closeAllSheets(true);
+  openOverlayAnimated(filtersSheet);
   syncBottomNavActiveState();
 }
 
 function switchUsersSubtab(panelName) {
+  blurActiveInput();
   activeUsersSubtab = panelName === "manage" ? "manage" : "filter";
   usersSubtabs.querySelectorAll(".sheet-subtab").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.panel === activeUsersSubtab);
@@ -1270,7 +1663,7 @@ function switchUsersSubtab(panelName) {
 
 function openUsersSheet(initialSubtab = "filter") {
   if (isUpdating) return;
-  closeAllSheets();
+  closeAllSheets(true);
 
   draftSelectedUsers = new Set(selectedUsers);
   ensureAtLeastOneUser(draftSelectedUsers);
@@ -1300,20 +1693,29 @@ function openUsersSheet(initialSubtab = "filter") {
   renderSocialPickerList();
   switchUsersSubtab(initialSubtab);
 
-  usersSheet.classList.remove("hidden");
+  openOverlayAnimated(usersSheet);
   syncBottomNavActiveState();
 }
 
 function toggleSearchDrawer(forceState = null) {
   closeAllSheets();
-  const shouldOpen = forceState !== null ? forceState : searchDrawer.classList.contains("hidden");
-  searchDrawer.classList.toggle("hidden", !shouldOpen);
-  syncBottomNavActiveState();
+  const shouldOpen = forceState !== null ? forceState : !isSearchOpen();
+
   if (shouldOpen) {
-    searchInput.focus();
+    searchDrawer.inert = false;
+    searchDrawer.setAttribute("aria-hidden", "false");
+    searchDrawer.classList.add("is-open");
+    // Flush sincrono + focus dentro il gesto utente per aprire subito la tastiera nativa
+    void searchDrawer.offsetWidth;
+    searchInput.focus({ preventScroll: true });
   } else {
     searchInput.blur();
+    searchDrawer.classList.remove("is-open");
+    searchDrawer.setAttribute("aria-hidden", "true");
+    searchDrawer.inert = true;
   }
+
+  syncBottomNavActiveState();
 }
 
 /* --- MODALE AGGIORNAMENTO --- */
@@ -1359,10 +1761,9 @@ function prepareConfirmView() {
 }
 
 function openModal(mode, options = {}) {
-  closeAllSheets();
+  closeAllSheets(true);
   if (appShell) appShell.inert = true;
 
-  updateModal.classList.remove("hidden");
   updateModalCard.classList.remove("modal-error");
   updateConfirmView.classList.add("hidden");
   updateProgressView.classList.add("hidden");
@@ -1388,11 +1789,14 @@ function openModal(mode, options = {}) {
       updateFeedbackIcon.textContent = "✓";
     }
   }
+
+  openOverlayAnimated(updateModal);
 }
 
 function closeModal() {
   if (isUpdating) return;
-  updateModal.classList.add("hidden");
+  blurActiveInput();
+  closeOverlayAnimated(updateModal);
   showInlineError("");
   if (appShell) appShell.inert = false;
 }
@@ -2471,12 +2875,36 @@ function matchesPlatformFilter(item) {
   return true;
 }
 
+function normalizeSearchText(text) {
+  return String(text || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[’'`´]/g, "'")
+    .replace(/[-–—_.:,!?/]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function matchesSearchQuery(item, query) {
-  if (!query) return true;
-  const title = (item.title || "").toLowerCase();
-  const year = String(item.year || "");
-  const genresText = Array.isArray(item.genres) ? item.genres.join(" ").toLowerCase() : "";
-  return title.includes(query) || year.includes(query) || genresText.includes(query);
+  const normQuery = normalizeSearchText(query);
+  if (!normQuery) return true;
+  const compactQuery = normQuery.replace(/'/g, "");
+
+  const candidates = [
+    item.title,
+    item.title_it,
+    item.original_title,
+    item.year ? String(item.year) : "",
+    Array.isArray(item.genres) ? item.genres.join(" ") : ""
+  ];
+
+  return candidates.some((field) => {
+    if (!field) return false;
+    const normField = normalizeSearchText(field);
+    if (normField.includes(normQuery)) return true;
+    return compactQuery.length > 0 && normField.replace(/'/g, "").includes(compactQuery);
+  });
 }
 
 function updateFilterCounts(baseItems) {
@@ -3052,7 +3480,14 @@ function renderCollection(container, items, emptyMessage) {
 topTabs.addEventListener("click", (e) => {
   const btn = e.target.closest(".tab-btn");
   if (!btn) return;
-  setActiveTab(parseInt(btn.dataset.tab, 10));
+  const targetIdx = parseInt(btn.dataset.tab, 10);
+  if (targetIdx === activeTabIndex) {
+    if (tabPanes[activeTabIndex]) {
+      tabPanes[activeTabIndex].scrollTo({ top: 0, behavior: "smooth" });
+    }
+    return;
+  }
+  setActiveTab(targetIdx);
 });
 
 window.addEventListener("resize", updateTabIndicator);
@@ -3067,11 +3502,12 @@ bottomNav.addEventListener("click", (e) => {
 
   if (action === "catalog") {
     const hadOverlay =
-      !filtersSheet.classList.contains("hidden") ||
-      !usersSheet.classList.contains("hidden") ||
-      !searchDrawer.classList.contains("hidden");
+      isOverlayOpen(filtersSheet) ||
+      isOverlayOpen(usersSheet) ||
+      isOverlayOpen(pickerSheet) ||
+      isSearchOpen();
     closeAllSheets();
-    searchDrawer.classList.add("hidden");
+    if (isSearchOpen()) toggleSearchDrawer(false);
     syncBottomNavActiveState();
     if (!hadOverlay && tabPanes[activeTabIndex]) {
       tabPanes[activeTabIndex].scrollTo({ top: 0, behavior: "smooth" });
@@ -3090,13 +3526,13 @@ bottomNav.addEventListener("click", (e) => {
     }
     openModal("confirm");
   } else if (action === "filters") {
-    if (filtersSheet.classList.contains("hidden")) {
+    if (!isOverlayOpen(filtersSheet)) {
       openFiltersSheet();
     } else {
       closeAllSheets();
     }
   } else if (action === "users") {
-    if (usersSheet.classList.contains("hidden")) {
+    if (!isOverlayOpen(usersSheet)) {
       openUsersSheet("filter");
     } else {
       closeAllSheets();
@@ -3105,15 +3541,21 @@ bottomNav.addEventListener("click", (e) => {
 });
 
 searchInput.addEventListener("input", () => applyFilters());
+searchInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    searchInput.blur();
+  }
+});
 searchClear.addEventListener("click", () => {
   searchInput.value = "";
   applyFilters();
-  searchInput.focus();
+  searchInput.focus({ preventScroll: true });
 });
 searchCloseBtn.addEventListener("click", () => toggleSearchDrawer(false));
 
-filtersSheetClose.addEventListener("click", closeAllSheets);
-filtersApplyBtn.addEventListener("click", closeAllSheets);
+filtersSheetClose.addEventListener("click", () => closeAllSheets());
+filtersApplyBtn.addEventListener("click", () => closeAllSheets());
 filtersResetBtn.addEventListener("click", () => {
   activeFilter = "all";
   activeGenre = "all";
@@ -3127,7 +3569,11 @@ filtersResetBtn.addEventListener("click", () => {
 
 filtersSheet.addEventListener("click", (e) => {
   if (e.target === filtersSheet) closeAllSheets();
-  if (!e.target.closest(".custom-select")) closeAllDropdowns();
+});
+
+pickerSheetClose.addEventListener("click", () => closePickerSheet());
+pickerSheet.addEventListener("click", (e) => {
+  if (e.target === pickerSheet) closePickerSheet();
 });
 
 usersSheet.addEventListener("click", (e) => {
@@ -3135,8 +3581,8 @@ usersSheet.addEventListener("click", (e) => {
   if (!e.target.closest(".user-autocomplete-wrap")) hideUserSuggestions();
 });
 
-usersSheetClose.addEventListener("click", closeAllSheets);
-usersCancelBtn.addEventListener("click", closeAllSheets);
+usersSheetClose.addEventListener("click", () => closeAllSheets());
+usersCancelBtn.addEventListener("click", () => closeAllSheets());
 usersSaveBtn.addEventListener("click", saveUsersSheetChanges);
 
 usersSubtabs.addEventListener("click", (e) => {
@@ -3154,6 +3600,7 @@ manualUserForm.addEventListener("submit", (e) => {
   addDraftUser(val);
   manualUserInput.value = "";
   hideUserSuggestions();
+  manualUserInput.blur();
 });
 
 socialTabs.addEventListener("click", (e) => {
@@ -3167,6 +3614,12 @@ socialTabs.addEventListener("click", (e) => {
 });
 
 socialSearchInput.addEventListener("input", renderSocialPickerList);
+socialSearchInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    socialSearchInput.blur();
+  }
+});
 
 userMatchToggle.addEventListener("click", (e) => {
   const btn = e.target.closest(".segmented-btn");
@@ -3194,6 +3647,9 @@ viewToggle.addEventListener("click", (e) => {
   applyFilters(getItemsForSelectedUsers(), { refreshGenres: false });
 });
 
+updateModal.addEventListener("click", (e) => {
+  if (e.target === updateModal && !isUpdating) closeModal();
+});
 updateCancelBtn.addEventListener("click", closeModal);
 updateFeedbackClose.addEventListener("click", closeModal);
 
@@ -3222,6 +3678,10 @@ updateConfirmBtn.addEventListener("click", () => {
 
 /* --- AVVIO --- */
 
+attachSheetSwipeToDismiss(filtersSheet, () => closeAllSheets());
+attachSheetSwipeToDismiss(usersSheet, () => closeAllSheets());
+attachSheetSwipeToDismiss(pickerSheet, () => closePickerSheet());
+initKeyboardBehaviors();
 initTabSwipe();
 setActiveTab(activeTabIndex, { animate: false });
 requestScreenWakeLock();
