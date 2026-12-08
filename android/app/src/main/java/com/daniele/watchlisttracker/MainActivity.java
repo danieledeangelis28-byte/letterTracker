@@ -11,6 +11,7 @@ import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.webkit.WebView;
 import android.widget.FrameLayout;
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -41,16 +42,39 @@ public class MainActivity extends BridgeActivity {
 
         configureWebView();
         setupSystemBarBackgrounds();
+        setupBackNavigation();
         scheduleLightSystemBarIcons();
     }
 
     private void configureWebView() {
         if (getBridge() != null && getBridge().getWebView() != null) {
             WebView webView = getBridge().getWebView();
+            webView.setBackgroundColor(APP_BG_COLOR);
             webView.setVerticalScrollBarEnabled(false);
             webView.setHorizontalScrollBarEnabled(false);
             webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
         }
+    }
+
+    private void setupBackNavigation() {
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (getBridge() == null || getBridge().getWebView() == null) {
+                    moveTaskToBack(true);
+                    return;
+                }
+                WebView webView = getBridge().getWebView();
+                webView.evaluateJavascript(
+                        "(function(){ return (typeof window.handleAppBackNavigation === 'function') ? !!window.handleAppBackNavigation() : false; })()",
+                        value -> {
+                            if (!"true".equals(value)) {
+                                moveTaskToBack(true);
+                            }
+                        }
+                );
+            }
+        });
     }
 
     @Override
@@ -186,7 +210,7 @@ public class MainActivity extends BridgeActivity {
                 if (rootLp.leftMargin != sysBars.left ||
                         rootLp.topMargin != sysBars.top ||
                         rootLp.rightMargin != sysBars.right ||
-                        rootLp.bottomMargin != bottomBarHeight) {
+                        rootLp.bottomMargin != bottomMargin(bottomBarHeight)) {
                     rootLp.setMargins(sysBars.left, sysBars.top, sysBars.right, bottomMargin(bottomBarHeight));
                     appRoot.setLayoutParams(rootLp);
                 }
