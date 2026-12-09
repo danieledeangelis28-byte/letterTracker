@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-09T08:06:53+00:00",
-  "full_sync_at": "2026-12-09T08:06:53+00:00",
+  "updated_at": "2026-12-09T23:07:33+00:00",
+  "full_sync_at": "2026-12-09T23:07:33+00:00",
   "sync_mode": "full",
   "username": "Daniele_28",
   "users": [
@@ -8,7 +8,7 @@
       "username": "daniele_28",
       "display_name": "Daniele_28",
       "is_owner": true,
-      "count": 142
+      "count": 141
     },
     {
       "username": "chri__",
@@ -169,40 +169,6 @@
       "checked": true,
       "title_it": "Il mistero della donna scomparsa",
       "original_title": "Spoorloos"
-    },
-    {
-      "slug": "the-survivor-2021",
-      "title": "The Survivor",
-      "year": 2021,
-      "runtime_minutes": 129,
-      "tmdb_id": 606870,
-      "tmdb_type": "movie",
-      "letterboxd_url": "https://letterboxd.com/film/the-survivor-2021/",
-      "poster_url": "https://image.tmdb.org/t/p/w342/lSmABMwMrNlyhzJJmxZjpWmr4Bp.jpg",
-      "rating": 3.34,
-      "vote_count": 5625,
-      "users": [
-        "daniele_28"
-      ],
-      "genres": [
-        "Storia",
-        "Azione",
-        "Dramma"
-      ],
-      "platforms": [
-        {
-          "id": "prime",
-          "name": "Prime Video",
-          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.ab11653b-2cf7-46dd-bb37-fbf199a3a5ab",
-          "verified": true,
-          "source": "both",
-          "expires_soon": false,
-          "expires_on": null
-        }
-      ],
-      "checked": true,
-      "title_it": "Harry Haft - Storia di un sopravvissuto",
-      "original_title": "The Survivor"
     },
     {
       "slug": "generation-kill",
@@ -1233,17 +1199,7 @@
         "Thriller",
         "Horror"
       ],
-      "platforms": [
-        {
-          "id": "prime",
-          "name": "Prime Video",
-          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.deb6460c-696b-3be6-94a1-0959ac7dc85c",
-          "verified": true,
-          "source": "both",
-          "expires_soon": false,
-          "expires_on": null
-        }
-      ],
+      "platforms": [],
       "checked": true,
       "title_it": "ESP - Fenomeni paranormali",
       "original_title": "Grave Encounters"

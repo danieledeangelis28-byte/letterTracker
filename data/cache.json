@@ -11,18 +11,6 @@
     "details_fetched": true,
     "rating_fetched": true
   },
-  "the-survivor-2021": {
-    "title": "The Survivor",
-    "year": 2021,
-    "runtime_minutes": 129,
-    "tmdb_id": 606870,
-    "tmdb_type": "movie",
-    "letterboxd_rating": 3.34,
-    "letterboxd_vote_count": 5625,
-    "letterboxd_url": "https://letterboxd.com/film/the-survivor-2021/",
-    "details_fetched": true,
-    "rating_fetched": true
-  },
   "generation-kill": {
     "title": "Generation Kill",
     "year": 2008,
