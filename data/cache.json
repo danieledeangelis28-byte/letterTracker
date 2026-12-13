@@ -1055,18 +1055,6 @@
     "details_fetched": true,
     "rating_fetched": true
   },
-  "triple-9": {
-    "title": "Triple 9",
-    "year": 2016,
-    "runtime_minutes": 115,
-    "tmdb_id": 146198,
-    "tmdb_type": "movie",
-    "letterboxd_rating": 2.87,
-    "letterboxd_vote_count": 45220,
-    "letterboxd_url": "https://letterboxd.com/film/triple-9/",
-    "details_fetched": true,
-    "rating_fetched": true
-  },
   "in-the-heart-of-the-sea": {
     "title": "In the Heart of the Sea",
     "year": 2015,

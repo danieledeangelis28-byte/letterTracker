@@ -499,23 +499,6 @@
       }
     ]
   },
-  "movie/146198": {
-    "checked_at": "2026-12-13T11:21:26+00:00",
-    "tmdb_services": [
-      "prime"
-    ],
-    "platforms": [
-      {
-        "id": "prime",
-        "name": "Prime Video",
-        "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.96b8a66a-3916-1663-2366-f5656807eded",
-        "verified": true,
-        "source": "both",
-        "expires_soon": false,
-        "expires_on": null
-      }
-    ]
-  },
   "movie/205775": {
     "checked_at": "2026-12-13T11:21:26+00:00",
     "tmdb_services": [

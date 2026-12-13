@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-13T11:21:33+00:00",
+  "updated_at": "2026-12-13T11:23:00+00:00",
   "full_sync_at": "2026-12-13T11:21:33+00:00",
-  "sync_mode": "full",
+  "sync_mode": "targeted",
   "username": "Daniele_28",
   "users": [
     {
       "username": "daniele_28",
       "display_name": "Daniele_28",
       "is_owner": true,
-      "count": 141
+      "count": 140
     },
     {
       "username": "chri__",
@@ -2535,41 +2535,6 @@
       "checked": true,
       "title_it": "Behind Enemy Lines - Dietro le linee nemiche",
       "original_title": "Behind Enemy Lines"
-    },
-    {
-      "slug": "triple-9",
-      "title": "Triple 9",
-      "year": 2016,
-      "runtime_minutes": 115,
-      "tmdb_id": 146198,
-      "tmdb_type": "movie",
-      "letterboxd_url": "https://letterboxd.com/film/triple-9/",
-      "poster_url": "https://image.tmdb.org/t/p/w342/ztxKc75XuJF43Ew0bxjlIMnMBTQ.jpg",
-      "rating": 2.87,
-      "vote_count": 45220,
-      "users": [
-        "daniele_28"
-      ],
-      "genres": [
-        "Azione",
-        "Crime",
-        "Avventura",
-        "Thriller"
-      ],
-      "platforms": [
-        {
-          "id": "prime",
-          "name": "Prime Video",
-          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.96b8a66a-3916-1663-2366-f5656807eded",
-          "verified": true,
-          "source": "both",
-          "expires_soon": false,
-          "expires_on": null
-        }
-      ],
-      "checked": true,
-      "title_it": "Codice 999",
-      "original_title": "Triple 9"
     },
     {
       "slug": "in-the-heart-of-the-sea",
