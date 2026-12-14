@@ -1980,5 +1980,18 @@
     "letterboxd_url": "https://letterboxd.com/film/rocky-ii/",
     "details_fetched": true,
     "rating_fetched": true
+  },
+  "the-whisper-man": {
+    "title": "The Whisper Man",
+    "year": 2026,
+    "runtime_minutes": 111,
+    "tmdb_id": 860508,
+    "tmdb_type": "movie",
+    "letterboxd_rating": 2.69,
+    "letterboxd_vote_count": 290915,
+    "letterboxd_poster": "https://a.ltrbxd.com/resized/film-poster/7/7/4/6/0/8/774608-the-whisper-man-0-600-0-900-crop.jpg?v=ceba3ed52e",
+    "letterboxd_url": "https://letterboxd.com/film/the-whisper-man/",
+    "details_fetched": true,
+    "rating_fetched": true
   }
 }

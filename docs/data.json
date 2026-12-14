@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-13T11:23:00+00:00",
-  "full_sync_at": "2026-12-13T11:21:33+00:00",
-  "sync_mode": "targeted",
+  "updated_at": "2026-12-14T14:23:37+00:00",
+  "full_sync_at": "2026-12-14T14:23:37+00:00",
+  "sync_mode": "full",
   "username": "Daniele_28",
   "users": [
     {
       "username": "daniele_28",
       "display_name": "Daniele_28",
       "is_owner": true,
-      "count": 140
+      "count": 141
     },
     {
       "username": "chri__",
@@ -47,6 +47,40 @@
   "status": "ok",
   "errors": [],
   "movies": [
+    {
+      "slug": "the-whisper-man",
+      "title": "The Whisper Man",
+      "year": 2026,
+      "runtime_minutes": 111,
+      "tmdb_id": 860508,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-whisper-man/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/yghwNwvMjoHOm4TXHDmqSynbbMv.jpg",
+      "rating": 2.69,
+      "vote_count": 290915,
+      "users": [
+        "daniele_28"
+      ],
+      "genres": [
+        "Crime",
+        "Dramma",
+        "Thriller"
+      ],
+      "platforms": [
+        {
+          "id": "netflix",
+          "name": "Netflix",
+          "url": "https://www.netflix.com/title/81278442",
+          "verified": true,
+          "source": "both",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "L'uomo dei sussurri",
+      "original_title": "The Whisper Man"
+    },
     {
       "slug": "rocky-ii",
       "title": "Rocky II",
@@ -739,7 +773,7 @@
       "tmdb_id": 1430077,
       "tmdb_type": "movie",
       "letterboxd_url": "https://letterboxd.com/film/hokum/",
-      "poster_url": "https://image.tmdb.org/t/p/w342/nhF54SQmeaMUODgRKEuMMJoTysT.jpg",
+      "poster_url": "https://image.tmdb.org/t/p/w342/6zF9Qk4zkG9wzq4y4fJDZv1OEJk.jpg",
       "rating": 3.25,
       "vote_count": 679767,
       "users": [
@@ -2179,9 +2213,9 @@
         {
           "id": "disney",
           "name": "Disney+",
-          "url": "https://www.disneyplus.com/browse/entity-ac6ead04-e7cc-44b1-bfe8-91f4c489c1e2",
-          "verified": true,
-          "source": "both",
+          "url": "https://www.themoviedb.org/movie/7446-tropic-thunder/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
           "expires_soon": false,
           "expires_on": null
         }
