@@ -1993,5 +1993,18 @@
     "letterboxd_url": "https://letterboxd.com/film/the-whisper-man/",
     "details_fetched": true,
     "rating_fetched": true
+  },
+  "the-visit-2015": {
+    "title": "The Visit",
+    "year": 2015,
+    "runtime_minutes": 94,
+    "tmdb_id": 298312,
+    "tmdb_type": "movie",
+    "letterboxd_rating": 3.13,
+    "letterboxd_vote_count": 595080,
+    "letterboxd_poster": "https://a.ltrbxd.com/resized/film-poster/2/2/5/4/3/7/225437-the-visit-0-600-0-900-crop.jpg?v=af0f1530d4",
+    "letterboxd_url": "https://letterboxd.com/film/the-visit-2015/",
+    "details_fetched": true,
+    "rating_fetched": true
   }
 }
