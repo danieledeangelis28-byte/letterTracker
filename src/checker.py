@@ -225,6 +225,18 @@ def query_tmdb_details_and_providers(session, tmdb_id, tmdb_type, title):
     for item in candidate_providers:
         provider_id = item.get("provider_id")
         canonical = config.TMDB_PROVIDER_MAP.get(provider_id)
+        if not canonical:
+            provider_name = (item.get("provider_name") or "").strip().lower()
+            is_hbo_standalone = (
+                provider_name in ("hbo max", "max")
+                or provider_name.startswith("hbo max ")
+                or provider_name.startswith("max ")
+            ) and not any(
+                excl in provider_name
+                for excl in ("amazon", "channel", "apple", "sky", "now", "bundle")
+            )
+            if is_hbo_standalone:
+                canonical = "hbo"
         if canonical and canonical not in found_ids:
             found_ids.append(canonical)
 
@@ -289,6 +301,8 @@ def query_motn_verification(session, tmdb_id, tmdb_type, title, source_label="bo
         if opt.get("type") != "subscription":
             continue
         service_id = (opt.get("service") or {}).get("id")
+        if service_id == "max":
+            service_id = "hbo"
         if service_id not in config.PLATFORM_LABELS:
             continue
 

@@ -1861,3 +1861,12 @@ body.keyboard-open .sheet-card-tall {
   align-items: center;
   justify-content: center;
 }
+.platform-hbo {
+  background-color: #FFFFFF;
+  color: #000000;
+}
+
+.platform-hbo .expiring-tag {
+  background-color: rgba(0, 0, 0, 0.12);
+  color: #000000;
+}

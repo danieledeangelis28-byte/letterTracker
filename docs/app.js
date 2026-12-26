@@ -41,6 +41,7 @@ const PLATFORM_LABELS = {
   netflix: "Netflix",
   prime: "Prime Video",
   disney: "Disney+",
+  hbo: "HBO",
   unavailable: "Non disponibili"
 };
 
@@ -2869,7 +2870,7 @@ function matchesPlatformFilter(item) {
   if (activeFilter === "available") return platforms.length > 0;
   if (activeFilter === "unavailable") return platforms.length === 0;
   if (activeFilter === "expiring") return isExpiring(item);
-  if (["netflix", "prime", "disney"].includes(activeFilter)) {
+  if (["netflix", "prime", "disney", "hbo"].includes(activeFilter)) {
     return hasPlatform(item, activeFilter);
   }
   return true;
@@ -2915,6 +2916,7 @@ function updateFilterCounts(baseItems) {
     netflix: baseItems.filter((m) => hasPlatform(m, "netflix")).length,
     prime: baseItems.filter((m) => hasPlatform(m, "prime")).length,
     disney: baseItems.filter((m) => hasPlatform(m, "disney")).length,
+    hbo: baseItems.filter((m) => hasPlatform(m, "hbo")).length,
     unavailable: baseItems.filter((m) => !m.platforms || m.platforms.length === 0).length
   };
 

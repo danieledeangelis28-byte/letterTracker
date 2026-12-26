@@ -22,12 +22,15 @@ TMDB_PROVIDER_MAP = {
     2100: "prime",
     9: "prime",
     337: "disney",
+    1899: "hbo",
+    384: "hbo",
 }
 
 PLATFORM_LABELS = {
     "netflix": "Netflix",
     "prime": "Prime Video",
     "disney": "Disney+",
+    "hbo": "HBO",
 }
 
 CACHE_FILE = DATA_DIR / "cache.json"
