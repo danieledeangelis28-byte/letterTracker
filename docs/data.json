@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-26T13:47:22+00:00",
+  "updated_at": "2026-12-26T21:05:04+00:00",
   "full_sync_at": "2026-12-26T13:47:22+00:00",
-  "sync_mode": "full",
+  "sync_mode": "targeted",
   "username": "Daniele_28",
   "users": [
     {
@@ -20,7 +20,7 @@
       "username": "travisvega",
       "display_name": "YouTalkinToReel",
       "is_owner": false,
-      "count": 0
+      "count": 207
     }
   ],
   "social": [
@@ -782,7 +782,8 @@
       "rating": 4.14,
       "vote_count": 1237525,
       "users": [
-        "daniele_28"
+        "daniele_28",
+        "travisvega"
       ],
       "genres": [
         "Dramma"
@@ -1364,7 +1365,8 @@
       "rating": 4.03,
       "vote_count": 684944,
       "users": [
-        "daniele_28"
+        "daniele_28",
+        "travisvega"
       ],
       "genres": [
         "Crime",
@@ -1562,7 +1564,8 @@
       "rating": 3.83,
       "vote_count": 245865,
       "users": [
-        "daniele_28"
+        "daniele_28",
+        "travisvega"
       ],
       "genres": [
         "Dramma",
@@ -1802,7 +1805,8 @@
       "rating": 3.72,
       "vote_count": 178443,
       "users": [
-        "daniele_28"
+        "daniele_28",
+        "travisvega"
       ],
       "genres": [
         "Avventura",
@@ -2311,7 +2315,8 @@
       "rating": 3.65,
       "vote_count": 859963,
       "users": [
-        "daniele_28"
+        "daniele_28",
+        "travisvega"
       ],
       "genres": [
         "Commedia",
@@ -2485,7 +2490,8 @@
       "rating": 3.68,
       "vote_count": 100924,
       "users": [
-        "daniele_28"
+        "daniele_28",
+        "travisvega"
       ],
       "genres": [
         "Horror",
@@ -2508,7 +2514,8 @@
       "rating": 3.91,
       "vote_count": 224161,
       "users": [
-        "daniele_28"
+        "daniele_28",
+        "travisvega"
       ],
       "genres": [
         "Crime",
@@ -2922,7 +2929,8 @@
       "rating": 3.68,
       "vote_count": 37289,
       "users": [
-        "daniele_28"
+        "daniele_28",
+        "travisvega"
       ],
       "genres": [
         "Dramma",
@@ -3191,7 +3199,8 @@
       "rating": 3.76,
       "vote_count": 397716,
       "users": [
-        "daniele_28"
+        "daniele_28",
+        "travisvega"
       ],
       "genres": [
         "Dramma"
@@ -4089,7 +4098,8 @@
       "rating": 4.06,
       "vote_count": 189397,
       "users": [
-        "chri__"
+        "chri__",
+        "travisvega"
       ],
       "genres": [
         "Commedia",
@@ -4290,7 +4300,8 @@
       "rating": 3.85,
       "vote_count": 111033,
       "users": [
-        "chri__"
+        "chri__",
+        "travisvega"
       ],
       "genres": [
         "Fantascienza",
@@ -4509,7 +4520,8 @@
       "rating": 4.25,
       "vote_count": 285837,
       "users": [
-        "chri__"
+        "chri__",
+        "travisvega"
       ],
       "genres": [
         "Crime",
@@ -4612,6 +4624,4917 @@
       "checked": true,
       "title_it": "L'uomo del giorno dopo",
       "original_title": "The Postman"
+    },
+    {
+      "slug": "ganja-hess",
+      "title": "Ganja & Hess",
+      "year": 1973,
+      "runtime_minutes": 113,
+      "tmdb_id": 83096,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/ganja-hess/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/iRfFNBin9RgsOapel5Ejqlj5wFc.jpg",
+      "rating": 3.65,
+      "vote_count": 21753,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Horror"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Ganja & Hess",
+      "original_title": "Ganja & Hess"
+    },
+    {
+      "slug": "willie-dynamite",
+      "title": "Willie Dynamite",
+      "year": 1973,
+      "runtime_minutes": 102,
+      "tmdb_id": 46018,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/willie-dynamite/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/lmjJ176Ff9R7cpT6TWB6T9dtRBl.jpg",
+      "rating": 3.38,
+      "vote_count": 1849,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Crime",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Willie Dynamite",
+      "original_title": "Willie Dynamite"
+    },
+    {
+      "slug": "dolemite",
+      "title": "Dolemite",
+      "year": 1975,
+      "runtime_minutes": 90,
+      "tmdb_id": 19174,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/dolemite/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/sc81lG0MdHq1UCY5b2B10c9wSKw.jpg",
+      "rating": 3.1,
+      "vote_count": 15301,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Azione",
+        "Commedia",
+        "Crime"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Dolemite",
+      "original_title": "Dolemite"
+    },
+    {
+      "slug": "black-caesar",
+      "title": "Black Caesar",
+      "year": 1973,
+      "runtime_minutes": 95,
+      "tmdb_id": 22029,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/black-caesar/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/tbVyVGpA5Xb2qpFAjZN5gsSGAIi.jpg",
+      "rating": 3.48,
+      "vote_count": 8325,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Crime",
+        "Azione"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.1f97f927-3c5d-4013-80de-68f9dabf5a39",
+          "verified": true,
+          "source": "both",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "Black Caesar - Il Padrino nero",
+      "original_title": "Black Caesar"
+    },
+    {
+      "slug": "the-mack",
+      "title": "The Mack",
+      "year": 1973,
+      "runtime_minutes": 110,
+      "tmdb_id": 29515,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-mack/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/dH33WziuL8HFaro3az4NRkKQxY8.jpg",
+      "rating": 3.4,
+      "vote_count": 3148,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Crime"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Mack - Il marciapiede della violenza",
+      "original_title": "The Mack"
+    },
+    {
+      "slug": "super-fly",
+      "title": "Super Fly",
+      "year": 1972,
+      "runtime_minutes": 91,
+      "tmdb_id": 21968,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/super-fly/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/lCj4IZ9l8NfOEiM4zHq3BRF2LzX.jpg",
+      "rating": 3.34,
+      "vote_count": 17867,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Crime",
+        "Dramma",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Super Fly",
+      "original_title": "Super Fly"
+    },
+    {
+      "slug": "shaft",
+      "title": "Shaft",
+      "year": 1971,
+      "runtime_minutes": 100,
+      "tmdb_id": 482,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/shaft/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/nbPXCpHwyBclu0LHpqF8wTYfKTf.jpg",
+      "rating": 3.47,
+      "vote_count": 42277,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Crime",
+        "Thriller",
+        "Dramma",
+        "Azione"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Shaft il detective",
+      "original_title": "Shaft"
+    },
+    {
+      "slug": "truck-turner",
+      "title": "Truck Turner",
+      "year": 1974,
+      "runtime_minutes": 91,
+      "tmdb_id": 22121,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/truck-turner/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/aQKYlPnkJOXvwk8E2wrR8p49mIj.jpg",
+      "rating": 3.8,
+      "vote_count": 10714,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Azione",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "É tempo di uccidere detective Treck",
+      "original_title": "Truck Turner"
+    },
+    {
+      "slug": "sweet-sweetbacks-baadasssss-song",
+      "title": "Sweet Sweetback's Baadasssss Song",
+      "year": 1971,
+      "runtime_minutes": 98,
+      "tmdb_id": 5822,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/sweet-sweetbacks-baadasssss-song/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/ykGkbDp1QxQTM3UUrUvowtXLI0i.jpg",
+      "rating": 3.29,
+      "vote_count": 16015,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Azione",
+        "Crime",
+        "Dramma",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Sweet Sweetback's Baadasssss Song",
+      "original_title": "Sweet Sweetback's Baadasssss Song"
+    },
+    {
+      "slug": "terminal-island",
+      "title": "Terminal Island",
+      "year": 1973,
+      "runtime_minutes": 88,
+      "tmdb_id": 91618,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/terminal-island/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/fy8dMeI7D456I6F80JhWiHBzC27.jpg",
+      "rating": 3.01,
+      "vote_count": 4825,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Azione",
+        "Dramma",
+        "Thriller",
+        "Crime"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Terminal Island - L'Isola dei dannati",
+      "original_title": "Terminal Island"
+    },
+    {
+      "slug": "exposed",
+      "title": "Exposed",
+      "year": 2016,
+      "runtime_minutes": 102,
+      "tmdb_id": 331962,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/exposed/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/iyiZYsblcDp52vG7nx80zUkZcgG.jpg",
+      "rating": 2.08,
+      "vote_count": 7306,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Crime",
+        "Thriller",
+        "Mistero"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.06584a39-1739-4264-a71d-4eadcd67151f",
+          "verified": true,
+          "source": "both",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "Nell'ombra di un delitto",
+      "original_title": "Exposed"
+    },
+    {
+      "slug": "group-marriage",
+      "title": "Group Marriage",
+      "year": 1972,
+      "runtime_minutes": 90,
+      "tmdb_id": 89744,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/group-marriage/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/fblsJGBzM7tatrepyWmhV5sl1pj.jpg",
+      "rating": 3.3,
+      "vote_count": 2062,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Commedia"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Matrimonio di gruppo",
+      "original_title": "Group Marriage"
+    },
+    {
+      "slug": "harlot",
+      "title": "Harlot",
+      "year": 1965,
+      "runtime_minutes": 70,
+      "tmdb_id": 209735,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/harlot/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/3xFBTwxkQhChujBborMp25tN278.jpg",
+      "rating": null,
+      "vote_count": 0,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Harlot",
+      "original_title": "Harlot"
+    },
+    {
+      "slug": "the-devil-in-miss-jonas",
+      "title": "The Devil in Miss Jonas",
+      "year": 1974,
+      "runtime_minutes": 74,
+      "tmdb_id": 134172,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-devil-in-miss-jonas/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/ioT2gyu3Wt0MMwtdfqxOj6pMCQD.jpg",
+      "rating": 3.01,
+      "vote_count": 388,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Horror",
+        "Mistero"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Der Teufel in Miss Jonas",
+      "original_title": "Der Teufel in Miss Jonas"
+    },
+    {
+      "slug": "four-letter-words",
+      "title": "Four Letter Words",
+      "year": 2000,
+      "runtime_minutes": 82,
+      "tmdb_id": 253106,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/four-letter-words/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/pgEtyBvmfcfvPPxjJngGLXrsQlx.jpg",
+      "rating": 2.8,
+      "vote_count": 3564,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Four Letter Words",
+      "original_title": "Four Letter Words"
+    },
+    {
+      "slug": "night-of-the-comet",
+      "title": "Night of the Comet",
+      "year": 1984,
+      "runtime_minutes": 95,
+      "tmdb_id": 18462,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/night-of-the-comet/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/1Ba3vNLtzQK4qem4q9IQuSJAtmb.jpg",
+      "rating": 3.27,
+      "vote_count": 44816,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Horror",
+        "Fantascienza"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "La notte della cometa",
+      "original_title": "Night of the Comet"
+    },
+    {
+      "slug": "identity",
+      "title": "Identity",
+      "year": 2003,
+      "runtime_minutes": 90,
+      "tmdb_id": 2832,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/identity/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/q8O3je67f3X7fZb47U8HHUexHW1.jpg",
+      "rating": 3.47,
+      "vote_count": 267442,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Mistero",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Identità",
+      "original_title": "Identity"
+    },
+    {
+      "slug": "arlington-road",
+      "title": "Arlington Road",
+      "year": 1999,
+      "runtime_minutes": 117,
+      "tmdb_id": 1073,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/arlington-road/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/s83ycfXc54dfAN7AlyjzlyqdiRO.jpg",
+      "rating": 3.53,
+      "vote_count": 46726,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Crime",
+        "Dramma",
+        "Thriller",
+        "Mistero"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Arlington Road - L'inganno",
+      "original_title": "Arlington Road"
+    },
+    {
+      "slug": "trespass",
+      "title": "Trespass",
+      "year": 1992,
+      "runtime_minutes": 101,
+      "tmdb_id": 22004,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/trespass/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/w9UWiTQMYuHsFtIkUVMnpY1FSiG.jpg",
+      "rating": 3.23,
+      "vote_count": 8687,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Azione",
+        "Thriller",
+        "Crime"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "I trasgressori",
+      "original_title": "Trespass"
+    },
+    {
+      "slug": "miracle-mile",
+      "title": "Miracle Mile",
+      "year": 1988,
+      "runtime_minutes": 88,
+      "tmdb_id": 24739,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/miracle-mile/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/3OpOFQHk5SUTIGIFQnwPAzVuOdx.jpg",
+      "rating": 3.84,
+      "vote_count": 53013,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Fantascienza",
+        "Thriller",
+        "Commedia",
+        "Romance"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Soluzione finale",
+      "original_title": "Miracle Mile"
+    },
+    {
+      "slug": "into-the-night",
+      "title": "Into the Night",
+      "year": 1985,
+      "runtime_minutes": 115,
+      "tmdb_id": 11338,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/into-the-night/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/eyiw2U262XHDFYWrf0UkKDvE8gD.jpg",
+      "rating": 3.22,
+      "vote_count": 14163,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Thriller",
+        "Commedia"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Tutto in una notte",
+      "original_title": "Into the Night"
+    },
+    {
+      "slug": "faces-of-death",
+      "title": "Faces of Death",
+      "year": 1978,
+      "runtime_minutes": 109,
+      "tmdb_id": 12237,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/faces-of-death/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/iSd8gd7iz3bpSifDcMTmDu3zyJn.jpg",
+      "rating": 2.32,
+      "vote_count": 19565,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Horror"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Le facce della morte",
+      "original_title": "Faces of Death"
+    },
+    {
+      "slug": "girls-town-1996",
+      "title": "Girls Town",
+      "year": 1996,
+      "runtime_minutes": 90,
+      "tmdb_id": 110513,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/girls-town-1996/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/rbY17Z5cWFU1PLTlJGoIBwjBNdX.jpg",
+      "rating": 3.86,
+      "vote_count": 2366,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Ragazze di città",
+      "original_title": "Girls Town"
+    },
+    {
+      "slug": "menace-ii-society",
+      "title": "Menace II Society",
+      "year": 1993,
+      "runtime_minutes": 97,
+      "tmdb_id": 9516,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/menace-ii-society/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/ujHaQV87gBZdgmvcYTa9W4xowNb.jpg",
+      "rating": 3.92,
+      "vote_count": 113090,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Crime",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Nella giungla di cemento",
+      "original_title": "Menace II Society"
+    },
+    {
+      "slug": "bridge-to-terabithia",
+      "title": "Bridge to Terabithia",
+      "year": 2007,
+      "runtime_minutes": 95,
+      "tmdb_id": 1265,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/bridge-to-terabithia/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/cC6MB6b7oTtiR71oMhEF6Ewpsnu.jpg",
+      "rating": 3.78,
+      "vote_count": 829599,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Avventura",
+        "Dramma",
+        "Famiglia"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Un ponte per Terabithia",
+      "original_title": "Bridge to Terabithia"
+    },
+    {
+      "slug": "somewhere",
+      "title": "Somewhere",
+      "year": 2010,
+      "runtime_minutes": 98,
+      "tmdb_id": 39210,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/somewhere/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/jWSoKvqqQVlcl4dDSXlPC67wsSi.jpg",
+      "rating": 3.41,
+      "vote_count": 87298,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Commedia"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Somewhere",
+      "original_title": "Somewhere"
+    },
+    {
+      "slug": "slacker",
+      "title": "Slacker",
+      "year": 1990,
+      "runtime_minutes": 97,
+      "tmdb_id": 14022,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/slacker/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/f7Iov2nd0XX9bp2laQEPYPEhisc.jpg",
+      "rating": 3.68,
+      "vote_count": 67728,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Slacker",
+      "original_title": "Slacker"
+    },
+    {
+      "slug": "paranoid-park",
+      "title": "Paranoid Park",
+      "year": 2007,
+      "runtime_minutes": 85,
+      "tmdb_id": 1990,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/paranoid-park/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/qdxQ8vZJoZuLqU9MXYW2vnRwhan.jpg",
+      "rating": 3.56,
+      "vote_count": 59033,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Crime"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Paranoid Park",
+      "original_title": "Paranoid Park"
+    },
+    {
+      "slug": "short-term-12-2013",
+      "title": "Short Term 12",
+      "year": 2013,
+      "runtime_minutes": 96,
+      "tmdb_id": 169813,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/short-term-12-2013/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/iRYip0xx8sxM1TvgDQdK2YKV5pw.jpg",
+      "rating": 4.17,
+      "vote_count": 165026,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Short Term 12",
+      "original_title": "Short Term 12"
+    },
+    {
+      "slug": "two-lane-blacktop",
+      "title": "Two-Lane Blacktop",
+      "year": 1971,
+      "runtime_minutes": 103,
+      "tmdb_id": 27236,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/two-lane-blacktop/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/v5S5CSQHMXc8HtebcvN9INiFHNI.jpg",
+      "rating": 3.84,
+      "vote_count": 25249,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Strada a doppia corsia",
+      "original_title": "Two-Lane Blacktop"
+    },
+    {
+      "slug": "wet-hot-american-summer",
+      "title": "Wet Hot American Summer",
+      "year": 2001,
+      "runtime_minutes": 97,
+      "tmdb_id": 2171,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/wet-hot-american-summer/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/AaqZVlzoVOoT65QgikMVw0CqNlf.jpg",
+      "rating": 3.52,
+      "vote_count": 135292,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Wet Hot American Summer",
+      "original_title": "Wet Hot American Summer"
+    },
+    {
+      "slug": "the-swimmer",
+      "title": "The Swimmer",
+      "year": 1968,
+      "runtime_minutes": 95,
+      "tmdb_id": 33564,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-swimmer/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/pkIHb2FaXYCzywYGZyKm3vH1N0i.jpg",
+      "rating": 4.05,
+      "vote_count": 55133,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Un uomo a nudo",
+      "original_title": "The Swimmer"
+    },
+    {
+      "slug": "dazed-and-confused",
+      "title": "Dazed and Confused",
+      "year": 1993,
+      "runtime_minutes": 102,
+      "tmdb_id": 9571,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/dazed-and-confused/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/66dInMrW030S7tvpxA2QLx3MSnT.jpg",
+      "rating": 3.89,
+      "vote_count": 666891,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "La vita è un sogno",
+      "original_title": "Dazed and Confused"
+    },
+    {
+      "slug": "suburbia-1996",
+      "title": "SubUrbia",
+      "year": 1996,
+      "runtime_minutes": 121,
+      "tmdb_id": 28059,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/suburbia-1996/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/7PdRbG09K9JHYyOwwCSn3OdJb0N.jpg",
+      "rating": 3.29,
+      "vote_count": 24609,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "SubUrbia",
+      "original_title": "SubUrbia"
+    },
+    {
+      "slug": "the-way-way-back",
+      "title": "The Way Way Back",
+      "year": 2013,
+      "runtime_minutes": 103,
+      "tmdb_id": 147773,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-way-way-back/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/A2pzMBEGR0srKMKXywBoMxvimPs.jpg",
+      "rating": 3.69,
+      "vote_count": 170444,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "C'era una volta un'estate",
+      "original_title": "The Way Way Back"
+    },
+    {
+      "slug": "the-spectacular-now",
+      "title": "The Spectacular Now",
+      "year": 2013,
+      "runtime_minutes": 95,
+      "tmdb_id": 157386,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-spectacular-now/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/obDS8pTWVWZiNAaTyfIFWYZbRsZ.jpg",
+      "rating": 3.2,
+      "vote_count": 305731,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Dramma",
+        "Romance"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "The Spectacular Now",
+      "original_title": "The Spectacular Now"
+    },
+    {
+      "slug": "garden-state",
+      "title": "Garden State",
+      "year": 2004,
+      "runtime_minutes": 102,
+      "tmdb_id": 401,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/garden-state/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/L8gr3RaNLxhBDqkNUP5yaZs3tE.jpg",
+      "rating": 3.48,
+      "vote_count": 184797,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Dramma",
+        "Romance"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "La mia vita a Garden State",
+      "original_title": "Garden State"
+    },
+    {
+      "slug": "mid90s",
+      "title": "mid90s",
+      "year": 2018,
+      "runtime_minutes": 86,
+      "tmdb_id": 437586,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/mid90s/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/9Tw0Y3DK5kGIU9X1yw3Q9gCkOlb.jpg",
+      "rating": 3.83,
+      "vote_count": 943274,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Commedia"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "mid90s",
+      "original_title": "mid90s"
+    },
+    {
+      "slug": "napoleon-dynamite",
+      "title": "Napoleon Dynamite",
+      "year": 2004,
+      "runtime_minutes": 95,
+      "tmdb_id": 8193,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/napoleon-dynamite/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/soxR2BCFtlV82xlQtpUC8NY1HeD.jpg",
+      "rating": 3.73,
+      "vote_count": 772705,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Napoleon Dynamite",
+      "original_title": "Napoleon Dynamite"
+    },
+    {
+      "slug": "palo-alto",
+      "title": "Palo Alto",
+      "year": 2013,
+      "runtime_minutes": 100,
+      "tmdb_id": 192132,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/palo-alto/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/yjcwwYP3eSigxLKKVBoVVz85ZWv.jpg",
+      "rating": 3.13,
+      "vote_count": 303733,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Palo Alto",
+      "original_title": "Palo Alto"
+    },
+    {
+      "slug": "ghost-world",
+      "title": "Ghost World",
+      "year": 2001,
+      "runtime_minutes": 111,
+      "tmdb_id": 1548,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/ghost-world/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/zvFoIfDPsFNr0j38MwpfWAIhpqC.jpg",
+      "rating": 3.58,
+      "vote_count": 260434,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Ghost World",
+      "original_title": "Ghost World"
+    },
+    {
+      "slug": "almost-famous",
+      "title": "Almost Famous",
+      "year": 2000,
+      "runtime_minutes": 124,
+      "tmdb_id": 786,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/almost-famous/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/qzqCUWDuPnrZLQmgvRemvhN7JaB.jpg",
+      "rating": 4.09,
+      "vote_count": 880815,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Musica"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Quasi famosi",
+      "original_title": "Almost Famous"
+    },
+    {
+      "slug": "white-cannibal-queen",
+      "title": "White Cannibal Queen",
+      "year": 1980,
+      "runtime_minutes": 90,
+      "tmdb_id": 104973,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/white-cannibal-queen/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/9rpgUddbiXUxx9osLKDxOpoIbsS.jpg",
+      "rating": 2.21,
+      "vote_count": 1475,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Horror"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "La dea cannibale",
+      "original_title": "Mondo cannibale"
+    },
+    {
+      "slug": "an-american-crime",
+      "title": "An American Crime",
+      "year": 2007,
+      "runtime_minutes": 97,
+      "tmdb_id": 13008,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/an-american-crime/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/de8angoHVE5GHcK0OO37D4pMkkJ.jpg",
+      "rating": 3.23,
+      "vote_count": 29538,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Crime",
+        "Dramma",
+        "Horror"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "An American Crime",
+      "original_title": "An American Crime"
+    },
+    {
+      "slug": "heavenly-creatures",
+      "title": "Heavenly Creatures",
+      "year": 1994,
+      "runtime_minutes": 109,
+      "tmdb_id": 1024,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/heavenly-creatures/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/x4NxZ6Y3STy0hKL6gFpbHsgqwg4.jpg",
+      "rating": 3.78,
+      "vote_count": 86016,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Fantasy"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://www.themoviedb.org/movie/1024-heavenly-creatures/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "Creature del cielo",
+      "original_title": "Heavenly Creatures"
+    },
+    {
+      "slug": "carnival-of-souls",
+      "title": "Carnival of Souls",
+      "year": 1962,
+      "runtime_minutes": 78,
+      "tmdb_id": 16093,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/carnival-of-souls/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/9ddPGH7kMe81xznwIKCt17VFUPi.jpg",
+      "rating": 3.78,
+      "vote_count": 110615,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Horror",
+        "Mistero",
+        "Fantasy"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Carnival of Souls",
+      "original_title": "Carnival of Souls"
+    },
+    {
+      "slug": "happiness",
+      "title": "Happiness",
+      "year": 1998,
+      "runtime_minutes": 140,
+      "tmdb_id": 10683,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/happiness/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/rYfUcEV88Z3gENrfYTE6i8yBkDr.jpg",
+      "rating": 3.97,
+      "vote_count": 146006,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Happiness - Felicità",
+      "original_title": "Happiness"
+    },
+    {
+      "slug": "psycho-1998",
+      "title": "Psycho",
+      "year": 1998,
+      "runtime_minutes": 104,
+      "tmdb_id": 11252,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/psycho-1998/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/fwOux3mXPQneE2qfhVmbHwY17zZ.jpg",
+      "rating": 2.37,
+      "vote_count": 55981,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Horror",
+        "Mistero",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Psycho",
+      "original_title": "Psycho"
+    },
+    {
+      "slug": "take-out-2004",
+      "title": "Take Out",
+      "year": 2004,
+      "runtime_minutes": 88,
+      "tmdb_id": 37736,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/take-out-2004/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/hBpAozLANehQQnvTPcCHcKQt2vP.jpg",
+      "rating": 3.79,
+      "vote_count": 31524,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Take Out",
+      "original_title": "Take Out"
+    },
+    {
+      "slug": "prince-of-broadway",
+      "title": "Prince of Broadway",
+      "year": 2008,
+      "runtime_minutes": 102,
+      "tmdb_id": 87081,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/prince-of-broadway/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/6rcVFsEwOyXsG0e7L9ql6KEPGJX.jpg",
+      "rating": 3.86,
+      "vote_count": 14130,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Prince of Broadway",
+      "original_title": "Prince of Broadway"
+    },
+    {
+      "slug": "starlet",
+      "title": "Starlet",
+      "year": 2012,
+      "runtime_minutes": 103,
+      "tmdb_id": 91679,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/starlet/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/8mVU5KjD5b4Df3CRTnJqKFSwg5y.jpg",
+      "rating": 3.9,
+      "vote_count": 33121,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Starlet",
+      "original_title": "Starlet"
+    },
+    {
+      "slug": "someones-watching-me",
+      "title": "Someone's Watching Me!",
+      "year": 1978,
+      "runtime_minutes": 97,
+      "tmdb_id": 31428,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/someones-watching-me/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/7yzWVXinbh8qZEwecM1GLvUbQhh.jpg",
+      "rating": 3.34,
+      "vote_count": 18623,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "televisione film",
+        "Thriller",
+        "Mistero",
+        "Horror"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Pericolo in agguato",
+      "original_title": "Someone's Watching Me!"
+    },
+    {
+      "slug": "rabid",
+      "title": "Rabid",
+      "year": 1977,
+      "runtime_minutes": 91,
+      "tmdb_id": 29437,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/rabid/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/3ULYpakPmpu6pgMzToGyufmNiPc.jpg",
+      "rating": 3.21,
+      "vote_count": 57584,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Horror"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://www.themoviedb.org/movie/29437-rabid/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "Rabid - Sete di sangue",
+      "original_title": "Rabid"
+    },
+    {
+      "slug": "malcolm-x-1992",
+      "title": "Malcolm X",
+      "year": 1992,
+      "runtime_minutes": 202,
+      "tmdb_id": 1883,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/malcolm-x-1992/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/bDFmMfilehckDZUdQttbuRxrFNc.jpg",
+      "rating": 4.3,
+      "vote_count": 241358,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Storia"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://www.themoviedb.org/movie/1883-malcolm-x/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "Malcolm X",
+      "original_title": "Malcolm X"
+    },
+    {
+      "slug": "what-lies-beneath",
+      "title": "What Lies Beneath",
+      "year": 2000,
+      "runtime_minutes": 130,
+      "tmdb_id": 2655,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/what-lies-beneath/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/hkRz6WJfhQoK7lHBLmqMMAsgbhw.jpg",
+      "rating": 3.17,
+      "vote_count": 113584,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Horror",
+        "Mistero",
+        "Thriller"
+      ],
+      "platforms": [
+        {
+          "id": "disney",
+          "name": "Disney+",
+          "url": "https://www.themoviedb.org/movie/2655-what-lies-beneath/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "Le verità nascoste",
+      "original_title": "What Lies Beneath"
+    },
+    {
+      "slug": "body-heat",
+      "title": "Body Heat",
+      "year": 1981,
+      "runtime_minutes": 113,
+      "tmdb_id": 14412,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/body-heat/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/18piWy87aztbxskXCCxM7AkmgJa.jpg",
+      "rating": 3.79,
+      "vote_count": 59570,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Thriller",
+        "Crime"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Brivido caldo",
+      "original_title": "Body Heat"
+    },
+    {
+      "slug": "the-last-detail",
+      "title": "The Last Detail",
+      "year": 1973,
+      "runtime_minutes": 104,
+      "tmdb_id": 14886,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-last-detail/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/1oLF4Ae9mknhJVzSn6UGHN6laDO.jpg",
+      "rating": 3.93,
+      "vote_count": 51485,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Commedia"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "L'ultima corvè",
+      "original_title": "The Last Detail"
+    },
+    {
+      "slug": "terms-of-endearment",
+      "title": "Terms of Endearment",
+      "year": 1983,
+      "runtime_minutes": 132,
+      "tmdb_id": 11050,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/terms-of-endearment/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/4DRWy2ISB5CKDrbQ0l6Ti2hayOn.jpg",
+      "rating": 3.83,
+      "vote_count": 62895,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Commedia"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Voglia di tenerezza",
+      "original_title": "Terms of Endearment"
+    },
+    {
+      "slug": "jerry-maguire",
+      "title": "Jerry Maguire",
+      "year": 1996,
+      "runtime_minutes": 139,
+      "tmdb_id": 9390,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/jerry-maguire/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/aQy0rI7xidzG4ONw8X6AK2AGDpu.jpg",
+      "rating": 3.61,
+      "vote_count": 461197,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Dramma",
+        "Romance"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Jerry Maguire",
+      "original_title": "Jerry Maguire"
+    },
+    {
+      "slug": "breakdown",
+      "title": "Breakdown",
+      "year": 1997,
+      "runtime_minutes": 93,
+      "tmdb_id": 2163,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/breakdown/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/8xqWQjwID9iCYGX2LYyCYhEU5bD.jpg",
+      "rating": 3.62,
+      "vote_count": 63142,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Crime",
+        "Mistero",
+        "Thriller",
+        "Azione",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Breakdown - La trappola",
+      "original_title": "Breakdown"
+    },
+    {
+      "slug": "cherry-2000",
+      "title": "Cherry 2000",
+      "year": 1987,
+      "runtime_minutes": 99,
+      "tmdb_id": 15785,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/cherry-2000/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/i0xfSoVoGQDzxEKDZuMglJHVhBG.jpg",
+      "rating": 2.97,
+      "vote_count": 10138,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Azione",
+        "Avventura",
+        "Fantascienza"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Bambola meccanica mod. Cherry 2000",
+      "original_title": "Cherry 2000"
+    },
+    {
+      "slug": "to-die-for",
+      "title": "To Die For",
+      "year": 1995,
+      "runtime_minutes": 106,
+      "tmdb_id": 577,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/to-die-for/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/2R7Ur3QUvj5RntpxUZ7v8eoYOC.jpg",
+      "rating": 3.64,
+      "vote_count": 155926,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Commedia",
+        "Crime"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Da morire",
+      "original_title": "To Die For"
+    },
+    {
+      "slug": "coach-carter",
+      "title": "Coach Carter",
+      "year": 2005,
+      "runtime_minutes": 136,
+      "tmdb_id": 7214,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/coach-carter/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/wO9bOjOx7vVyNq1IYvcbi7lBH7.jpg",
+      "rating": 3.88,
+      "vote_count": 371557,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Storia"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Coach Carter",
+      "original_title": "Coach Carter"
+    },
+    {
+      "slug": "big-wednesday",
+      "title": "Big Wednesday",
+      "year": 1978,
+      "runtime_minutes": 120,
+      "tmdb_id": 18387,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/big-wednesday/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/rtkBSMVmibZw3OKxsPOfYyQLuBO.jpg",
+      "rating": 3.76,
+      "vote_count": 8740,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Commedia"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Un mercoledì da leoni",
+      "original_title": "Big Wednesday"
+    },
+    {
+      "slug": "broadcast-news",
+      "title": "Broadcast News",
+      "year": 1987,
+      "runtime_minutes": 133,
+      "tmdb_id": 12626,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/broadcast-news/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/fGiM8f8upgzja1yAXa7ml3uCxTi.jpg",
+      "rating": 4.03,
+      "vote_count": 79669,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Romance"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Dentro la notizia",
+      "original_title": "Broadcast News"
+    },
+    {
+      "slug": "little-fish-2020",
+      "title": "Little Fish",
+      "year": 2020,
+      "runtime_minutes": 101,
+      "tmdb_id": 586791,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/little-fish-2020/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/8AYQ7vyUI2HVLEKH7niFvJ1AdZp.jpg",
+      "rating": 4.14,
+      "vote_count": 109796,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Romance",
+        "Fantascienza",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Little Fish",
+      "original_title": "Little Fish"
+    },
+    {
+      "slug": "inside-llewyn-davis",
+      "title": "Inside Llewyn Davis",
+      "year": 2013,
+      "runtime_minutes": 105,
+      "tmdb_id": 86829,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/inside-llewyn-davis/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/lLpuqjTHCrgS4qi4lEiwupgpf3V.jpg",
+      "rating": 4.01,
+      "vote_count": 406467,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Musica"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "A proposito di Davis",
+      "original_title": "Inside Llewyn Davis"
+    },
+    {
+      "slug": "wargames",
+      "title": "WarGames",
+      "year": 1983,
+      "runtime_minutes": 114,
+      "tmdb_id": 860,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/wargames/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/a1b29H9iQxL0MkRxncu5yIvXFm9.jpg",
+      "rating": 3.52,
+      "vote_count": 117337,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Fantascienza",
+        "Thriller"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://www.themoviedb.org/movie/860-wargames/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "WarGames - Giochi di guerra",
+      "original_title": "WarGames"
+    },
+    {
+      "slug": "get-shorty",
+      "title": "Get Shorty",
+      "year": 1995,
+      "runtime_minutes": 105,
+      "tmdb_id": 8012,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/get-shorty/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/qFE1WKuQfJxvcu4Px04lp3LSG4h.jpg",
+      "rating": 3.48,
+      "vote_count": 76972,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Thriller",
+        "Crime"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://www.themoviedb.org/movie/8012-get-shorty/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "Get Shorty",
+      "original_title": "Get Shorty"
+    },
+    {
+      "slug": "species",
+      "title": "Species",
+      "year": 1995,
+      "runtime_minutes": 108,
+      "tmdb_id": 9348,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/species/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/kuNuEnRnUrS7FPyNlF94WKLiIMD.jpg",
+      "rating": 2.76,
+      "vote_count": 64655,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Fantascienza",
+        "Horror",
+        "Azione"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://www.themoviedb.org/movie/9348-species/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "Specie mortale",
+      "original_title": "Species"
+    },
+    {
+      "slug": "cape-fear",
+      "title": "Cape Fear",
+      "year": 1962,
+      "runtime_minutes": 106,
+      "tmdb_id": 11349,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/cape-fear/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/8xHRjMNXv9Yf7B9CgpFGYeR978t.jpg",
+      "rating": 3.93,
+      "vote_count": 45385,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Thriller",
+        "Dramma",
+        "Crime"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Il promontorio della paura",
+      "original_title": "Cape Fear"
+    },
+    {
+      "slug": "phone-booth",
+      "title": "Phone Booth",
+      "year": 2002,
+      "runtime_minutes": 81,
+      "tmdb_id": 1817,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/phone-booth/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/lvYbD6lhWp7Tzgbb7Rsv9qNZkTr.jpg",
+      "rating": 3.38,
+      "vote_count": 215004,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "In linea con l'assassino",
+      "original_title": "Phone Booth"
+    },
+    {
+      "slug": "state-of-grace",
+      "title": "State of Grace",
+      "year": 1990,
+      "runtime_minutes": 135,
+      "tmdb_id": 1662,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/state-of-grace/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/rrMFcv96A5UVIQPHyDqRNsIUWtK.jpg",
+      "rating": 3.6,
+      "vote_count": 24764,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Crime",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Stato di grazia",
+      "original_title": "State of Grace"
+    },
+    {
+      "slug": "cutters-way",
+      "title": "Cutter's Way",
+      "year": 1981,
+      "runtime_minutes": 109,
+      "tmdb_id": 31593,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/cutters-way/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/qXmlmrmNOYE7Ga1lYqGDi54YG8A.jpg",
+      "rating": 3.67,
+      "vote_count": 20573,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Mistero",
+        "Thriller",
+        "Crime"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://www.themoviedb.org/movie/31593-cutter-s-way/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "Alla maniera di Cutter",
+      "original_title": "Cutter's Way"
+    },
+    {
+      "slug": "big-trouble-in-little-china",
+      "title": "Big Trouble in Little China",
+      "year": 1986,
+      "runtime_minutes": 100,
+      "tmdb_id": 6978,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/big-trouble-in-little-china/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/vuubw3idZXgUJeXMWBDS8ZsGtEL.jpg",
+      "rating": 3.71,
+      "vote_count": 259733,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Azione",
+        "Avventura",
+        "Commedia",
+        "Fantasy"
+      ],
+      "platforms": [
+        {
+          "id": "disney",
+          "name": "Disney+",
+          "url": "https://www.themoviedb.org/movie/6978-big-trouble-in-little-china/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "Grosso guaio a Chinatown",
+      "original_title": "Big Trouble in Little China"
+    },
+    {
+      "slug": "intruder",
+      "title": "Intruder",
+      "year": 1989,
+      "runtime_minutes": 88,
+      "tmdb_id": 31150,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/intruder/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/x580uR771238pf8Hvz8v0R3yuUU.jpg",
+      "rating": 3.21,
+      "vote_count": 36438,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Horror",
+        "Mistero"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Terrore senza volto",
+      "original_title": "Intruder"
+    },
+    {
+      "slug": "the-longest-day",
+      "title": "The Longest Day",
+      "year": 1962,
+      "runtime_minutes": 178,
+      "tmdb_id": 9289,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-longest-day/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/6uhEGxZHfpjNJBa7xV5xr7ZN3Ah.jpg",
+      "rating": 3.82,
+      "vote_count": 29251,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Guerra",
+        "Dramma",
+        "Storia"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Il giorno più lungo",
+      "original_title": "The Longest Day"
+    },
+    {
+      "slug": "scream-7",
+      "title": "Scream 7",
+      "year": 2026,
+      "runtime_minutes": 114,
+      "tmdb_id": 1159559,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/scream-7/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/3b10Tv8RvLf2RmVK9zJ01ewSTVh.jpg",
+      "rating": 2.2,
+      "vote_count": 663040,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Horror",
+        "Mistero",
+        "Crime"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Scream 7",
+      "original_title": "Scream 7"
+    },
+    {
+      "slug": "cookies-fortune",
+      "title": "Cookie's Fortune",
+      "year": 1999,
+      "runtime_minutes": 118,
+      "tmdb_id": 9465,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/cookies-fortune/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/ApFEGkRDLKXH18gfH9Z5yRMFDq.jpg",
+      "rating": 3.4,
+      "vote_count": 5966,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "La fortuna di Cookie",
+      "original_title": "Cookie's Fortune"
+    },
+    {
+      "slug": "the-haunting",
+      "title": "The Haunting",
+      "year": 1963,
+      "runtime_minutes": 112,
+      "tmdb_id": 11772,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-haunting/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/kPcc4sLzSe9CKjXvfvPrmSsBfq.jpg",
+      "rating": 3.77,
+      "vote_count": 73511,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Horror"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Gli invasati",
+      "original_title": "The Haunting"
+    },
+    {
+      "slug": "in-the-heat-of-the-night",
+      "title": "In the Heat of the Night",
+      "year": 1967,
+      "runtime_minutes": 109,
+      "tmdb_id": 10633,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/in-the-heat-of-the-night/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/2QmVb1ux4hjTeEsZWeJ6JRrONtb.jpg",
+      "rating": 4.04,
+      "vote_count": 104551,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Crime",
+        "Dramma",
+        "Mistero"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://www.themoviedb.org/movie/10633-in-the-heat-of-the-night/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "La calda notte dell'ispettore Tibbs",
+      "original_title": "In the Heat of the Night"
+    },
+    {
+      "slug": "candyman",
+      "title": "Candyman",
+      "year": 1992,
+      "runtime_minutes": 100,
+      "tmdb_id": 9529,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/candyman/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/bwToEOrEfGXr70Zym1lqLUGZntX.jpg",
+      "rating": 3.66,
+      "vote_count": 309558,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Horror",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Candyman - Terrore dietro lo specchio",
+      "original_title": "Candyman"
+    },
+    {
+      "slug": "the-day-the-earth-stood-still",
+      "title": "The Day the Earth Stood Still",
+      "year": 1951,
+      "runtime_minutes": 92,
+      "tmdb_id": 828,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-day-the-earth-stood-still/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/iDfLQ7fw4jcHlVwkQ1qzu2VVFt4.jpg",
+      "rating": 3.83,
+      "vote_count": 57109,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Fantascienza",
+        "Thriller",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Ultimatum alla Terra",
+      "original_title": "The Day the Earth Stood Still"
+    },
+    {
+      "slug": "the-bad-news-bears",
+      "title": "The Bad News Bears",
+      "year": 1976,
+      "runtime_minutes": 102,
+      "tmdb_id": 23479,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-bad-news-bears/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/ibtTEkRbufYsbaBebxGFiKynUJk.jpg",
+      "rating": 3.66,
+      "vote_count": 35758,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Famiglia",
+        "Commedia",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Che botte se incontri gli “Orsi”",
+      "original_title": "The Bad News Bears"
+    },
+    {
+      "slug": "memories-of-murder",
+      "title": "Memories of Murder",
+      "year": 2003,
+      "runtime_minutes": 131,
+      "tmdb_id": 11423,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/memories-of-murder/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/n6GHqnUBV0R0MWof77slsHYXskF.jpg",
+      "rating": 4.42,
+      "vote_count": 1188578,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Crime",
+        "Dramma",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Memorie di un assassino",
+      "original_title": "살인의 추억"
+    },
+    {
+      "slug": "river-of-grass",
+      "title": "River of Grass",
+      "year": 1994,
+      "runtime_minutes": 76,
+      "tmdb_id": 98514,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/river-of-grass/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/i2s1L8AavAfKIcKf3ONhF3no405.jpg",
+      "rating": 3.44,
+      "vote_count": 19040,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Crime"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "River of Grass",
+      "original_title": "River of Grass"
+    },
+    {
+      "slug": "the-lobster",
+      "title": "The Lobster",
+      "year": 2015,
+      "runtime_minutes": 119,
+      "tmdb_id": 254320,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-lobster/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/8vW5UY7ksIphLTqEUj46ly5Wclh.jpg",
+      "rating": 3.73,
+      "vote_count": 1257499,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Dramma",
+        "Romance"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "The Lobster",
+      "original_title": "The Lobster"
+    },
+    {
+      "slug": "fahrenheit-451",
+      "title": "Fahrenheit 451",
+      "year": 1966,
+      "runtime_minutes": 113,
+      "tmdb_id": 1714,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/fahrenheit-451/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/yEx3PvKo7MeN1kOmU4Hx1aGZDyQ.jpg",
+      "rating": 3.52,
+      "vote_count": 46216,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Fantascienza"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://www.themoviedb.org/movie/1714-fahrenheit-451/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "Fahrenheit 451",
+      "original_title": "Fahrenheit 451"
+    },
+    {
+      "slug": "the-dreamers",
+      "title": "The Dreamers",
+      "year": 2003,
+      "runtime_minutes": 115,
+      "tmdb_id": 1278,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-dreamers/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/pinNViE433kLUrJppjFAOzgWxdl.jpg",
+      "rating": 3.54,
+      "vote_count": 312844,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Romance"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "The Dreamers - I sognatori",
+      "original_title": "The Dreamers"
+    },
+    {
+      "slug": "when-a-stranger-calls",
+      "title": "When a Stranger Calls",
+      "year": 1979,
+      "runtime_minutes": 97,
+      "tmdb_id": 45964,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/when-a-stranger-calls/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/k2lMqV0YUO5B07VcJOpz627liQf.jpg",
+      "rating": 3.07,
+      "vote_count": 37097,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Horror",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Quando chiama uno sconosciuto",
+      "original_title": "When a Stranger Calls"
+    },
+    {
+      "slug": "hiroshima-mon-amour",
+      "title": "Hiroshima Mon Amour",
+      "year": 1959,
+      "runtime_minutes": 92,
+      "tmdb_id": 5544,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/hiroshima-mon-amour/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/vL0pmdJgKk1C4FdZ77hFEzHViKY.jpg",
+      "rating": 4.14,
+      "vote_count": 167141,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Storia",
+        "Romance"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Hiroshima mon amour",
+      "original_title": "Hiroshima mon amour"
+    },
+    {
+      "slug": "raising-arizona",
+      "title": "Raising Arizona",
+      "year": 1987,
+      "runtime_minutes": 94,
+      "tmdb_id": 378,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/raising-arizona/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/bANk3rDZhQy7JHUXFF1PuqtrzMO.jpg",
+      "rating": 3.87,
+      "vote_count": 349528,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Crime"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Arizona Junior",
+      "original_title": "Raising Arizona"
+    },
+    {
+      "slug": "mo-better-blues",
+      "title": "Mo' Better Blues",
+      "year": 1990,
+      "runtime_minutes": 129,
+      "tmdb_id": 41823,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/mo-better-blues/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/sEa6m5RjfrqfTzY1eHkC85shiUF.jpg",
+      "rating": 3.75,
+      "vote_count": 27647,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Musica"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Mo' Better Blues",
+      "original_title": "Mo' Better Blues"
+    },
+    {
+      "slug": "crooklyn",
+      "title": "Crooklyn",
+      "year": 1994,
+      "runtime_minutes": 114,
+      "tmdb_id": 34152,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/crooklyn/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/iFqe07F78SO0SIBzWcK4I5MwNvP.jpg",
+      "rating": 3.93,
+      "vote_count": 30727,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Crooklyn",
+      "original_title": "Crooklyn"
+    },
+    {
+      "slug": "tender-mercies",
+      "title": "Tender Mercies",
+      "year": 1983,
+      "runtime_minutes": 92,
+      "tmdb_id": 42121,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/tender-mercies/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/1MplZRggFOZo6wt3egv8ruYaazp.jpg",
+      "rating": 3.74,
+      "vote_count": 14571,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Musica",
+        "Romance"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Tender Mercies - Un tenero ringraziamento",
+      "original_title": "Tender Mercies"
+    },
+    {
+      "slug": "into-the-wild",
+      "title": "Into the Wild",
+      "year": 2007,
+      "runtime_minutes": 148,
+      "tmdb_id": 5915,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/into-the-wild/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/7X8vXr22itEk3JidSLC0mr8Gy8p.jpg",
+      "rating": 3.85,
+      "vote_count": 703071,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Avventura",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Into the Wild - Nelle terre selvagge",
+      "original_title": "Into the Wild"
+    },
+    {
+      "slug": "dead-man",
+      "title": "Dead Man",
+      "year": 1995,
+      "runtime_minutes": 122,
+      "tmdb_id": 922,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/dead-man/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/rHUco5WiV5u5UnbkjUrB8RV9wvZ.jpg",
+      "rating": 3.91,
+      "vote_count": 137020,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Fantasy",
+        "Western"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://www.themoviedb.org/movie/922-dead-man/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "Dead Man",
+      "original_title": "Dead Man"
+    },
+    {
+      "slug": "existenz",
+      "title": "eXistenZ",
+      "year": 1999,
+      "runtime_minutes": 97,
+      "tmdb_id": 1946,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/existenz/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/hmalPlavAnuun6pzjzg57wKkLhl.jpg",
+      "rating": 3.61,
+      "vote_count": 150353,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Azione",
+        "Thriller",
+        "Fantascienza"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "eXistenZ",
+      "original_title": "eXistenZ"
+    },
+    {
+      "slug": "planet-of-the-vampires",
+      "title": "Planet of the Vampires",
+      "year": 1965,
+      "runtime_minutes": 88,
+      "tmdb_id": 17921,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/planet-of-the-vampires/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/woJeYJpTH95OOBuyyr3nnA9eq9h.jpg",
+      "rating": 3.23,
+      "vote_count": 17439,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Fantascienza",
+        "Horror",
+        "Avventura",
+        "Azione"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Terrore nello spazio",
+      "original_title": "Terrore nello spazio"
+    },
+    {
+      "slug": "tron",
+      "title": "Tron",
+      "year": 1982,
+      "runtime_minutes": 96,
+      "tmdb_id": 97,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/tron/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/yObE2IlhxqVA17dbLtd38Ojhmhz.jpg",
+      "rating": 3.1,
+      "vote_count": 192996,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Fantascienza",
+        "Azione",
+        "Avventura"
+      ],
+      "platforms": [
+        {
+          "id": "disney",
+          "name": "Disney+",
+          "url": "https://www.themoviedb.org/movie/97-tron/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "TRON",
+      "original_title": "Tron"
+    },
+    {
+      "slug": "shock-1977",
+      "title": "Shock",
+      "year": 1977,
+      "runtime_minutes": 95,
+      "tmdb_id": 5481,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/shock-1977/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/weTW7m7ozzRaor4HCRiX2OUSa3I.jpg",
+      "rating": 3.32,
+      "vote_count": 13515,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Horror"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Schock",
+      "original_title": "Schock"
+    },
+    {
+      "slug": "saturday-night-fever",
+      "title": "Saturday Night Fever",
+      "year": 1977,
+      "runtime_minutes": 118,
+      "tmdb_id": 11009,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/saturday-night-fever/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/tDeYKapglVbX8DGwIupKOi5r2um.jpg",
+      "rating": 3.22,
+      "vote_count": 186925,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "La febbre del sabato sera",
+      "original_title": "Saturday Night Fever"
+    },
+    {
+      "slug": "ed-wood",
+      "title": "Ed Wood",
+      "year": 1994,
+      "runtime_minutes": 127,
+      "tmdb_id": 522,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/ed-wood/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/iMnrnN4zenTNsqmbzEybRWxHTuO.jpg",
+      "rating": 4.03,
+      "vote_count": 193848,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Dramma",
+        "Storia"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Ed Wood",
+      "original_title": "Ed Wood"
+    },
+    {
+      "slug": "pleasantville",
+      "title": "Pleasantville",
+      "year": 1998,
+      "runtime_minutes": 124,
+      "tmdb_id": 2657,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/pleasantville/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/tuTwPI1ipdoEzj8nChJ4650dfAZ.jpg",
+      "rating": 3.71,
+      "vote_count": 172772,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Fantasy",
+        "Commedia",
+        "Dramma"
+      ],
+      "platforms": [
+        {
+          "id": "netflix",
+          "name": "Netflix",
+          "url": "https://www.themoviedb.org/movie/2657-pleasantville/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "Pleasantville",
+      "original_title": "Pleasantville"
+    },
+    {
+      "slug": "invaders-from-mars",
+      "title": "Invaders from Mars",
+      "year": 1953,
+      "runtime_minutes": 78,
+      "tmdb_id": 20424,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/invaders-from-mars/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/vaxsijz6NKoAztOmUELhD2Hscih.jpg",
+      "rating": 3.11,
+      "vote_count": 9151,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Fantascienza",
+        "Horror"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Gli invasori spaziali",
+      "original_title": "Invaders from Mars"
+    },
+    {
+      "slug": "hell-house-llc",
+      "title": "Hell House LLC",
+      "year": 2015,
+      "runtime_minutes": 91,
+      "tmdb_id": 359246,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/hell-house-llc/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/xUSCQEbbAy3Lv6r00RfXtdxhRDX.jpg",
+      "rating": 3.09,
+      "vote_count": 228040,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Horror",
+        "Mistero"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Hell House LLC",
+      "original_title": "Hell House LLC"
+    },
+    {
+      "slug": "tank-girl",
+      "title": "Tank Girl",
+      "year": 1995,
+      "runtime_minutes": 104,
+      "tmdb_id": 9067,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/tank-girl/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/1SAS71NTHYWQmByjPjXDlRVP2Fr.jpg",
+      "rating": 3.23,
+      "vote_count": 62623,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Azione",
+        "Commedia",
+        "Fantascienza"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://www.themoviedb.org/movie/9067-tank-girl/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "Tank Girl",
+      "original_title": "Tank Girl"
+    },
+    {
+      "slug": "the-love-witch",
+      "title": "The Love Witch",
+      "year": 2016,
+      "runtime_minutes": 121,
+      "tmdb_id": 374052,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-love-witch/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/q6mZjCwGn9KCTrStTRM88pui0is.jpg",
+      "rating": 3.5,
+      "vote_count": 332075,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Horror",
+        "Commedia"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "The Love Witch",
+      "original_title": "The Love Witch"
+    },
+    {
+      "slug": "the-square-2017",
+      "title": "The Square",
+      "year": 2017,
+      "runtime_minutes": 151,
+      "tmdb_id": 401246,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-square-2017/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/9LhAAUfSpUUhn3Eo8dxIszLoML9.jpg",
+      "rating": 3.61,
+      "vote_count": 153606,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://www.themoviedb.org/movie/401246-the-square/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "The Square",
+      "original_title": "The Square"
+    },
+    {
+      "slug": "the-wrestler",
+      "title": "The Wrestler",
+      "year": 2008,
+      "runtime_minutes": 109,
+      "tmdb_id": 12163,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-wrestler/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/A0Uq6fZG9UVbaFZmwF593ESz8LE.jpg",
+      "rating": 4.09,
+      "vote_count": 247394,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Romance"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "The Wrestler",
+      "original_title": "The Wrestler"
+    },
+    {
+      "slug": "wake-up-dead-man",
+      "title": "Wake Up Dead Man",
+      "year": 2025,
+      "runtime_minutes": 145,
+      "tmdb_id": 812583,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/wake-up-dead-man/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/db8j0xU82lzWKX0SXrPY5tFrzwA.jpg",
+      "rating": 3.78,
+      "vote_count": 2431206,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Thriller",
+        "Mistero",
+        "Commedia"
+      ],
+      "platforms": [
+        {
+          "id": "netflix",
+          "name": "Netflix",
+          "url": "https://www.themoviedb.org/movie/812583-wake-up-dead-man-a-knives-out-mystery/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "Wake Up Dead Man - Knives Out",
+      "original_title": "Wake Up Dead Man: A Knives Out Mystery"
+    },
+    {
+      "slug": "knives-out-2019",
+      "title": "Knives Out",
+      "year": 2019,
+      "runtime_minutes": 131,
+      "tmdb_id": 546554,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/knives-out-2019/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/q2sh3RJ3rhRDYlJV4ZrMzzZ9Ye7.jpg",
+      "rating": 3.96,
+      "vote_count": 4489380,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Crime",
+        "Mistero"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://www.themoviedb.org/movie/546554-knives-out/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        },
+        {
+          "id": "hbo",
+          "name": "HBO",
+          "url": "https://www.themoviedb.org/movie/546554-knives-out/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "Cena con delitto - Knives Out",
+      "original_title": "Knives Out"
+    },
+    {
+      "slug": "dont-worry-he-wont-get-far-on-foot",
+      "title": "Don't Worry, He Won't Get Far on Foot",
+      "year": 2018,
+      "runtime_minutes": 115,
+      "tmdb_id": 443009,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/dont-worry-he-wont-get-far-on-foot/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/9mrhQ4HGNRIcjZpTXeHXxYlJegd.jpg",
+      "rating": 3.47,
+      "vote_count": 54547,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Dramma"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://www.themoviedb.org/movie/443009-don-t-worry-he-won-t-get-far-on-foot/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "Don't Worry",
+      "original_title": "Don't Worry, He Won't Get Far on Foot"
+    },
+    {
+      "slug": "the-apartment",
+      "title": "The Apartment",
+      "year": 1960,
+      "runtime_minutes": 126,
+      "tmdb_id": 284,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-apartment/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/oxFTmLxfz06ctGoHgyksa2cFV57.jpg",
+      "rating": 4.43,
+      "vote_count": 441286,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Dramma",
+        "Romance"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://www.themoviedb.org/movie/284-the-apartment/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "L'appartamento",
+      "original_title": "The Apartment"
+    },
+    {
+      "slug": "silent-night-deadly-night",
+      "title": "Silent Night, Deadly Night",
+      "year": 1984,
+      "runtime_minutes": 79,
+      "tmdb_id": 27414,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/silent-night-deadly-night/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/vYJxe2gBQMiUwAFe9PTGO00NQci.jpg",
+      "rating": 2.98,
+      "vote_count": 68803,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Thriller",
+        "Horror"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Natale di sangue",
+      "original_title": "Silent Night, Deadly Night"
+    },
+    {
+      "slug": "white-christmas",
+      "title": "White Christmas",
+      "year": 1954,
+      "runtime_minutes": 120,
+      "tmdb_id": 13368,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/white-christmas/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/sg26TQIMbMC8t6UPxXTn20DZ6Xe.jpg",
+      "rating": 3.69,
+      "vote_count": 125372,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Musica",
+        "Romance"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Bianco Natale",
+      "original_title": "White Christmas"
+    },
+    {
+      "slug": "its-a-wonderful-life",
+      "title": "It's a Wonderful Life",
+      "year": 1946,
+      "runtime_minutes": 131,
+      "tmdb_id": 1585,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/its-a-wonderful-life/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/dz4uDePDp8wJd9qRyk63ZzbGZ2Y.jpg",
+      "rating": 4.46,
+      "vote_count": 903882,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Famiglia",
+        "Fantasy"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "La vita è meravigliosa",
+      "original_title": "It's a Wonderful Life"
+    },
+    {
+      "slug": "silent-night-deadly-night-part-2",
+      "title": "Silent Night, Deadly Night Part 2",
+      "year": 1987,
+      "runtime_minutes": 88,
+      "tmdb_id": 50719,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/silent-night-deadly-night-part-2/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/bg2wBjg5zNoVxZnt7RarVQBxUuj.jpg",
+      "rating": 2.25,
+      "vote_count": 30115,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Horror"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Silent Night, Deadly Night Part 2",
+      "original_title": "Silent Night, Deadly Night Part 2"
+    },
+    {
+      "slug": "willy-wonka-the-chocolate-factory",
+      "title": "Willy Wonka & the Chocolate Factory",
+      "year": 1971,
+      "runtime_minutes": 100,
+      "tmdb_id": 252,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/willy-wonka-the-chocolate-factory/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/55YAF9n4BuhtcCs8R8ZnxotEfz5.jpg",
+      "rating": 3.77,
+      "vote_count": 676834,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Famiglia",
+        "Fantasy",
+        "Commedia"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Willy Wonka e la fabbrica di cioccolato",
+      "original_title": "Willy Wonka & the Chocolate Factory"
+    },
+    {
+      "slug": "home-for-the-holidays",
+      "title": "Home for the Holidays",
+      "year": 1972,
+      "runtime_minutes": 73,
+      "tmdb_id": 30933,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/home-for-the-holidays/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/37X7iZM9GsK5YPwC7w68LmMQLBo.jpg",
+      "rating": 2.92,
+      "vote_count": 2309,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Horror",
+        "Thriller",
+        "televisione film"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "A casa per le vacanze",
+      "original_title": "Home for the Holidays"
+    },
+    {
+      "slug": "dial-code-santa-claus",
+      "title": "Dial Code Santa Claus",
+      "year": 1989,
+      "runtime_minutes": 88,
+      "tmdb_id": 46959,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/dial-code-santa-claus/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/qhd8xJLtc2bcjj36dRObqQOyld9.jpg",
+      "rating": 3.34,
+      "vote_count": 14183,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Thriller",
+        "Horror",
+        "Azione",
+        "Avventura"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Un minuto a mezzanotte",
+      "original_title": "36.15 code Père Noël"
+    },
+    {
+      "slug": "the-bishops-wife",
+      "title": "The Bishop's Wife",
+      "year": 1947,
+      "runtime_minutes": 109,
+      "tmdb_id": 19490,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-bishops-wife/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/zi62HEOPXoXlD4uQjewcXfbLZ28.jpg",
+      "rating": 3.55,
+      "vote_count": 29699,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Fantasy",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "La moglie del vescovo",
+      "original_title": "The Bishop's Wife"
+    },
+    {
+      "slug": "how-the-grinch-stole-christmas-2000",
+      "title": "How the Grinch Stole Christmas",
+      "year": 2000,
+      "runtime_minutes": 105,
+      "tmdb_id": 8871,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/how-the-grinch-stole-christmas-2000/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/oIQYw3rzBcMUiOGAOex0Ml1zrTS.jpg",
+      "rating": 3.63,
+      "vote_count": 1426593,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Famiglia",
+        "Commedia",
+        "Fantasy"
+      ],
+      "platforms": [
+        {
+          "id": "netflix",
+          "name": "Netflix",
+          "url": "https://www.themoviedb.org/movie/8871-how-the-grinch-stole-christmas/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        },
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://www.themoviedb.org/movie/8871-how-the-grinch-stole-christmas/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        },
+        {
+          "id": "disney",
+          "name": "Disney+",
+          "url": "https://www.themoviedb.org/movie/8871-how-the-grinch-stole-christmas/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "Il Grinch",
+      "original_title": "How the Grinch Stole Christmas"
+    },
+    {
+      "slug": "holiday-inn",
+      "title": "Holiday Inn",
+      "year": 1942,
+      "runtime_minutes": 101,
+      "tmdb_id": 13485,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/holiday-inn/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/qgMjHMVn12CyQx6OBF2wAYeiaC7.jpg",
+      "rating": 3.21,
+      "vote_count": 23348,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Dramma",
+        "Romance"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "La taverna dell'allegria",
+      "original_title": "Holiday Inn"
+    },
+    {
+      "slug": "dont-open-till-christmas",
+      "title": "Don't Open Till Christmas",
+      "year": 1984,
+      "runtime_minutes": 87,
+      "tmdb_id": 84422,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/dont-open-till-christmas/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/etiIolpmcqBEnySbuS9APwMw862.jpg",
+      "rating": 2.57,
+      "vote_count": 12060,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Thriller",
+        "Horror",
+        "Mistero"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Non aprite prima di Natale!",
+      "original_title": "Don't Open Till Christmas"
+    },
+    {
+      "slug": "to-all-a-goodnight",
+      "title": "To All a Goodnight",
+      "year": 1980,
+      "runtime_minutes": 87,
+      "tmdb_id": 85181,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/to-all-a-goodnight/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/aAoKKJH5wqyPbogT4FTgP0TQYy.jpg",
+      "rating": 2.38,
+      "vote_count": 6849,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Horror",
+        "Mistero",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "To All a Goodnight",
+      "original_title": "To All a Goodnight"
+    },
+    {
+      "slug": "christmas-evil",
+      "title": "Christmas Evil",
+      "year": 1980,
+      "runtime_minutes": 94,
+      "tmdb_id": 27230,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/christmas-evil/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/c3R6U8sOGoyY45Ovqho0DkqB5hK.jpg",
+      "rating": 3.08,
+      "vote_count": 29140,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Horror",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Christmas Evil - Un Natale macchiato di sangue",
+      "original_title": "Christmas Evil"
+    },
+    {
+      "slug": "the-lodge-2019",
+      "title": "The Lodge",
+      "year": 2019,
+      "runtime_minutes": 108,
+      "tmdb_id": 474764,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-lodge-2019/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/4vCVa2IL0fvlNhkCONNDkopdRHc.jpg",
+      "rating": 3.1,
+      "vote_count": 171544,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Horror",
+        "Mistero"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "The Lodge",
+      "original_title": "The Lodge"
+    },
+    {
+      "slug": "dear-santa-2024",
+      "title": "Dear Santa",
+      "year": 2024,
+      "runtime_minutes": 108,
+      "tmdb_id": 1097870,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/dear-santa-2024/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/fRbDHbGBXg6kwQYr3CRYeKPJW5q.jpg",
+      "rating": 2.02,
+      "vote_count": 67139,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Fantasy"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Dear Santa",
+      "original_title": "Dear Santa"
+    },
+    {
+      "slug": "meet-me-in-st-louis",
+      "title": "Meet Me in St. Louis",
+      "year": 1944,
+      "runtime_minutes": 114,
+      "tmdb_id": 909,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/meet-me-in-st-louis/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/hMfilJBhcY6xKIwia1WKDLRzh3Y.jpg",
+      "rating": 3.82,
+      "vote_count": 90879,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Dramma",
+        "Romance",
+        "Famiglia"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Incontriamoci a Saint Louis",
+      "original_title": "Meet Me in St. Louis"
+    },
+    {
+      "slug": "phantom-thread",
+      "title": "Phantom Thread",
+      "year": 2017,
+      "runtime_minutes": 130,
+      "tmdb_id": 400617,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/phantom-thread/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/pg4fQzIzXjUon8ey2pBO5Sv7ffb.jpg",
+      "rating": 4.17,
+      "vote_count": 715529,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Romance"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Il filo nascosto",
+      "original_title": "Phantom Thread"
+    },
+    {
+      "slug": "all-the-presidents-men",
+      "title": "All the President's Men",
+      "year": 1976,
+      "runtime_minutes": 138,
+      "tmdb_id": 891,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/all-the-presidents-men/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/rbVMIPpVK7nO14DKy54bFGgj55x.jpg",
+      "rating": 4.19,
+      "vote_count": 273362,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Mistero",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Tutti gli uomini del Presidente",
+      "original_title": "All the President's Men"
+    },
+    {
+      "slug": "the-parallax-view",
+      "title": "The Parallax View",
+      "year": 1974,
+      "runtime_minutes": 102,
+      "tmdb_id": 17365,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-parallax-view/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/l2TKHWxM05Ic6cooa407ZTj5HEN.jpg",
+      "rating": 3.85,
+      "vote_count": 67640,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Crime",
+        "Dramma",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Perché un assassinio",
+      "original_title": "The Parallax View"
+    },
+    {
+      "slug": "klute",
+      "title": "Klute",
+      "year": 1971,
+      "runtime_minutes": 114,
+      "tmdb_id": 466,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/klute/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/sw3mD4itA18tcsnz7BRJiZXAQvh.jpg",
+      "rating": 3.86,
+      "vote_count": 87066,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Thriller",
+        "Crime",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Una squillo per l'ispettore Klute",
+      "original_title": "Klute"
+    },
+    {
+      "slug": "altered-states",
+      "title": "Altered States",
+      "year": 1980,
+      "runtime_minutes": 103,
+      "tmdb_id": 11542,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/altered-states/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/znKj7jP5X0pT41uT38HW9vl2hOM.jpg",
+      "rating": 3.7,
+      "vote_count": 93897,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Horror",
+        "Fantascienza",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Stati di allucinazione",
+      "original_title": "Altered States"
+    },
+    {
+      "slug": "fandango",
+      "title": "Fandango",
+      "year": 1985,
+      "runtime_minutes": 91,
+      "tmdb_id": 20348,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/fandango/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/mB5eBAKBprsLzwcWD6OLPzVrEbT.jpg",
+      "rating": 3.52,
+      "vote_count": 6337,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Fandango",
+      "original_title": "Fandango"
+    },
+    {
+      "slug": "looking-for-mr-goodbar",
+      "title": "Looking for Mr. Goodbar",
+      "year": 1977,
+      "runtime_minutes": 136,
+      "tmdb_id": 37749,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/looking-for-mr-goodbar/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/defg0mlz5eQpP1P6azJAjjcnZaD.jpg",
+      "rating": 3.62,
+      "vote_count": 12803,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "In cerca di Mr. Goodbar",
+      "original_title": "Looking for Mr. Goodbar"
+    },
+    {
+      "slug": "thief",
+      "title": "Thief",
+      "year": 1981,
+      "runtime_minutes": 123,
+      "tmdb_id": 11524,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/thief/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/adx63iPvppoDs7P0f0Ey9J35wZI.jpg",
+      "rating": 4.07,
+      "vote_count": 256390,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Crime",
+        "Thriller",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Strade violente",
+      "original_title": "Thief"
+    },
+    {
+      "slug": "remember-the-titans",
+      "title": "Remember the Titans",
+      "year": 2000,
+      "runtime_minutes": 113,
+      "tmdb_id": 10637,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/remember-the-titans/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/38xFEllftipFtGehGpekptNspxY.jpg",
+      "rating": 3.93,
+      "vote_count": 381966,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [
+        {
+          "id": "disney",
+          "name": "Disney+",
+          "url": "https://www.themoviedb.org/movie/10637-remember-the-titans/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "Il sapore della vittoria - Uniti si vince",
+      "original_title": "Remember the Titans"
+    },
+    {
+      "slug": "safe",
+      "title": "Safe",
+      "year": 1995,
+      "runtime_minutes": 119,
+      "tmdb_id": 32646,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/safe/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/2O71QsBkbqdLqQdx2yuNpJ4pFPq.jpg",
+      "rating": 3.94,
+      "vote_count": 106597,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Safe",
+      "original_title": "Safe"
+    },
+    {
+      "slug": "motel-hell",
+      "title": "Motel Hell",
+      "year": 1980,
+      "runtime_minutes": 102,
+      "tmdb_id": 30924,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/motel-hell/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/sb63i9ZDqin0Mh37B5sLiZSQY6A.jpg",
+      "rating": 2.99,
+      "vote_count": 24858,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Horror"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Motel Hell",
+      "original_title": "Motel Hell"
+    },
+    {
+      "slug": "repo-man",
+      "title": "Repo Man",
+      "year": 1984,
+      "runtime_minutes": 92,
+      "tmdb_id": 13820,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/repo-man/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/70AzyMBn69UnnynLEUccUkFASAq.jpg",
+      "rating": 3.72,
+      "vote_count": 118136,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Fantascienza"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Repo Man - Il recuperatore",
+      "original_title": "Repo Man"
+    },
+    {
+      "slug": "the-candy-snatchers",
+      "title": "The Candy Snatchers",
+      "year": 1973,
+      "runtime_minutes": 95,
+      "tmdb_id": 39889,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-candy-snatchers/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/jGTe3W3kPoVMv1Sf5Kt9zX0h4EQ.jpg",
+      "rating": 3.44,
+      "vote_count": 3318,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Thriller",
+        "Crime"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "The Candy Snatchers",
+      "original_title": "The Candy Snatchers"
+    },
+    {
+      "slug": "angel-1984",
+      "title": "Angel",
+      "year": 1984,
+      "runtime_minutes": 93,
+      "tmdb_id": 1803,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/angel-1984/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/3345yHII9Dwx2G1EZuRLNHkHKgP.jpg",
+      "rating": 3.15,
+      "vote_count": 14096,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Azione",
+        "Crime",
+        "Horror"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Angel Killer",
+      "original_title": "Angel"
+    },
+    {
+      "slug": "hollywood-boulevard",
+      "title": "Hollywood Boulevard",
+      "year": 1976,
+      "runtime_minutes": 83,
+      "tmdb_id": 29856,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/hollywood-boulevard/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/fPvzlPpaXcnj8QmQjqevyxZNcVi.jpg",
+      "rating": 3.07,
+      "vote_count": 3799,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Hollywood Boulevard",
+      "original_title": "Hollywood Boulevard"
+    },
+    {
+      "slug": "mishima-a-life-in-four-chapters",
+      "title": "Mishima: A Life in Four Chapters",
+      "year": 1985,
+      "runtime_minutes": 121,
+      "tmdb_id": 27064,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/mishima-a-life-in-four-chapters/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/q1VMILUpFHDQrEdnqkTSC8q9c5h.jpg",
+      "rating": 4.42,
+      "vote_count": 127515,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Mishima: Una vita in quattro capitoli",
+      "original_title": "Mishima: A Life in Four Chapters"
+    },
+    {
+      "slug": "maps-to-the-stars",
+      "title": "Maps to the Stars",
+      "year": 2014,
+      "runtime_minutes": 112,
+      "tmdb_id": 157851,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/maps-to-the-stars/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/rU3Rzg1zObOP4sLweWJHlmkY0TG.jpg",
+      "rating": 3.32,
+      "vote_count": 71607,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://www.themoviedb.org/movie/157851-maps-to-the-stars/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "Maps to the Stars",
+      "original_title": "Maps to the Stars"
+    },
+    {
+      "slug": "the-last-tycoon",
+      "title": "The Last Tycoon",
+      "year": 1976,
+      "runtime_minutes": 123,
+      "tmdb_id": 37774,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-last-tycoon/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/sbAN4TRA1I9yOFfdhub7Hjd3a4C.jpg",
+      "rating": 3.15,
+      "vote_count": 7675,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Romance"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Gli ultimi fuochi",
+      "original_title": "The Last Tycoon"
+    },
+    {
+      "slug": "five-easy-pieces",
+      "title": "Five Easy Pieces",
+      "year": 1970,
+      "runtime_minutes": 98,
+      "tmdb_id": 26617,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/five-easy-pieces/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/exV4WAvmVIC4knw5T7tozWNmCdL.jpg",
+      "rating": 3.86,
+      "vote_count": 73565,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Cinque pezzi facili",
+      "original_title": "Five Easy Pieces"
+    },
+    {
+      "slug": "electra-glide-in-blue",
+      "title": "Electra Glide in Blue",
+      "year": 1973,
+      "runtime_minutes": 114,
+      "tmdb_id": 26332,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/electra-glide-in-blue/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/ni8NGXEkOAPrQ0U2CZ9hvBlgZQa.jpg",
+      "rating": 3.71,
+      "vote_count": 6965,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Crime",
+        "Dramma",
+        "Mistero",
+        "Azione",
+        "Commedia"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Electra Glide",
+      "original_title": "Electra Glide in Blue"
+    },
+    {
+      "slug": "sorcerer",
+      "title": "Sorcerer",
+      "year": 1977,
+      "runtime_minutes": 122,
+      "tmdb_id": 38985,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/sorcerer/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/g13samregvPKJvpkI8dVRUJ82JM.jpg",
+      "rating": 4.27,
+      "vote_count": 179175,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Thriller",
+        "Avventura",
+        "Azione"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Il salario della paura",
+      "original_title": "Sorcerer"
+    },
+    {
+      "slug": "chinatown",
+      "title": "Chinatown",
+      "year": 1974,
+      "runtime_minutes": 130,
+      "tmdb_id": 829,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/chinatown/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/i9UDKV2bMRR8OGfYjb7fWdkavOI.jpg",
+      "rating": 4.3,
+      "vote_count": 550966,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Crime",
+        "Mistero",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Chinatown",
+      "original_title": "Chinatown"
+    },
+    {
+      "slug": "singin-in-the-rain",
+      "title": "Singin' in the Rain",
+      "year": 1952,
+      "runtime_minutes": 103,
+      "tmdb_id": 872,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/singin-in-the-rain/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/yHPHqHUwE0J8qRUW3NjOcCbqv9r.jpg",
+      "rating": 4.35,
+      "vote_count": 726797,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Romance"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Cantando sotto la pioggia",
+      "original_title": "Singin' in the Rain"
+    },
+    {
+      "slug": "the-village",
+      "title": "The Village",
+      "year": 2004,
+      "runtime_minutes": 108,
+      "tmdb_id": 6947,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-village/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/2iZRJmF8TFJPpJLTFBK3UsuyG93.jpg",
+      "rating": 3.39,
+      "vote_count": 372576,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Mistero",
+        "Thriller"
+      ],
+      "platforms": [
+        {
+          "id": "disney",
+          "name": "Disney+",
+          "url": "https://www.themoviedb.org/movie/6947-the-village/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "The Village",
+      "original_title": "The Village"
+    },
+    {
+      "slug": "coffy",
+      "title": "Coffy",
+      "year": 1973,
+      "runtime_minutes": 90,
+      "tmdb_id": 22021,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/coffy/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/vviPLt7uT4T3TC1oUmZyKWD1IWP.jpg",
+      "rating": 3.57,
+      "vote_count": 33533,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Crime",
+        "Thriller",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Coffy",
+      "original_title": "Coffy"
+    },
+    {
+      "slug": "vanishing-point",
+      "title": "Vanishing Point",
+      "year": 1971,
+      "runtime_minutes": 105,
+      "tmdb_id": 11951,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/vanishing-point/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/4vCoHTmvFlBDu0WZ1gfM3CAIsjy.jpg",
+      "rating": 3.76,
+      "vote_count": 25621,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Azione",
+        "Crime",
+        "Dramma",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Punto zero",
+      "original_title": "Vanishing Point"
+    },
+    {
+      "slug": "the-searchers",
+      "title": "The Searchers",
+      "year": 1956,
+      "runtime_minutes": 119,
+      "tmdb_id": 3114,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-searchers/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/8kN3TjUPwyJjSkTsft5QGLjgEPx.jpg",
+      "rating": 3.94,
+      "vote_count": 155845,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Western"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Sentieri selvaggi",
+      "original_title": "The Searchers"
+    },
+    {
+      "slug": "how-the-west-was-won",
+      "title": "How the West Was Won",
+      "year": 1962,
+      "runtime_minutes": 164,
+      "tmdb_id": 11897,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/how-the-west-was-won/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/mAkubHpqwYGGstwVN520nSo8SFd.jpg",
+      "rating": 3.49,
+      "vote_count": 16474,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Western"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "La conquista del West",
+      "original_title": "How the West Was Won"
+    },
+    {
+      "slug": "megalopolis-2024",
+      "title": "Megalopolis",
+      "year": 2024,
+      "runtime_minutes": 138,
+      "tmdb_id": 592831,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/megalopolis-2024/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/msiKPOqYPfKJKQpKGe7oEprcx7w.jpg",
+      "rating": 2.28,
+      "vote_count": 303524,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Fantascienza",
+        "Dramma",
+        "Fantasy"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Megalopolis",
+      "original_title": "Megalopolis"
+    },
+    {
+      "slug": "the-towering-inferno",
+      "title": "The Towering Inferno",
+      "year": 1974,
+      "runtime_minutes": 165,
+      "tmdb_id": 5919,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-towering-inferno/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/ryBDk1HoOJlL7Ff6obMC9Z1PlLP.jpg",
+      "rating": 3.52,
+      "vote_count": 37572,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Azione",
+        "Dramma",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "L'inferno di cristallo",
+      "original_title": "The Towering Inferno"
+    },
+    {
+      "slug": "puppet-master-1989",
+      "title": "Puppet Master",
+      "year": 1989,
+      "runtime_minutes": 88,
+      "tmdb_id": 26953,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/puppet-master-1989/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/cxC8Q7V5dSTrVl42CkkreoR7gsQ.jpg",
+      "rating": 2.7,
+      "vote_count": 35285,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Horror"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Puppet master - Il burattinaio",
+      "original_title": "Puppetmaster"
+    },
+    {
+      "slug": "pumpkinhead",
+      "title": "Pumpkinhead",
+      "year": 1988,
+      "runtime_minutes": 86,
+      "tmdb_id": 26515,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/pumpkinhead/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/gx7Gej5Srp3E13oqy1Kghtox2VZ.jpg",
+      "rating": 3.16,
+      "vote_count": 59122,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Fantasy",
+        "Horror"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Pumpkinhead",
+      "original_title": "Pumpkinhead"
+    },
+    {
+      "slug": "touch-of-evil",
+      "title": "Touch of Evil",
+      "year": 1958,
+      "runtime_minutes": 95,
+      "tmdb_id": 1480,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/touch-of-evil/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/liLUacZTs3J5UXt1OlBNuvGOZ5T.jpg",
+      "rating": 4.17,
+      "vote_count": 123070,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Crime",
+        "Thriller",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "L'infernale Quinlan",
+      "original_title": "Touch of Evil"
+    },
+    {
+      "slug": "coal-miners-daughter",
+      "title": "Coal Miner's Daughter",
+      "year": 1980,
+      "runtime_minutes": 125,
+      "tmdb_id": 16769,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/coal-miners-daughter/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/8XIxcnSJLc41gvZY7c5N9CpyWfK.jpg",
+      "rating": 3.71,
+      "vote_count": 17381,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Musica",
+        "Dramma",
+        "Storia"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "La ragazza di Nashville",
+      "original_title": "Coal Miner's Daughter"
+    },
+    {
+      "slug": "paddington-in-peru",
+      "title": "Paddington in Peru",
+      "year": 2024,
+      "runtime_minutes": 106,
+      "tmdb_id": 516729,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/paddington-in-peru/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/9EV96yXDWFXaPRZbaS4jkILfOL8.jpg",
+      "rating": 3.4,
+      "vote_count": 334449,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Avventura",
+        "Commedia",
+        "Famiglia"
+      ],
+      "platforms": [
+        {
+          "id": "netflix",
+          "name": "Netflix",
+          "url": "https://www.themoviedb.org/movie/516729-paddington-in-peru/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "Paddington in Perù",
+      "original_title": "Paddington in Peru"
+    },
+    {
+      "slug": "philadelphia",
+      "title": "Philadelphia",
+      "year": 1993,
+      "runtime_minutes": 126,
+      "tmdb_id": 9800,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/philadelphia/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/jhWEZEcR639aNiNdGvIhjc8JLHP.jpg",
+      "rating": 3.96,
+      "vote_count": 248526,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Philadelphia",
+      "original_title": "Philadelphia"
+    },
+    {
+      "slug": "el-topo",
+      "title": "El Topo",
+      "year": 1970,
+      "runtime_minutes": 124,
+      "tmdb_id": 13041,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/el-topo/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/8Oy7DY0i5ISfTaPtX8XaVHRq6wj.jpg",
+      "rating": 3.77,
+      "vote_count": 70801,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Avventura",
+        "Dramma",
+        "Western"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "El Topo",
+      "original_title": "El Topo"
+    },
+    {
+      "slug": "city-on-fire",
+      "title": "City on Fire",
+      "year": 1987,
+      "runtime_minutes": 105,
+      "tmdb_id": 42120,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/city-on-fire/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/cgSNAGszPXwqrv3YL9OS3S4jYyn.jpg",
+      "rating": 3.85,
+      "vote_count": 30582,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Azione",
+        "Avventura",
+        "Crime",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "City on Fire",
+      "original_title": "龍虎風雲"
+    },
+    {
+      "slug": "the-fugitive-1993",
+      "title": "The Fugitive",
+      "year": 1993,
+      "runtime_minutes": 131,
+      "tmdb_id": 5503,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-fugitive-1993/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/2GGgq6w4FmzXMvoHhq4ZNnbLUwg.jpg",
+      "rating": 3.93,
+      "vote_count": 340188,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Azione",
+        "Thriller",
+        "Dramma"
+      ],
+      "platforms": [
+        {
+          "id": "hbo",
+          "name": "HBO",
+          "url": "https://www.themoviedb.org/movie/5503-the-fugitive/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "Il fuggitivo",
+      "original_title": "The Fugitive"
+    },
+    {
+      "slug": "gone-in-60-seconds",
+      "title": "Gone in 60 Seconds",
+      "year": 1974,
+      "runtime_minutes": 105,
+      "tmdb_id": 16246,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/gone-in-60-seconds/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/g04YmBzNTqyGlaJLdHDuWvIA717.jpg",
+      "rating": 3.22,
+      "vote_count": 10309,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Azione",
+        "Crime",
+        "Thriller",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Rollercar - Sessanta secondi e vai!",
+      "original_title": "Gone in 60 Seconds"
+    },
+    {
+      "slug": "the-wraith",
+      "title": "The Wraith",
+      "year": 1986,
+      "runtime_minutes": 93,
+      "tmdb_id": 10017,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-wraith/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/9RiJvngZcPMAkuzeZljSAXbGDOX.jpg",
+      "rating": 2.95,
+      "vote_count": 17324,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Azione",
+        "Fantascienza"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Il replicante",
+      "original_title": "The Wraith"
+    },
+    {
+      "slug": "the-car",
+      "title": "The Car",
+      "year": 1977,
+      "runtime_minutes": 96,
+      "tmdb_id": 24655,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-car/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/mHuakAdqOQFMDzpR7MlMhiu1WVK.jpg",
+      "rating": 3.06,
+      "vote_count": 12122,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Horror",
+        "Azione",
+        "Thriller",
+        "Mistero",
+        "Fantasy"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "La macchina nera",
+      "original_title": "The Car"
+    },
+    {
+      "slug": "red-eye",
+      "title": "Red Eye",
+      "year": 2005,
+      "runtime_minutes": 85,
+      "tmdb_id": 11460,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/red-eye/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/2a2FC6AycssJ1cZfZEBHc4smDGY.jpg",
+      "rating": 3.17,
+      "vote_count": 443339,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Thriller",
+        "Mistero"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Red Eye",
+      "original_title": "Red Eye"
+    },
+    {
+      "slug": "la-confidential",
+      "title": "L.A. Confidential",
+      "year": 1997,
+      "runtime_minutes": 138,
+      "tmdb_id": 2118,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/la-confidential/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/kU4GF9yABZqov2XhLe4oHfcBR1d.jpg",
+      "rating": 4.11,
+      "vote_count": 466678,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Crime",
+        "Mistero",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "L.A. Confidential",
+      "original_title": "L.A. Confidential"
+    },
+    {
+      "slug": "eyes-without-a-face",
+      "title": "Eyes Without a Face",
+      "year": 1960,
+      "runtime_minutes": 84,
+      "tmdb_id": 31417,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/eyes-without-a-face/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/nZceGCs2OAfQXpPAxyy2Yb0VQWf.jpg",
+      "rating": 3.92,
+      "vote_count": 197618,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Horror",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Occhi senza volto",
+      "original_title": "Les Yeux sans visage"
+    },
+    {
+      "slug": "the-sugarland-express",
+      "title": "The Sugarland Express",
+      "year": 1974,
+      "runtime_minutes": 110,
+      "tmdb_id": 5121,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-sugarland-express/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/yRd2ClbEKIjayZugvKIXC72OYJy.jpg",
+      "rating": 3.54,
+      "vote_count": 38371,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Crime",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Sugarland Express",
+      "original_title": "The Sugarland Express"
+    },
+    {
+      "slug": "the-funhouse",
+      "title": "The Funhouse",
+      "year": 1981,
+      "runtime_minutes": 95,
+      "tmdb_id": 13555,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-funhouse/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/ckp0QuiHODyUPbfH0vVXhbeZSKl.jpg",
+      "rating": 3.03,
+      "vote_count": 44212,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Horror"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Il tunnel dell'orrore",
+      "original_title": "The Funhouse"
+    },
+    {
+      "slug": "the-amusement-park",
+      "title": "The Amusement Park",
+      "year": 1975,
+      "runtime_minutes": 54,
+      "tmdb_id": 560981,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-amusement-park/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/djaD4Z1lw4Lk2ayCCe6sqy1bCY2.jpg",
+      "rating": 3.4,
+      "vote_count": 20645,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Horror",
+        "Dramma",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "The Amusement Park",
+      "original_title": "The Amusement Park"
+    },
+    {
+      "slug": "one-from-the-heart",
+      "title": "One from the Heart",
+      "year": 1982,
+      "runtime_minutes": 99,
+      "tmdb_id": 41291,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/one-from-the-heart/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/7qZKyhzXKSGbXqMdzdTlV8Mfwme.jpg",
+      "rating": 3.59,
+      "vote_count": 38684,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma",
+        "Romance"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Un sogno lungo un giorno",
+      "original_title": "One from the Heart"
+    },
+    {
+      "slug": "all-that-jazz",
+      "title": "All That Jazz",
+      "year": 1979,
+      "runtime_minutes": 123,
+      "tmdb_id": 16858,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/all-that-jazz/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/4qx9V9uW2DSegk0OvlYB70xr0ZI.jpg",
+      "rating": 4.34,
+      "vote_count": 166298,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "All That Jazz - Lo spettacolo comincia",
+      "original_title": "All That Jazz"
+    },
+    {
+      "slug": "long-weekend",
+      "title": "Long Weekend",
+      "year": 1978,
+      "runtime_minutes": 95,
+      "tmdb_id": 39995,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/long-weekend/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/roZ7DGi30lA1O4zhtPwBh6q8JV6.jpg",
+      "rating": 3.41,
+      "vote_count": 14424,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Horror",
+        "Mistero",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Long Weekend",
+      "original_title": "Long Weekend"
+    },
+    {
+      "slug": "alice-sweet-alice",
+      "title": "Alice, Sweet Alice",
+      "year": 1976,
+      "runtime_minutes": 108,
+      "tmdb_id": 23761,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/alice-sweet-alice/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/6YoTKGUwny8NuheuDVGEKVOfh1w.jpg",
+      "rating": 3.38,
+      "vote_count": 41512,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Horror",
+        "Mistero",
+        "Crime",
+        "Dramma",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Alice, dolce Alice",
+      "original_title": "Alice, Sweet Alice"
+    },
+    {
+      "slug": "coma",
+      "title": "Coma",
+      "year": 1978,
+      "runtime_minutes": 113,
+      "tmdb_id": 11223,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/coma/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/kihtzfMGuKEBBgKn6ZCGGI75DTy.jpg",
+      "rating": 3.5,
+      "vote_count": 15150,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Thriller",
+        "Horror",
+        "Mistero"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Coma profondo",
+      "original_title": "Coma"
+    },
+    {
+      "slug": "opening-night",
+      "title": "Opening Night",
+      "year": 1977,
+      "runtime_minutes": 144,
+      "tmdb_id": 33665,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/opening-night/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/9rOeEsOReA3YdOcvzQZnzFFitYJ.jpg",
+      "rating": 4.28,
+      "vote_count": 69491,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "La sera della prima",
+      "original_title": "Opening Night"
+    },
+    {
+      "slug": "the-irishman-2019",
+      "title": "The Irishman",
+      "year": 2019,
+      "runtime_minutes": 209,
+      "tmdb_id": 398978,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-irishman-2019/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/wNg4ZSsrdU9kPMdGJ1pJqf2ASsd.jpg",
+      "rating": 3.92,
+      "vote_count": 1018645,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Crime",
+        "Dramma",
+        "Storia"
+      ],
+      "platforms": [
+        {
+          "id": "netflix",
+          "name": "Netflix",
+          "url": "https://www.themoviedb.org/movie/398978-the-irishman/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "The Irishman",
+      "original_title": "The Irishman"
+    },
+    {
+      "slug": "mad-max-fury-road",
+      "title": "Mad Max: Fury Road",
+      "year": 2015,
+      "runtime_minutes": 121,
+      "tmdb_id": 76341,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/mad-max-fury-road/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/5gbm8m1gYvOmVGRcxteiplDLWdg.jpg",
+      "rating": 4.16,
+      "vote_count": 2360468,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Azione",
+        "Avventura",
+        "Fantascienza"
+      ],
+      "platforms": [
+        {
+          "id": "hbo",
+          "name": "HBO",
+          "url": "https://www.themoviedb.org/movie/76341-mad-max-fury-road/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "Mad Max: Fury Road",
+      "original_title": "Mad Max: Fury Road"
+    },
+    {
+      "slug": "red-desert",
+      "title": "Red Desert",
+      "year": 1964,
+      "runtime_minutes": 117,
+      "tmdb_id": 26638,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/red-desert/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/8Ev4JfwUP5DQeTEL1q033Fa7D8t.jpg",
+      "rating": 4.01,
+      "vote_count": 52563,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Il deserto rosso",
+      "original_title": "Il deserto rosso"
+    },
+    {
+      "slug": "the-getaway",
+      "title": "The Getaway",
+      "year": 1972,
+      "runtime_minutes": 123,
+      "tmdb_id": 5916,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-getaway/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/uBHi8dGif04ap2WVOELMGUmBcrn.jpg",
+      "rating": 3.73,
+      "vote_count": 35935,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Azione",
+        "Crime",
+        "Dramma",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Getaway!",
+      "original_title": "The Getaway"
+    },
+    {
+      "slug": "braveheart",
+      "title": "Braveheart",
+      "year": 1995,
+      "runtime_minutes": 178,
+      "tmdb_id": 197,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/braveheart/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/gZvvrgehgqYNy12Z2sP333nn5Nw.jpg",
+      "rating": 3.94,
+      "vote_count": 583443,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Storia",
+        "Dramma",
+        "Guerra",
+        "Azione"
+      ],
+      "platforms": [
+        {
+          "id": "disney",
+          "name": "Disney+",
+          "url": "https://www.themoviedb.org/movie/197-braveheart/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "Braveheart - Cuore impavido",
+      "original_title": "Braveheart"
+    },
+    {
+      "slug": "urban-legend",
+      "title": "Urban Legend",
+      "year": 1998,
+      "runtime_minutes": 100,
+      "tmdb_id": 9877,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/urban-legend/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/dUvZDNU9G0njhM628NA5phASntq.jpg",
+      "rating": 2.86,
+      "vote_count": 141340,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Mistero",
+        "Horror",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Urban Legend",
+      "original_title": "Urban Legend"
+    },
+    {
+      "slug": "cannibal-ferox",
+      "title": "Cannibal Ferox",
+      "year": 1981,
+      "runtime_minutes": 93,
+      "tmdb_id": 8691,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/cannibal-ferox/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/uHETu63a12OVKzpv9Qj6dlMu3md.jpg",
+      "rating": 2.67,
+      "vote_count": 12989,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Avventura",
+        "Horror"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Cannibal Ferox",
+      "original_title": "Cannibal Ferox"
+    },
+    {
+      "slug": "fanny-and-alexander",
+      "title": "Fanny and Alexander",
+      "year": 1982,
+      "runtime_minutes": 188,
+      "tmdb_id": 5961,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/fanny-and-alexander/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/myGFvd1xbSqiz1aTwY9VQn9VcVj.jpg",
+      "rating": 4.39,
+      "vote_count": 84668,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Fantasy",
+        "Dramma",
+        "Mistero"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Fanny & Alexander",
+      "original_title": "Fanny och Alexander"
+    },
+    {
+      "slug": "waterworld",
+      "title": "Waterworld",
+      "year": 1995,
+      "runtime_minutes": 135,
+      "tmdb_id": 9804,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/waterworld/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/a3xtZ0Pfq6DtrKBaslw5bbtoYQm.jpg",
+      "rating": 2.95,
+      "vote_count": 134818,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Avventura",
+        "Azione",
+        "Fantascienza"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Waterworld",
+      "original_title": "Waterworld"
+    },
+    {
+      "slug": "broken-flowers",
+      "title": "Broken Flowers",
+      "year": 2005,
+      "runtime_minutes": 106,
+      "tmdb_id": 308,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/broken-flowers/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/gd8JNjwgiM6ZgGm6NFAkovQWoYn.jpg",
+      "rating": 3.66,
+      "vote_count": 76886,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Broken Flowers",
+      "original_title": "Broken Flowers"
+    },
+    {
+      "slug": "marathon-man",
+      "title": "Marathon Man",
+      "year": 1976,
+      "runtime_minutes": 126,
+      "tmdb_id": 10518,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/marathon-man/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/k7ATukCqF89HKy2GpT3RN6TgcAB.jpg",
+      "rating": 3.79,
+      "vote_count": 76112,
+      "users": [
+        "travisvega"
+      ],
+      "genres": [
+        "Thriller",
+        "Crime",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Il maratoneta",
+      "original_title": "Marathon Man"
     }
   ]
 }
