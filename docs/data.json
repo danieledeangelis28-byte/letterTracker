@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-26T11:16:33+00:00",
-  "full_sync_at": "2026-12-26T11:16:33+00:00",
+  "updated_at": "2026-12-26T13:47:22+00:00",
+  "full_sync_at": "2026-12-26T13:47:22+00:00",
   "sync_mode": "full",
   "username": "Daniele_28",
   "users": [
@@ -153,7 +153,17 @@
         "Crime",
         "Dramma"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "id": "hbo",
+          "name": "HBO",
+          "url": "https://www.themoviedb.org/movie/14375-romanzo-criminale/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
       "checked": true,
       "title_it": "Romanzo criminale",
       "original_title": "Romanzo criminale"
@@ -208,7 +218,17 @@
         "Crime",
         "Thriller"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "id": "hbo",
+          "name": "HBO",
+          "url": "https://www.themoviedb.org/movie/649409-no-sudden-move/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
       "checked": true,
       "title_it": "No Sudden Move",
       "original_title": "No Sudden Move"
@@ -255,7 +275,17 @@
         "Dramma",
         "Action & Adventure"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "id": "hbo",
+          "name": "HBO",
+          "url": "https://www.themoviedb.org/tv/17035-generation-kill/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
       "checked": true,
       "title_it": "Generation Kill",
       "original_title": "Generation Kill"
@@ -852,9 +882,18 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.4eb84eac-0052-de32-885d-28b1841b9970",
-          "verified": true,
-          "source": "both",
+          "url": "https://www.themoviedb.org/movie/96721-rush/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        },
+        {
+          "id": "hbo",
+          "name": "HBO",
+          "url": "https://www.themoviedb.org/movie/96721-rush/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
           "expires_soon": false,
           "expires_on": null
         }
@@ -1875,20 +1914,29 @@
       ],
       "platforms": [
         {
-          "id": "prime",
-          "name": "Prime Video",
-          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.cababce2-0acd-c466-6094-43365700b478",
-          "verified": true,
-          "source": "both",
+          "id": "netflix",
+          "name": "Netflix",
+          "url": "https://www.themoviedb.org/movie/522627-the-gentlemen/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
           "expires_soon": false,
           "expires_on": null
         },
         {
-          "id": "netflix",
-          "name": "Netflix",
-          "url": "https://www.netflix.com/title/81178299",
-          "verified": true,
-          "source": "both",
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://www.themoviedb.org/movie/522627-the-gentlemen/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        },
+        {
+          "id": "hbo",
+          "name": "HBO",
+          "url": "https://www.themoviedb.org/movie/522627-the-gentlemen/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
           "expires_soon": false,
           "expires_on": null
         }
@@ -2662,6 +2710,15 @@
           "source": "tmdb_only",
           "expires_soon": false,
           "expires_on": null
+        },
+        {
+          "id": "hbo",
+          "name": "HBO",
+          "url": "https://www.themoviedb.org/movie/205775-in-the-heart-of-the-sea/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
         }
       ],
       "checked": true,
@@ -3182,6 +3239,15 @@
           "source": "tmdb_only",
           "expires_soon": false,
           "expires_on": null
+        },
+        {
+          "id": "hbo",
+          "name": "HBO",
+          "url": "https://www.themoviedb.org/movie/605-the-matrix-revolutions/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
         }
       ],
       "checked": true,
@@ -3425,7 +3491,17 @@
         "Crime",
         "Commedia"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "id": "hbo",
+          "name": "HBO",
+          "url": "https://www.themoviedb.org/movie/1054867-one-battle-after-another/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
       "checked": true,
       "title_it": "Una battaglia dopo l’altra",
       "original_title": "One Battle After Another"
@@ -3494,7 +3570,17 @@
       "genres": [
         "Dramma"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "id": "hbo",
+          "name": "HBO",
+          "url": "https://www.themoviedb.org/movie/334-magnolia/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
       "checked": true,
       "title_it": "Magnolia",
       "original_title": "Magnolia"
@@ -3666,7 +3752,17 @@
         "Thriller",
         "Mistero"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "id": "hbo",
+          "name": "HBO",
+          "url": "https://www.themoviedb.org/movie/345-eyes-wide-shut/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
       "checked": true,
       "title_it": "Eyes Wide Shut",
       "original_title": "Eyes Wide Shut"
