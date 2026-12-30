@@ -4541,5 +4541,83 @@
     "letterboxd_url": "https://letterboxd.com/film/marathon-man/",
     "details_fetched": true,
     "rating_fetched": true
+  },
+  "anora": {
+    "title": "Anora",
+    "year": 2024,
+    "runtime_minutes": 139,
+    "tmdb_id": 1064213,
+    "tmdb_type": "movie",
+    "letterboxd_rating": 3.76,
+    "letterboxd_vote_count": 2749245,
+    "letterboxd_poster": "https://a.ltrbxd.com/resized/film-poster/9/5/9/5/4/0/959540-anora-0-600-0-900-crop.jpg?v=6f92877033",
+    "letterboxd_url": "https://letterboxd.com/film/anora/",
+    "details_fetched": true,
+    "rating_fetched": true
+  },
+  "the-birds": {
+    "title": "The Birds",
+    "year": 1963,
+    "runtime_minutes": 119,
+    "tmdb_id": 571,
+    "tmdb_type": "movie",
+    "letterboxd_rating": 3.73,
+    "letterboxd_vote_count": 468097,
+    "letterboxd_poster": "https://a.ltrbxd.com/resized/film-poster/5/1/5/4/9/51549-the-birds-0-600-0-900-crop.jpg?v=3b7bf23e10",
+    "letterboxd_url": "https://letterboxd.com/film/the-birds/",
+    "details_fetched": true,
+    "rating_fetched": true
+  },
+  "digger-2026": {
+    "title": "Digger",
+    "year": 2026,
+    "runtime_minutes": 129,
+    "tmdb_id": 1248832,
+    "tmdb_type": "movie",
+    "letterboxd_rating": 3.91,
+    "letterboxd_vote_count": 717261,
+    "letterboxd_poster": "https://a.ltrbxd.com/resized/film-poster/1/1/3/2/6/8/8/1132688-digger-2026-0-600-0-900-crop.jpg?v=81ec883a95",
+    "letterboxd_url": "https://letterboxd.com/film/digger-2026/",
+    "details_fetched": true,
+    "rating_fetched": true
+  },
+  "resident-evil-2026": {
+    "title": "Resident Evil",
+    "year": 2026,
+    "runtime_minutes": 94,
+    "tmdb_id": 1423191,
+    "tmdb_type": "movie",
+    "letterboxd_rating": 3.72,
+    "letterboxd_vote_count": 2310323,
+    "letterboxd_poster": "https://a.ltrbxd.com/resized/film-poster/1/3/0/2/7/1/7/1302717-untitled-resident-evil-reboot-0-600-0-900-crop.jpg?v=a688bf1bc7",
+    "letterboxd_url": "https://letterboxd.com/film/resident-evil-2026/",
+    "details_fetched": true,
+    "rating_fetched": true
+  },
+  "the-only-living-pickpocket-in-new-york": {
+    "title": "The Only Living Pickpocket in New York",
+    "year": 2026,
+    "runtime_minutes": 89,
+    "tmdb_id": 1458099,
+    "tmdb_type": "movie",
+    "letterboxd_rating": 3.48,
+    "letterboxd_vote_count": 91583,
+    "letterboxd_poster": "https://a.ltrbxd.com/resized/sm/upload/0e/eb/nv/t8/pick-0-600-0-900-crop.jpg?v=e4ffe8cc42",
+    "letterboxd_url": "https://letterboxd.com/film/the-only-living-pickpocket-in-new-york/",
+    "details_fetched": true,
+    "rating_fetched": true
+  },
+  "primetime-2026": {
+    "title": "Primetime",
+    "year": 2026,
+    "runtime_minutes": 110,
+    "tmdb_id": 1375441,
+    "tmdb_type": "movie",
+    "letterboxd_rating": 3.6,
+    "letterboxd_vote_count": 1523805,
+    "letterboxd_poster": "https://a.ltrbxd.com/resized/film-poster/1/2/6/2/0/1/9/1262019-primetime-2026-0-600-0-900-crop.jpg?v=41640d6988",
+    "letterboxd_url": "https://letterboxd.com/film/primetime-2026/",
+    "details_fetched": true,
+    "rating_fetched": true
   }
 }

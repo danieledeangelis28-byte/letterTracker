@@ -1,6 +1,6 @@
 {
   "movie/359410": {
-    "checked_at": "2026-12-25T20:56:37+00:00",
+    "checked_at": "2026-12-30T23:45:07+00:00",
     "tmdb_services": [
       "prime"
     ],
@@ -17,7 +17,7 @@
     ]
   },
   "movie/129670": {
-    "checked_at": "2026-12-25T20:56:37+00:00",
+    "checked_at": "2026-12-30T23:45:07+00:00",
     "tmdb_services": [
       "prime"
     ],
@@ -34,9 +34,10 @@
     ]
   },
   "movie/96721": {
-    "checked_at": "2026-12-25T20:56:38+00:00",
+    "checked_at": "2026-12-30T23:45:08+00:00",
     "tmdb_services": [
-      "prime"
+      "prime",
+      "hbo"
     ],
     "platforms": [
       {
@@ -47,11 +48,20 @@
         "source": "both",
         "expires_soon": false,
         "expires_on": null
+      },
+      {
+        "id": "hbo",
+        "name": "HBO",
+        "url": "https://play.hbomax.com/movie/39055aa9-86f0-4f82-843f-81383428b744",
+        "verified": true,
+        "source": "both",
+        "expires_soon": false,
+        "expires_on": 1806616740
       }
     ]
   },
   "movie/698948": {
-    "checked_at": "2026-12-25T20:56:38+00:00",
+    "checked_at": "2026-12-30T23:45:08+00:00",
     "tmdb_services": [
       "prime"
     ],
@@ -68,7 +78,7 @@
     ]
   },
   "movie/300673": {
-    "checked_at": "2026-12-25T20:56:39+00:00",
+    "checked_at": "2026-12-30T23:45:08+00:00",
     "tmdb_services": [
       "disney"
     ],
@@ -85,7 +95,7 @@
     ]
   },
   "movie/389": {
-    "checked_at": "2026-12-25T20:56:39+00:00",
+    "checked_at": "2026-12-30T23:45:09+00:00",
     "tmdb_services": [
       "prime"
     ],
@@ -102,7 +112,7 @@
     ]
   },
   "movie/188166": {
-    "checked_at": "2026-12-25T20:56:39+00:00",
+    "checked_at": "2026-12-30T23:45:09+00:00",
     "tmdb_services": [
       "prime"
     ],
@@ -119,21 +129,21 @@
     ]
   },
   "movie/73567": {
-    "checked_at": "2026-12-25T20:56:40+00:00",
+    "checked_at": "2026-12-30T23:45:09+00:00",
     "tmdb_services": [
       "prime"
     ],
     "platforms": []
   },
   "movie/50698": {
-    "checked_at": "2026-12-25T20:56:40+00:00",
+    "checked_at": "2026-12-30T23:45:10+00:00",
     "tmdb_services": [
       "prime"
     ],
     "platforms": []
   },
   "movie/411088": {
-    "checked_at": "2026-12-25T20:56:41+00:00",
+    "checked_at": "2026-12-30T23:45:10+00:00",
     "tmdb_services": [
       "prime"
     ],
@@ -150,7 +160,7 @@
     ]
   },
   "movie/1317088": {
-    "checked_at": "2026-12-25T20:56:41+00:00",
+    "checked_at": "2026-12-30T23:45:11+00:00",
     "tmdb_services": [
       "prime"
     ],
@@ -167,7 +177,7 @@
     ]
   },
   "movie/1198994": {
-    "checked_at": "2026-12-25T20:56:42+00:00",
+    "checked_at": "2026-12-30T23:45:11+00:00",
     "tmdb_services": [
       "disney"
     ],
@@ -184,7 +194,7 @@
     ]
   },
   "movie/1632": {
-    "checked_at": "2026-12-25T20:56:42+00:00",
+    "checked_at": "2026-12-30T23:45:12+00:00",
     "tmdb_services": [
       "prime"
     ],
@@ -201,7 +211,7 @@
     ]
   },
   "movie/1700": {
-    "checked_at": "2026-12-25T20:56:42+00:00",
+    "checked_at": "2026-12-30T23:45:12+00:00",
     "tmdb_services": [
       "prime"
     ],
@@ -218,7 +228,7 @@
     ]
   },
   "movie/418078": {
-    "checked_at": "2026-12-25T20:56:43+00:00",
+    "checked_at": "2026-12-30T23:45:12+00:00",
     "tmdb_services": [
       "prime"
     ],
@@ -235,7 +245,7 @@
     ]
   },
   "movie/457955": {
-    "checked_at": "2026-12-25T20:56:43+00:00",
+    "checked_at": "2026-12-30T23:45:13+00:00",
     "tmdb_services": [
       "prime"
     ],
@@ -252,7 +262,7 @@
     ]
   },
   "movie/97367": {
-    "checked_at": "2026-12-25T20:56:43+00:00",
+    "checked_at": "2026-12-30T23:45:13+00:00",
     "tmdb_services": [
       "prime"
     ],
@@ -269,7 +279,7 @@
     ]
   },
   "movie/2756": {
-    "checked_at": "2026-12-25T20:56:44+00:00",
+    "checked_at": "2026-12-30T23:45:13+00:00",
     "tmdb_services": [
       "disney"
     ],
@@ -286,10 +296,11 @@
     ]
   },
   "movie/522627": {
-    "checked_at": "2026-12-25T20:56:44+00:00",
+    "checked_at": "2026-12-30T23:45:14+00:00",
     "tmdb_services": [
       "netflix",
-      "prime"
+      "prime",
+      "hbo"
     ],
     "platforms": [
       {
@@ -309,6 +320,15 @@
         "source": "both",
         "expires_soon": false,
         "expires_on": null
+      },
+      {
+        "id": "hbo",
+        "name": "HBO",
+        "url": "https://play.hbomax.com/movie/3c3aa853-792c-4446-bc9f-89e981ca8cfe",
+        "verified": true,
+        "source": "both",
+        "expires_soon": false,
+        "expires_on": 1821131940
       }
     ]
   },
@@ -712,34 +732,34 @@
   },
   "_meta": {
     "call_timestamps": [
-      "2026-12-26T21:04:56+00:00",
-      "2026-12-26T21:04:56+00:00",
-      "2026-12-26T21:04:56+00:00",
-      "2026-12-26T21:04:57+00:00",
-      "2026-12-26T21:04:57+00:00",
-      "2026-12-26T21:04:57+00:00",
-      "2026-12-26T21:04:57+00:00",
-      "2026-12-26T21:04:58+00:00",
-      "2026-12-26T21:04:58+00:00",
-      "2026-12-26T21:04:58+00:00",
-      "2026-12-26T21:04:59+00:00",
-      "2026-12-26T21:04:59+00:00",
-      "2026-12-26T21:04:59+00:00",
-      "2026-12-26T21:04:59+00:00",
-      "2026-12-26T21:05:00+00:00",
-      "2026-12-26T21:05:00+00:00",
-      "2026-12-26T21:05:00+00:00",
-      "2026-12-26T21:05:01+00:00",
-      "2026-12-26T21:05:01+00:00",
-      "2026-12-26T21:05:01+00:00",
-      "2026-12-26T21:05:01+00:00",
-      "2026-12-26T21:05:02+00:00",
-      "2026-12-26T21:05:02+00:00",
-      "2026-12-26T21:05:02+00:00",
-      "2026-12-26T21:05:02+00:00",
-      "2026-12-26T21:05:03+00:00",
-      "2026-12-26T21:05:03+00:00",
-      "2026-12-26T21:05:03+00:00"
+      "2026-12-30T23:45:04+00:00",
+      "2026-12-30T23:45:04+00:00",
+      "2026-12-30T23:45:05+00:00",
+      "2026-12-30T23:45:05+00:00",
+      "2026-12-30T23:45:05+00:00",
+      "2026-12-30T23:45:06+00:00",
+      "2026-12-30T23:45:06+00:00",
+      "2026-12-30T23:45:07+00:00",
+      "2026-12-30T23:45:07+00:00",
+      "2026-12-30T23:45:07+00:00",
+      "2026-12-30T23:45:08+00:00",
+      "2026-12-30T23:45:08+00:00",
+      "2026-12-30T23:45:08+00:00",
+      "2026-12-30T23:45:09+00:00",
+      "2026-12-30T23:45:09+00:00",
+      "2026-12-30T23:45:09+00:00",
+      "2026-12-30T23:45:10+00:00",
+      "2026-12-30T23:45:10+00:00",
+      "2026-12-30T23:45:10+00:00",
+      "2026-12-30T23:45:11+00:00",
+      "2026-12-30T23:45:11+00:00",
+      "2026-12-30T23:45:12+00:00",
+      "2026-12-30T23:45:12+00:00",
+      "2026-12-30T23:45:12+00:00",
+      "2026-12-30T23:45:13+00:00",
+      "2026-12-30T23:45:13+00:00",
+      "2026-12-30T23:45:13+00:00",
+      "2026-12-30T23:45:14+00:00"
     ]
   },
   "movie/8740": {
@@ -748,9 +768,21 @@
     "platforms": []
   },
   "tv/17035": {
-    "checked_at": "2026-12-05T10:44:34+00:00",
-    "tmdb_services": [],
-    "platforms": []
+    "checked_at": "2026-12-30T23:45:06+00:00",
+    "tmdb_services": [
+      "hbo"
+    ],
+    "platforms": [
+      {
+        "id": "hbo",
+        "name": "HBO",
+        "url": "https://play.hbomax.com/mini-series/d24904ad-9b39-4117-abf1-e22496ba98a9",
+        "verified": true,
+        "source": "both",
+        "expires_soon": false,
+        "expires_on": 4133977140
+      }
+    ]
   },
   "movie/449443": {
     "checked_at": "2026-12-05T10:44:34+00:00",
@@ -778,7 +810,7 @@
     "platforms": []
   },
   "movie/292011": {
-    "checked_at": "2026-12-25T20:56:37+00:00",
+    "checked_at": "2026-12-30T23:45:07+00:00",
     "tmdb_services": [
       "netflix"
     ],
@@ -890,7 +922,7 @@
     "platforms": []
   },
   "movie/413992": {
-    "checked_at": "2026-12-25T20:56:40+00:00",
+    "checked_at": "2026-12-30T23:45:10+00:00",
     "tmdb_services": [
       "prime"
     ],
@@ -1126,7 +1158,7 @@
     "platforms": []
   },
   "movie/1367": {
-    "checked_at": "2026-12-25T20:56:36+00:00",
+    "checked_at": "2026-12-30T23:45:05+00:00",
     "tmdb_services": [
       "prime"
     ],
@@ -1143,7 +1175,7 @@
     ]
   },
   "movie/1366": {
-    "checked_at": "2026-12-25T20:56:36+00:00",
+    "checked_at": "2026-12-30T23:45:05+00:00",
     "tmdb_services": [
       "prime"
     ],
@@ -1154,20 +1186,44 @@
         "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.b051ef6a-6336-4a7a-a2aa-39e4ed092974",
         "verified": true,
         "source": "both",
-        "expires_soon": false,
-        "expires_on": null
+        "expires_soon": true,
+        "expires_on": 1798756578
       }
     ]
   },
   "movie/14375": {
-    "checked_at": "2026-12-08T19:04:38+00:00",
-    "tmdb_services": [],
-    "platforms": []
+    "checked_at": "2026-12-30T23:45:05+00:00",
+    "tmdb_services": [
+      "hbo"
+    ],
+    "platforms": [
+      {
+        "id": "hbo",
+        "name": "HBO",
+        "url": "https://play.hbomax.com/movie/cb915e87-e521-4fc9-9780-d526371e92ba",
+        "verified": true,
+        "source": "both",
+        "expires_soon": true,
+        "expires_on": 1799794740
+      }
+    ]
   },
   "movie/649409": {
-    "checked_at": "2026-12-09T23:07:32+00:00",
-    "tmdb_services": [],
-    "platforms": []
+    "checked_at": "2026-12-30T23:45:06+00:00",
+    "tmdb_services": [
+      "hbo"
+    ],
+    "platforms": [
+      {
+        "id": "hbo",
+        "name": "HBO",
+        "url": "https://play.hbomax.com/movie/d029e9cd-9030-4ac1-b897-7d1dc22b7ad3",
+        "verified": true,
+        "source": "both",
+        "expires_soon": false,
+        "expires_on": 1893452340
+      }
+    ]
   },
   "movie/25": {
     "checked_at": "2026-12-13T11:21:32+00:00",
@@ -1180,7 +1236,7 @@
     "platforms": []
   },
   "movie/860508": {
-    "checked_at": "2026-12-25T20:56:35+00:00",
+    "checked_at": "2026-12-30T23:45:04+00:00",
     "tmdb_services": [
       "netflix"
     ],
@@ -1371,5 +1427,22 @@
     "checked_at": "2026-12-26T21:05:03+00:00",
     "tmdb_services": [],
     "platforms": []
+  },
+  "movie/1064213": {
+    "checked_at": "2026-12-30T23:45:04+00:00",
+    "tmdb_services": [
+      "netflix"
+    ],
+    "platforms": [
+      {
+        "id": "netflix",
+        "name": "Netflix",
+        "url": "https://www.netflix.com/title/81952362",
+        "verified": true,
+        "source": "both",
+        "expires_soon": true,
+        "expires_on": 1799276399
+      }
+    ]
   }
 }

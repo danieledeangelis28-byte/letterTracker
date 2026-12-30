@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-26T21:05:04+00:00",
-  "full_sync_at": "2026-12-26T13:47:22+00:00",
-  "sync_mode": "targeted",
+  "updated_at": "2026-12-30T23:45:14+00:00",
+  "full_sync_at": "2026-12-30T23:45:14+00:00",
+  "sync_mode": "full",
   "username": "Daniele_28",
   "users": [
     {
       "username": "daniele_28",
       "display_name": "Daniele_28",
       "is_owner": true,
-      "count": 142
+      "count": 143
     },
     {
       "username": "chri__",
       "display_name": "ChRi__",
       "is_owner": false,
-      "count": 28
+      "count": 34
     },
     {
       "username": "travisvega",
@@ -47,6 +47,40 @@
   "status": "ok",
   "errors": [],
   "movies": [
+    {
+      "slug": "anora",
+      "title": "Anora",
+      "year": 2024,
+      "runtime_minutes": 139,
+      "tmdb_id": 1064213,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/anora/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/fjUmU6DEt75a535pSBLUdRAmK6t.jpg",
+      "rating": 3.76,
+      "vote_count": 2749245,
+      "users": [
+        "daniele_28"
+      ],
+      "genres": [
+        "Dramma",
+        "Commedia",
+        "Romance"
+      ],
+      "platforms": [
+        {
+          "id": "netflix",
+          "name": "Netflix",
+          "url": "https://www.netflix.com/title/81952362",
+          "verified": true,
+          "source": "both",
+          "expires_soon": true,
+          "expires_on": 1799276399
+        }
+      ],
+      "checked": true,
+      "title_it": "Anora",
+      "original_title": "Anora"
+    },
     {
       "slug": "the-visit-2015",
       "title": "The Visit",
@@ -157,11 +191,11 @@
         {
           "id": "hbo",
           "name": "HBO",
-          "url": "https://www.themoviedb.org/movie/14375-romanzo-criminale/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
-          "expires_soon": false,
-          "expires_on": null
+          "url": "https://play.hbomax.com/movie/cb915e87-e521-4fc9-9780-d526371e92ba",
+          "verified": true,
+          "source": "both",
+          "expires_soon": true,
+          "expires_on": 1799794740
         }
       ],
       "checked": true,
@@ -192,8 +226,8 @@
           "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.b051ef6a-6336-4a7a-a2aa-39e4ed092974",
           "verified": true,
           "source": "both",
-          "expires_soon": false,
-          "expires_on": null
+          "expires_soon": true,
+          "expires_on": 1798756578
         }
       ],
       "checked": true,
@@ -222,11 +256,11 @@
         {
           "id": "hbo",
           "name": "HBO",
-          "url": "https://www.themoviedb.org/movie/649409-no-sudden-move/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://play.hbomax.com/movie/d029e9cd-9030-4ac1-b897-7d1dc22b7ad3",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
-          "expires_on": null
+          "expires_on": 1893452340
         }
       ],
       "checked": true,
@@ -279,11 +313,11 @@
         {
           "id": "hbo",
           "name": "HBO",
-          "url": "https://www.themoviedb.org/tv/17035-generation-kill/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://play.hbomax.com/mini-series/d24904ad-9b39-4117-abf1-e22496ba98a9",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
-          "expires_on": null
+          "expires_on": 4133977140
         }
       ],
       "checked": true,
@@ -883,20 +917,20 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://www.themoviedb.org/movie/96721-rush/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.4eb84eac-0052-de32-885d-28b1841b9970",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         },
         {
           "id": "hbo",
           "name": "HBO",
-          "url": "https://www.themoviedb.org/movie/96721-rush/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://play.hbomax.com/movie/39055aa9-86f0-4f82-843f-81383428b744",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
-          "expires_on": null
+          "expires_on": 1806616740
         }
       ],
       "checked": true,
@@ -1918,31 +1952,31 @@
       ],
       "platforms": [
         {
-          "id": "netflix",
-          "name": "Netflix",
-          "url": "https://www.themoviedb.org/movie/522627-the-gentlemen/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.cababce2-0acd-c466-6094-43365700b478",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         },
         {
-          "id": "prime",
-          "name": "Prime Video",
-          "url": "https://www.themoviedb.org/movie/522627-the-gentlemen/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "id": "netflix",
+          "name": "Netflix",
+          "url": "https://www.netflix.com/title/81178299",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         },
         {
           "id": "hbo",
           "name": "HBO",
-          "url": "https://www.themoviedb.org/movie/522627-the-gentlemen/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://play.hbomax.com/movie/3c3aa853-792c-4446-bc9f-89e981ca8cfe",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
-          "expires_on": null
+          "expires_on": 1821131940
         }
       ],
       "checked": true,
@@ -1971,9 +2005,9 @@
         {
           "id": "disney",
           "name": "Disney+",
-          "url": "https://www.disneyplus.com/browse/entity-67745ad0-965c-4d8a-9800-c2daafbaef5e",
-          "verified": true,
-          "source": "both",
+          "url": "https://www.themoviedb.org/movie/300668-annihilation/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
           "expires_soon": false,
           "expires_on": null
         }
@@ -2073,9 +2107,9 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.25d89cab-6718-49a4-a374-6f4fdb80a013",
-          "verified": true,
-          "source": "both",
+          "url": "https://www.themoviedb.org/movie/969492-land-of-bad/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
           "expires_soon": false,
           "expires_on": null
         }
@@ -2153,9 +2187,9 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.52a9f749-0b9d-7f04-251c-cd1a22161352",
-          "verified": true,
-          "source": "both",
+          "url": "https://www.themoviedb.org/movie/4982-american-gangster/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
           "expires_soon": false,
           "expires_on": null
         }
@@ -2233,9 +2267,9 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.84b72343-e49d-a8c5-7614-f782d51da940",
-          "verified": true,
-          "source": "both",
+          "url": "https://www.themoviedb.org/movie/390062-jungle/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
           "expires_soon": false,
           "expires_on": null
         }
@@ -2404,7 +2438,7 @@
       "tmdb_id": 524,
       "tmdb_type": "movie",
       "letterboxd_url": "https://letterboxd.com/film/casino/",
-      "poster_url": "https://image.tmdb.org/t/p/w342/qJUM9WShFZJnlCeLGQz5zURrOMb.jpg",
+      "poster_url": "https://image.tmdb.org/t/p/w342/bUQRgD54q9OrwHrvJN36jJiWhoP.jpg",
       "rating": 4.22,
       "vote_count": 864910,
       "users": [
@@ -3973,6 +4007,158 @@
       "original_title": "Eternal Sunshine of the Spotless Mind"
     },
     {
+      "slug": "the-birds",
+      "title": "The Birds",
+      "year": 1963,
+      "runtime_minutes": 119,
+      "tmdb_id": 571,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-birds/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/omnOJCmTGJoxCRJorWIEweu1JTN.jpg",
+      "rating": 3.73,
+      "vote_count": 468097,
+      "users": [
+        "chri__"
+      ],
+      "genres": [
+        "Horror",
+        "Thriller"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Gli uccelli",
+      "original_title": "The Birds"
+    },
+    {
+      "slug": "digger-2026",
+      "title": "Digger",
+      "year": 2026,
+      "runtime_minutes": 129,
+      "tmdb_id": 1248832,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/digger-2026/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/wisikjQcsvw0XqyQQYBsxudb38Z.jpg",
+      "rating": 3.91,
+      "vote_count": 717261,
+      "users": [
+        "chri__"
+      ],
+      "genres": [
+        "Commedia",
+        "Dramma"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Digger",
+      "original_title": "Digger"
+    },
+    {
+      "slug": "dont-worry-he-wont-get-far-on-foot",
+      "title": "Don't Worry, He Won't Get Far on Foot",
+      "year": 2018,
+      "runtime_minutes": 115,
+      "tmdb_id": 443009,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/dont-worry-he-wont-get-far-on-foot/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/9mrhQ4HGNRIcjZpTXeHXxYlJegd.jpg",
+      "rating": 3.47,
+      "vote_count": 54547,
+      "users": [
+        "chri__",
+        "travisvega"
+      ],
+      "genres": [
+        "Commedia",
+        "Dramma"
+      ],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://www.themoviedb.org/movie/443009-don-t-worry-he-won-t-get-far-on-foot/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
+      "checked": true,
+      "title_it": "Don't Worry",
+      "original_title": "Don't Worry, He Won't Get Far on Foot"
+    },
+    {
+      "slug": "resident-evil-2026",
+      "title": "Resident Evil",
+      "year": 2026,
+      "runtime_minutes": 94,
+      "tmdb_id": 1423191,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/resident-evil-2026/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/D8rnntI88rgzWKDK2yuxm25HTQ.jpg",
+      "rating": 3.72,
+      "vote_count": 2310323,
+      "users": [
+        "chri__"
+      ],
+      "genres": [
+        "Horror",
+        "Fantascienza",
+        "Avventura"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Resident Evil",
+      "original_title": "Resident Evil"
+    },
+    {
+      "slug": "the-only-living-pickpocket-in-new-york",
+      "title": "The Only Living Pickpocket in New York",
+      "year": 2026,
+      "runtime_minutes": 89,
+      "tmdb_id": 1458099,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/the-only-living-pickpocket-in-new-york/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/cEeqxlYISHxQaNiTJqWClcFxbvI.jpg",
+      "rating": 3.48,
+      "vote_count": 91583,
+      "users": [
+        "chri__"
+      ],
+      "genres": [
+        "Dramma",
+        "Thriller",
+        "Crime"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "L’unico borseggiatore rimasto a New York",
+      "original_title": "The Only Living Pickpocket in New York"
+    },
+    {
+      "slug": "primetime-2026",
+      "title": "Primetime",
+      "year": 2026,
+      "runtime_minutes": 110,
+      "tmdb_id": 1375441,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/primetime-2026/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/sqArsDFYFryd5iKuoxLvr4y5NZv.jpg",
+      "rating": 3.6,
+      "vote_count": 1523805,
+      "users": [
+        "chri__"
+      ],
+      "genres": [
+        "Thriller",
+        "Dramma",
+        "Crime"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Primetime",
+      "original_title": "Primetime"
+    },
+    {
       "slug": "the-chaser",
       "title": "The Chaser",
       "year": 2008,
@@ -4717,9 +4903,9 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.1f97f927-3c5d-4013-80de-68f9dabf5a39",
-          "verified": true,
-          "source": "both",
+          "url": "https://www.themoviedb.org/movie/22029-black-caesar/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
           "expires_soon": false,
           "expires_on": null
         }
@@ -4869,7 +5055,17 @@
         "Thriller",
         "Crime"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://www.themoviedb.org/movie/91618-terminal-island/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
+          "expires_soon": false,
+          "expires_on": null
+        }
+      ],
       "checked": true,
       "title_it": "Terminal Island - L'Isola dei dannati",
       "original_title": "Terminal Island"
@@ -4898,9 +5094,9 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.06584a39-1739-4264-a71d-4eadcd67151f",
-          "verified": true,
-          "source": "both",
+          "url": "https://www.themoviedb.org/movie/331962-exposed/watch?locale=IT",
+          "verified": false,
+          "source": "tmdb_only",
           "expires_soon": false,
           "expires_on": null
         }
@@ -7204,17 +7400,7 @@
         "Commedia",
         "Dramma"
       ],
-      "platforms": [
-        {
-          "id": "netflix",
-          "name": "Netflix",
-          "url": "https://www.themoviedb.org/movie/2657-pleasantville/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
-          "expires_soon": false,
-          "expires_on": null
-        }
-      ],
+      "platforms": [],
       "checked": true,
       "title_it": "Pleasantville",
       "original_title": "Pleasantville"
@@ -7453,39 +7639,6 @@
       "checked": true,
       "title_it": "Cena con delitto - Knives Out",
       "original_title": "Knives Out"
-    },
-    {
-      "slug": "dont-worry-he-wont-get-far-on-foot",
-      "title": "Don't Worry, He Won't Get Far on Foot",
-      "year": 2018,
-      "runtime_minutes": 115,
-      "tmdb_id": 443009,
-      "tmdb_type": "movie",
-      "letterboxd_url": "https://letterboxd.com/film/dont-worry-he-wont-get-far-on-foot/",
-      "poster_url": "https://image.tmdb.org/t/p/w342/9mrhQ4HGNRIcjZpTXeHXxYlJegd.jpg",
-      "rating": 3.47,
-      "vote_count": 54547,
-      "users": [
-        "travisvega"
-      ],
-      "genres": [
-        "Commedia",
-        "Dramma"
-      ],
-      "platforms": [
-        {
-          "id": "prime",
-          "name": "Prime Video",
-          "url": "https://www.themoviedb.org/movie/443009-don-t-worry-he-won-t-get-far-on-foot/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
-          "expires_soon": false,
-          "expires_on": null
-        }
-      ],
-      "checked": true,
-      "title_it": "Don't Worry",
-      "original_title": "Don't Worry, He Won't Get Far on Foot"
     },
     {
       "slug": "the-apartment",
