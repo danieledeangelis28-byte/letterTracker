@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T23:45:14+00:00",
-  "full_sync_at": "2026-12-30T23:45:14+00:00",
+  "updated_at": "2027-01-01T10:43:39+00:00",
+  "full_sync_at": "2027-01-01T10:43:39+00:00",
   "sync_mode": "full",
   "username": "Daniele_28",
   "users": [
@@ -8,7 +8,7 @@
       "username": "daniele_28",
       "display_name": "Daniele_28",
       "is_owner": true,
-      "count": 143
+      "count": 144
     },
     {
       "username": "chri__",
@@ -47,6 +47,30 @@
   "status": "ok",
   "errors": [],
   "movies": [
+    {
+      "slug": "date-night",
+      "title": "Date Night",
+      "year": 2010,
+      "runtime_minutes": 88,
+      "tmdb_id": 35056,
+      "tmdb_type": "movie",
+      "letterboxd_url": "https://letterboxd.com/film/date-night/",
+      "poster_url": "https://image.tmdb.org/t/p/w342/5bYhy6FhZfQpHkpqGA8DMuPVdSv.jpg",
+      "rating": 2.9,
+      "vote_count": 145634,
+      "users": [
+        "daniele_28"
+      ],
+      "genres": [
+        "Commedia",
+        "Azione",
+        "Avventura"
+      ],
+      "platforms": [],
+      "checked": true,
+      "title_it": "Notte folle a Manhattan",
+      "original_title": "Date Night"
+    },
     {
       "slug": "anora",
       "title": "Anora",
@@ -2005,9 +2029,9 @@
         {
           "id": "disney",
           "name": "Disney+",
-          "url": "https://www.themoviedb.org/movie/300668-annihilation/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://www.disneyplus.com/browse/entity-67745ad0-965c-4d8a-9800-c2daafbaef5e",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -2107,9 +2131,9 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://www.themoviedb.org/movie/969492-land-of-bad/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.25d89cab-6718-49a4-a374-6f4fdb80a013",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -2187,9 +2211,9 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://www.themoviedb.org/movie/4982-american-gangster/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.52a9f749-0b9d-7f04-251c-cd1a22161352",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -2267,9 +2291,9 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://www.themoviedb.org/movie/390062-jungle/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.84b72343-e49d-a8c5-7614-f782d51da940",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -2301,9 +2325,9 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://www.themoviedb.org/movie/457335-guns-akimbo/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.4ab860dd-cbb2-7bf0-4044-faaaa83f532e",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -2362,9 +2386,9 @@
         {
           "id": "disney",
           "name": "Disney+",
-          "url": "https://www.themoviedb.org/movie/7446-tropic-thunder/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://www.disneyplus.com/browse/entity-ac6ead04-e7cc-44b1-bfe8-91f4c489c1e2",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -2395,9 +2419,9 @@
         {
           "id": "disney",
           "name": "Disney+",
-          "url": "https://www.themoviedb.org/movie/542178-the-french-dispatch-of-the-liberty-kansas-evening-sun/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://www.disneyplus.com/browse/entity-b81b083c-e96e-4fbc-9357-82452b29ca97",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -2477,9 +2501,9 @@
         {
           "id": "netflix",
           "name": "Netflix",
-          "url": "https://www.themoviedb.org/movie/800815-the-pale-blue-eye/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://www.netflix.com/title/81444818",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -2559,9 +2583,9 @@
         {
           "id": "netflix",
           "name": "Netflix",
-          "url": "https://www.themoviedb.org/movie/9040-serpico/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://www.netflix.com/title/60010875",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -2616,11 +2640,11 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://www.themoviedb.org/movie/65754-the-girl-with-the-dragon-tattoo/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
-          "expires_soon": false,
-          "expires_on": null
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.c6a9f792-1ba0-5818-6e89-54f8350da6fb",
+          "verified": true,
+          "source": "both",
+          "expires_soon": true,
+          "expires_on": 1798758000
         }
       ],
       "checked": true,
@@ -2675,9 +2699,9 @@
         {
           "id": "disney",
           "name": "Disney+",
-          "url": "https://www.themoviedb.org/movie/9595-hot-shots/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://www.disneyplus.com/browse/entity-858f34fa-331d-4708-9950-2eb4b41b4e35",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -2710,9 +2734,9 @@
         {
           "id": "disney",
           "name": "Disney+",
-          "url": "https://www.themoviedb.org/movie/8007-behind-enemy-lines/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://www.disneyplus.com/browse/entity-777fb8fd-e593-42d3-af44-680267ad22ec",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -2746,20 +2770,20 @@
         {
           "id": "netflix",
           "name": "Netflix",
-          "url": "https://www.themoviedb.org/movie/205775-in-the-heart-of-the-sea/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://www.netflix.com/title/80017529",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         },
         {
           "id": "hbo",
           "name": "HBO",
-          "url": "https://www.themoviedb.org/movie/205775-in-the-heart-of-the-sea/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://play.hbomax.com/movie/51b8ab9b-6da7-455f-bdd7-05b552d9d41c",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
-          "expires_on": null
+          "expires_on": 1814392799
         }
       ],
       "checked": true,
@@ -2838,9 +2862,9 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://www.themoviedb.org/movie/270303-it-follows/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.de8a34b2-8a60-4aad-88e8-04dc82c6fd8e",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -2894,9 +2918,9 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://www.themoviedb.org/movie/1417-el-laberinto-del-fauno/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.8c42addd-cf15-4b9e-abd7-f5a951b1fb45",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -3186,9 +3210,9 @@
         {
           "id": "netflix",
           "name": "Netflix",
-          "url": "https://www.themoviedb.org/movie/568091-fractured/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://www.netflix.com/title/80223997",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -3243,9 +3267,9 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://www.themoviedb.org/movie/2567-the-aviator/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.c6a9f737-cd4a-aee1-deba-0a5afab7d625",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -3275,20 +3299,20 @@
       ],
       "platforms": [
         {
-          "id": "prime",
-          "name": "Prime Video",
-          "url": "https://www.themoviedb.org/movie/605-the-matrix-revolutions/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
-          "expires_soon": false,
-          "expires_on": null
-        },
-        {
           "id": "hbo",
           "name": "HBO",
-          "url": "https://www.themoviedb.org/movie/605-the-matrix-revolutions/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://play.hbomax.com/movie/7f34ec0d-34d9-42bb-96ac-251a42009f2d",
+          "verified": true,
+          "source": "both",
+          "expires_soon": false,
+          "expires_on": 1815429599
+        },
+        {
+          "id": "prime",
+          "name": "Prime Video",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.68a9f6c8-acc8-f1a4-d982-d44ffb96ca37",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -3320,9 +3344,9 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://www.themoviedb.org/movie/458305-vivarium/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.4d5ec1cc-1322-43d8-95ff-ebc0f57fc3e7",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -3418,17 +3442,7 @@
         "Dramma",
         "Guerra"
       ],
-      "platforms": [
-        {
-          "id": "prime",
-          "name": "Prime Video",
-          "url": "https://www.themoviedb.org/movie/11778-the-deer-hunter/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
-          "expires_soon": false,
-          "expires_on": null
-        }
-      ],
+      "platforms": [],
       "checked": true,
       "title_it": "Il cacciatore",
       "original_title": "The Deer Hunter"
@@ -3504,9 +3518,9 @@
         {
           "id": "netflix",
           "name": "Netflix",
-          "url": "https://www.themoviedb.org/movie/1062722-frankenstein/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://www.netflix.com/title/81507921",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -3538,11 +3552,11 @@
         {
           "id": "hbo",
           "name": "HBO",
-          "url": "https://www.themoviedb.org/movie/1054867-one-battle-after-another/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
-          "expires_soon": false,
-          "expires_on": null
+          "url": "https://play.hbomax.com/movie/bebe611d-8178-481a-a4f2-de743b5b135a",
+          "verified": true,
+          "source": "both",
+          "expires_soon": true,
+          "expires_on": 1799794740
         }
       ],
       "checked": true,
@@ -3617,11 +3631,11 @@
         {
           "id": "hbo",
           "name": "HBO",
-          "url": "https://www.themoviedb.org/movie/334-magnolia/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://play.hbomax.com/movie/0990dd9d-7315-4fc0-a6f1-da5f0693494e",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
-          "expires_on": null
+          "expires_on": 1803855540
         }
       ],
       "checked": true,
@@ -3646,17 +3660,7 @@
         "Dramma",
         "Guerra"
       ],
-      "platforms": [
-        {
-          "id": "prime",
-          "name": "Prime Video",
-          "url": "https://www.themoviedb.org/movie/28-apocalypse-now/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
-          "expires_soon": false,
-          "expires_on": null
-        }
-      ],
+      "platforms": [],
       "checked": true,
       "title_it": "Apocalypse Now",
       "original_title": "Apocalypse Now"
@@ -3684,9 +3688,9 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://www.themoviedb.org/movie/98-gladiator/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.e3127a26-c4a9-4dd0-9491-afdae2effd54",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -3718,9 +3722,9 @@
         {
           "id": "netflix",
           "name": "Netflix",
-          "url": "https://www.themoviedb.org/movie/745-the-sixth-sense/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://www.netflix.com/title/26797528",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
@@ -3799,11 +3803,11 @@
         {
           "id": "hbo",
           "name": "HBO",
-          "url": "https://www.themoviedb.org/movie/345-eyes-wide-shut/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://play.hbomax.com/movie/e081bcaf-7dbc-42c0-92aa-3dcb5f2323b1",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
-          "expires_on": null
+          "expires_on": 1803855540
         }
       ],
       "checked": true,
@@ -3855,9 +3859,9 @@
         {
           "id": "prime",
           "name": "Prime Video",
-          "url": "https://www.themoviedb.org/movie/406-la-haine/watch?locale=IT",
-          "verified": false,
-          "source": "tmdb_only",
+          "url": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.9abc6dc5-df3b-599b-3b6f-2cb5083947cd",
+          "verified": true,
+          "source": "both",
           "expires_soon": false,
           "expires_on": null
         }
